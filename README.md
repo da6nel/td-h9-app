@@ -73,7 +73,7 @@ Namen haben höchstens 8 Zeichen. Bleibt „Senden“ leer, wird es ein reiner E
 
 ## Bitte beachten
 
-- **Senden:** Neue Sendekanäle legt die App nur bei 144–146 und 430–440 MHz an, alles andere wird zum Empfangskanal. Schon vorhandene Kanäle ändert sie nicht von selbst. Für das Senden bist du selbst verantwortlich.
+- **Senden:** Bei 144–146 und 430–440 MHz legst du Sendekanäle direkt an. Außerhalb davon warnt die App, und du musst jeden Kanal einzeln bestätigen. Im Flugfunk und Seefunk legt sie keine Sendekanäle an. Pakete und CSV-Import werden außerhalb der Amateurfunkbänder immer reine Empfangskanäle. Schon vorhandene Kanäle ändert die App nicht von selbst. Für das Senden bist du selbst verantwortlich.
 - **Empfang:** Nicht alles, was sich empfangen lässt, darf man auch abhören. Es gelten die Regeln deines Landes.
 - **Kanaldaten:** Relais und Frequenzen können veraltet sein, die sächsische Relaisliste hat den Stand Juli 2022.
 - **Auf eigene Gefahr:** Die App schreibt in den Speicher des Funkgeräts. Mach vorher eine Sicherung. Eine Gewährleistung gibt es nicht.

@@ -127,7 +127,7 @@ svg.map{background:none;border-radius:0}svg.map g[role=button]{cursor:pointer}
 <div class="row" id="k-shiftrow"><label for="k-shift">Ablage in MHz</label><input type="text" id="k-shift" inputmode="decimal" style="width:120px;text-align:right"></div>
 <div class="stack" style="gap:6px"><span class="sub">Sendeleistung</span><div class="seg" id="k-pow"></div></div>
 <div><div class="row"><label for="k-tt">Ton beim Senden</label><select id="k-tt"></select></div><div class="row"><label for="k-rt">Ton beim Empfang</label><select id="k-rt"></select></div><div class="row"><label for="k-mode">Betriebsart</label><select id="k-mode"><option value="0">FM breit</option><option value="1">FM schmal</option><option value="2">AM</option><option value="3">AM schmal</option></select></div><label class="row"><span>Beim Suchlauf dabei</span><input type="checkbox" id="k-scan"></label></div>
-<p id="k-band"></p><p id="k-err" class="bad" role="alert" hidden></p>
+<p id="k-band"></p><div class="box" id="k-own" style="border-color:var(--bad)" hidden><b class="bad">Sendefrequenz außerhalb von 2 m und 70 cm</b><span class="sub">Deine Amateurfunkzulassung gilt hier nicht. Senden ist nur mit eigener Berechtigung und dafür zugelassenem Gerät erlaubt.</span><label class="check"><input type="checkbox" id="k-own-ok"><span>Ich möchte hier senden können und trage die Verantwortung.</span></label></div><p id="k-err" class="bad" role="alert" hidden></p>
 <button type="button" class="btn" id="k-del" style="border-color:var(--bad);color:var(--bad)">Kanal löschen</button></form>
 </section>
 
@@ -197,7 +197,7 @@ svg.map{background:none;border-radius:0}svg.map g[role=button]{cursor:pointer}
 <script>
 'use strict';
 /* ---------- Grundlagen ---------- */
-const VERSION='Fassung 16';
+const VERSION='Fassung 17';
 const $=id=>document.getElementById(id), pause=ms=>new Promise(r=>setTimeout(r,ms));
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ');
 const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
@@ -421,21 +421,26 @@ function dirBits(sign){const c={};for(const k of channels(image)){if(k.tx==null|
 let ed=null;
 for(const[id,h]of Object.entries(CHELP)){const f=$(id),lab=id==='k-pow'?f.previousElementSibling:id==='k-scan'?f.previousElementSibling:document.querySelector(`label[for=${id}]`),host=f.closest('.row')||f.closest('.hero')||f.parentElement,q=qBtn(id,lab.textContent,b=>{const on=openHelp.has(id);b.setAttribute('aria-expanded',on);if(host.nextElementSibling?.dataset.h===id)host.nextElementSibling.remove();if(on){const x=helpBox(h);x.dataset.h=id;x.style.marginTop='8px';host.after(x);}});
   const w=el('span','lab');lab.before(w);w.append(lab,q);if(id==='k-rx')q.firstChild.style.cssText='border-color:var(--ink);color:var(--ink)';}
-function edit(n,isNew){const im=work(),c=channel(im,n),b=snap(im,n);ed={n,isNew,base:b,pow:isNew?0:b.r[14]>>4&3,tx:c?.tx??null};go('kanal');
+function edit(n,isNew){const im=work(),c=channel(im,n),b=snap(im,n);ed={n,isNew,base:b,pow:isNew?0:b.r[14]>>4&3,tx:c?.tx??null};ownFor=null;$('k-own-ok').checked=false;go('kanal');
   $('k-title').textContent=isNew?'Neuer Kanal':'Kanal '+n;$('k-slotrow').hidden=!isNew;if(isNew)$('k-slot').replaceChildren(...freeSlots(im).map(x=>{const o=el('option','',String(x));o.value=x;o.selected=x===n;return o;}));
   $('k-rx').value=c?mhz(c.rx):'';$('k-name').value=c?.name||'';const d=c?.tx==null?null:+(c.tx-c.rx).toFixed(5);$('k-dir').value=isNew?'0':d==null?'x':d===0?'0':d<0?'-1':'1';$('k-shift').value=d?String(Math.abs(d)).replace('.',','):'';
   toneSel($('k-tt'),isNew?[255,255]:b.r.slice(10,12));toneSel($('k-rt'),isNew?[255,255]:b.r.slice(8,10));$('k-mode').value=isNew?'0':String((b.r[15]&1)*2+(b.r[14]>>3&1));$('k-scan').checked=!isNew&&b.s;
   const ro=!editable();for(const x of $('k-form').querySelectorAll('input,select'))x.disabled=ro;$('k-ok').hidden=$('k-del').hidden=ro;if(isNew)$('k-del').hidden=true;$('k-err').hidden=true;hint();}
 function calc(){const rx=num($('k-rx').value),d=$('k-dir').value;if(d==='x')return{rx,tx:null};if(d==='0')return{rx,tx:rx};return{rx,tx:+(rx+ +d*num($('k-shift').value)).toFixed(5)};}
+// Außerhalb von 2 m und 70 cm entscheidet der Nutzer selbst. Flugfunk und Seefunk bleiben zum Senden gesperrt.
+const noTx=f=>f>=108&&f<=137?'Flugfunk':f>=156&&f<=162.05?'Seefunk':null;
+const sameTx=tx=>!ed.isNew&&ed.tx!=null&&tx!=null&&Math.abs(ed.tx-tx)<1e-6;
+let ownFor=null;
 function hint(){const{rx,tx}=calc(),d=$('k-dir').value,p=$('k-band');$('k-dial').replaceChildren(...(rx>0?[dial(rangeOf(rx),rx,tx!=null&&tx>0&&tx!==rx?[tx]:[])]:[]));$('k-shiftrow').hidden=d==='x'||d==='0';
   $('k-tx').textContent=tx==null?'Senden gesperrt':'Senden '+(tx>0?mhz(tx):'?');$('k-off').textContent=tx==null||!(tx>0)?'':offset({rx,tx});
   const h=tx!=null&&ham(tx);p.textContent=tx==null?'Reiner Empfangskanal, die PTT ist gesperrt.':!(tx>0)?'Bitte die Frequenz vollständig eingeben.':h?`Sendefrequenz liegt im ${h}-Amateurfunkband.`:'Sendefrequenz liegt außerhalb von 2 m und 70 cm.';p.className=tx==null||!(tx>0)?'sub':h?'ok':'bad';
+  const out=tx!=null&&tx>=18&&tx<=600&&!h&&!sameTx(tx),lock=out&&noTx(tx);if(ownFor!==tx||!out){$('k-own-ok').checked=false;ownFor=tx;}$('k-own').hidden=!out||!!lock;p.hidden=out&&!lock;if(lock)p.textContent=`Im ${lock} bleibt Senden gesperrt, dort läuft Notverkehr. Wähle bei „Senden“ den Eintrag „Nur Empfang“.`;
   seg($('k-pow'),[[0,'Niedrig'],[1,'Mittel'],[2,'Hoch']],ed.pow,v=>{if(editable()){ed.pow=v;hint();}});}
 function finish(){const err=m=>{$('k-err').textContent=m;$('k-err').hidden=false;},{rx,tx}=calc(),name=$('k-name').value.trim(),n=ed.isNew?+$('k-slot').value:ed.n;
   if(!n)return err('Es ist kein Speicherplatz frei.');if(!(rx>=18&&rx<=600))return err('Die Empfangsfrequenz muss zwischen 18 und 600 MHz liegen.');
   if(!/^[\x20-\x7e]{0,8}$/.test(name))return err('Der Name darf höchstens 8 Zeichen ohne Umlaute haben.');
-  const kept=!ed.isNew&&ed.tx!=null&&tx!=null&&Math.abs(ed.tx-tx)<1e-6;
-  if(tx!=null&&!(tx>=18&&tx<=600))return err('Bitte prüfe die Ablage.');if(tx!=null&&!ham(tx)&&!kept)return err('Außerhalb von 144–146 und 430–440 MHz legt die App keine Sendekanäle an. Wähle bei „Senden“ den Eintrag „Nur Empfang“.');
+  const kept=sameTx(tx);
+  if(tx!=null&&!(tx>=18&&tx<=600))return err('Bitte prüfe die Ablage.');if(tx!=null&&!ham(tx)&&!kept){if(noTx(tx))return err(`Im ${noTx(tx)} legt die App keine Sendekanäle an. Wähle bei „Senden“ den Eintrag „Nur Empfang“.`);if(!$('k-own-ok').checked)return err('Setze das Häkchen, wenn du hier senden können möchtest. Sonst wähle bei „Senden“ den Eintrag „Nur Empfang“.');}
   const o=ed.isNew?{r:Array(16).fill(0),m:Array(8).fill(0),u:true,s:false}:{r:[...ed.base.r],m:[...ed.base.m],u:ed.base.u,s:ed.base.s},old=ed.isNew?null:channel(work(),n);
   if(!old||old.rx!==rx)o.r.splice(0,4,...toBcd(Math.round(rx*1e5),4));
   if(!old||(old.tx??null)!==tx)o.r.splice(4,4,...(tx==null?[255,255,255,255]:toBcd(Math.round(tx*1e5),4)));
@@ -475,8 +480,8 @@ const glyph=c=>line(GLYPH[c.tx==null?'e':Math.abs(c.tx-c.rx)<1e-6?'s':'r']);
 function paintBandDial(all){const b=$('c-dial');b.hidden=delMode||!image||band==='x';if(b.hidden)return;const a=bandInfo(image,image[0x300c]===1?1:0),out=[];
   for(const[k,rg,l]of[['2-m',RANGES[0],'2-m-Band'],['70-cm',RANGES[1],'70-cm-Band']]){if(band!=='all'&&band!==k)continue;const f=all.filter(c=>ham(c.rx)===k).map(c=>c.rx),on=a.rx&&ham(a.rx)===k;out.push(el('div','stack',el('div','bar mut',el('span','',`${f.length} ${f.length===1?'Kanal':'Kanäle'} im ${l}`),on?el('span','acc mono',`Band ${image[0x300c]===1?'B':'A'} ${mhz(a.rx,4)}`):null),dial(rg,on?a.rx:null,f)));}b.replaceChildren(...out);}
 function describe(n,e){const f=x=>{const im=put(new Uint8Array(SIZE),n,x),c=channel(im,n);return c&&{Name:c.name||'Ohne Namen',Empfang:mhz(c.rx),Senden:c.tx==null?'Gesperrt':mhz(c.tx),Leistung:c.power,'Ton beim Senden':c.txTone,'Ton beim Empfang':c.rxTone,Betriebsart:(c.am?'AM':'FM')+(c.narrow?' schmal':c.am?'':' breit'),Suchlauf:c.scan?'Ja':'Nein'};},a=f(e.was),b=f(e.now);
-  if(!b)return{t:`Kanal ${n} löschen`,l:[['Bisher',`${a.Name}, ${a.Empfang}`,null]]};if(!a)return{t:`Kanal ${n} neu`,l:Object.entries(b).slice(0,4).map(([k,v])=>[k,null,v])};
-  return{t:`Kanal ${n}, ${a.Name}`,l:Object.keys(b).filter(k=>a[k]!==b[k]).map(k=>[k,a[k],b[k]])};}
+  if(!b)return{t:`Kanal ${n} löschen`,l:[['Bisher',`${a.Name}, ${a.Empfang}`,null]]};const own=b.Senden!=='Gesperrt'&&!ham(+b.Senden)&&a?.Senden!==b.Senden?[['','Sendet außerhalb der Amateurfunkbänder',null]]:[];if(!a)return{t:`Kanal ${n} neu`,l:[...Object.entries(b).slice(0,4).map(([k,v])=>[k,null,v]),...own]};
+  return{t:`Kanal ${n}, ${a.Name}`,l:Object.keys(b).filter(k=>a[k]!==b[k]).map(k=>[k,a[k],b[k]]).concat(own)};}
 async function writeEdits(){const list=[...edits].sort((a,b)=>a[0]-b[0]),ns=list.map(x=>x[0]),sl=[...sets].map(([k,e])=>[ALLSETS.get(k),e]);await job(async()=>{await connect();let ok=false;
   try{const before=await readAll('Schritt 1 von 3: auslesen …');await logout();
     for(const[n,e]of list){const c=snap(before,n);if(!sameSnap(c,e.was)&&!sameSnap(c,e.now))throw new Error(`Kanal ${n} wurde am Gerät inzwischen geändert. Verwirf diese Änderung und lies neu aus. Nichts geschrieben.`);}
@@ -772,7 +777,7 @@ $('b-disc').onclick=()=>{try{dev.gatt.disconnect();}catch{}setTimeout(()=>{if(co
 $('b-save').onclick=async()=>{const n=`TD-H9-Original-${new Date(orig.t).toISOString().slice(0,10)}.img`,f=new File([orig.b],n,{type:'application/octet-stream'});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return;}catch(e){if(e.name==='AbortError')return;}}const a=el('a','');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);};
 $('b-open').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const b=new Uint8Array(await f.arrayBuffer());if(!validImage(b)){say('Das ist keine TD-H9-Sicherung.','bad');return;}image=b;imageInfo={file:f.name};fileImg={b,n:f.name};rsrc='file';say('Sicherung geöffnet, nur zur Ansicht. Unter „Wiederherstellen“ kannst du sie ins Gerät schreiben.','ok');paint();};
-$('q').oninput=paintChannels;$('b-import').onclick=()=>go('import');$('b-setup').onclick=()=>go('aprsset');$('b-listen').onclick=toggleListen;$('b-log').onclick=$('b-log2').onclick=$('b-log3').onclick=copyLog;$('b-pack').onclick=runPack;$('b-delmode').onclick=()=>{delMode=true;say('');paintChannels();scrollTo(0,0);};$('b-deldone').onclick=()=>{delMode=false;paintChannels();scrollTo(0,0);};$('b-csv').onclick=()=>$('csvfile').click();$('b-tpl').onclick=()=>saveFile('TD-H9-Vorlage.csv','\ufeff'+TEMPLATE,'text/csv');
+$('q').oninput=paintChannels;$('b-import').onclick=()=>go('import');$('b-setup').onclick=()=>go('aprsset');$('b-listen').onclick=toggleListen;$('b-log').onclick=$('b-log2').onclick=$('b-log3').onclick=copyLog;$('b-pack').onclick=runPack;$('b-delmode').onclick=()=>{delMode=true;say('');paintChannels();scrollTo(0,0);};$('b-deldone').onclick=()=>{delMode=false;paintChannels();scrollTo(0,0);};$('k-own-ok').onchange=()=>{$('k-err').hidden=true;};$('b-csv').onclick=()=>$('csvfile').click();$('b-tpl').onclick=()=>saveFile('TD-H9-Vorlage.csv','\ufeff'+TEMPLATE,'text/csv');
 $('csvfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const b=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b);}catch{t=new TextDecoder('windows-1252').decode(b);}openPack(csvPack(t,f.name));}catch(x){say(x.message||String(x),'bad');scrollTo(0,0);}};
 $('b-unpack').onclick=undoPack;$('i-start').onchange=()=>{start=+$('i-start').value;};
 $('w-ok').onchange=paintWrite;$('tx-ok').onchange=()=>{txOk=$('tx-ok').checked;log(txOk?'Senden freigegeben.':'Senden gesperrt.');};$('b-msg').onclick=sendMsg;$('b-yes').onclick=()=>{store.set('bsw',true);$('b-ask').hidden=true;log('Umschalten auf Band B am Display bestätigt.');say('Gut. Ab jetzt schaltet die App selbst um. Du kannst nun senden.','ok');};$('b-no').onclick=()=>{store.set('bsw',false);$('b-ask').hidden=true;log('Umschalten auf Band B: Anzeige folgt NICHT.');say('Senden ist jetzt gesperrt. Bitte schick mir das Protokoll.','bad');};$('m-text').oninput=msgLen;$('m-to').oninput=()=>paintAprs();$('b-pos').onclick=()=>askPos().then(paintIf);$('pos-no').onclick=()=>{posAsk=null;$('pos-ask').hidden=true;paintAprs();};$('pos-yes').onclick=sendPos;$('b-rest').onclick=()=>{$('r-ok').checked=false;go('restore');};$('r-ok').onchange=paintRestore;$('b-restore').onclick=restore;$('b-write').onclick=writeEdits;$('k-cancel').onclick=()=>go('kanaele');$('k-form').onsubmit=e=>{e.preventDefault();finish();};$('k-del').onclick=erase;
