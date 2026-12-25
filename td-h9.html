@@ -53,7 +53,7 @@ input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--acc);fle
 .seg button[aria-pressed=true]{background:var(--fg);color:var(--bg);font-weight:600}
 #c-acts{gap:11px}#c-acts .link{padding-left:0;padding-right:0}
 .x{width:44px;height:44px;border:1px solid var(--mut);border-radius:10px;color:var(--bad);font-size:24px;line-height:1;text-align:center;padding:0}
-#s-bar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:10px 0;background:var(--bg);box-shadow:0 24px 0 var(--bg)}#s-bar .btn{padding:0 4px;font-size:15px;font-weight:500}#s-bar .btn:disabled{color:var(--mut)!important;border-color:var(--line)!important}.nm{display:flex;align-items:center;gap:7px}.ch svg.sc{color:var(--ok);flex-shrink:0}
+#s-bar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:10px 0;background:var(--bg);box-shadow:0 24px 0 var(--bg)}#s-bar .btn{padding:0 4px;font-size:15px;font-weight:500}#s-bar .btn:disabled{color:var(--mut)!important;border-color:var(--line)!important}.ft{display:flex;flex-direction:column;align-items:flex-end;gap:5px}.ft .f{line-height:1.1}.tags{display:flex;gap:10px;font-size:12px;line-height:1.2;color:#6d868d}.tags .grp{display:flex;gap:5px}.tags .grp span{border-bottom:1px solid transparent}.tags .scn{text-decoration:line-through}.tags .scn.on{text-decoration:none;color:var(--ok)}.tags .pw{min-width:32px;justify-content:flex-end}.tags .pw .on{color:var(--acc);border-color:var(--acc)}.tags .bw .on{color:var(--fg);border-color:var(--fg)}
 .gone b{text-decoration:line-through;color:var(--mut)}
 .ch{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:66px;border-bottom:1px solid var(--line);width:100%}
 .ch .n{font-weight:400;font-size:17px;color:var(--mut)}.ch .f{font-size:22px}
@@ -212,7 +212,7 @@ svg.map{background:none;border-radius:0}svg.map g[role=button]{cursor:pointer}
 <script>
 'use strict';
 /* ---------- Grundlagen ---------- */
-const VERSION='Fassung 19';
+const VERSION='Fassung 20';
 const $=id=>document.getElementById(id), pause=ms=>new Promise(r=>setTimeout(r,ms));
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ');
 const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
@@ -810,8 +810,10 @@ function paintAprs(){
 const TABS=[['geraet','Gerät'],['kanaele','Kanäle'],['aprs','APRS'],['einst','Einstellungen'],['schreiben','Schreiben']],PARENT={restore:'geraet',leeren:'geraet',kanal:'kanaele',import:'kanaele',paket:'kanaele',aprsset:'aprs'};
 const O=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`,ICON={geraet:['M8 7h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM9 7V2M9 11h4M9 14h4'],kanaele:['M3 6h16M3 11h16M3 16h16M7 4v4M14 9v4M10 14v4'],aprs:[O(11,11,8),O(11,11,3),'M11 1v4M11 17v4M1 11h4M17 11h4'],einst:['M3 6h8M15 6h4M3 16h3M10 16h9',O(13,6,2),O(8,16,2)],schreiben:['M11 3v11M7 10l4 4 4-4M4 19h14']};
 let page='geraet',band='all',delMode=false,sel=new Set(),selNote='';
-const scanMark=()=>{const s=line(O(9.5,9.5,6),'M14 14l6 6');for(const[k,v]of Object.entries({width:16,height:16,class:'sc',role:'img','aria-label':'Im Suchlauf','stroke-width':1.6}))s.setAttribute(k,v);s.removeAttribute('aria-hidden');return s;};
-const nameOf=c=>el('span','nm',el('b','',c.name||'Ohne Namen'),c.scan?scanMark():null);
+// Kleine Zeile unter der Frequenz: Suchlauf, Bandbreite (N schmal, W breit) und Sendeleistung (L, M, H) oder RX
+function tags(c){const grp=(k,l,on)=>el('span','grp '+k,...[...l].map(x=>el('span',x===on?'on':'',x))),p={Niedrig:'L',Mittel:'M',Hoch:'H'}[c.power],t=el('span','mono tags',el('span','scn'+(c.scan?' on':''),'SCAN'),grp('bw','NW',c.narrow?'N':'W'),c.tx==null?el('span','grp pw rx','RX'):grp('pw','LMH',p));
+  t.setAttribute('role','img');t.setAttribute('aria-label',`${c.scan?'Im Suchlauf':'Nicht im Suchlauf'}, ${c.narrow?'schmal':'breit'}, ${c.tx==null?'nur Empfang':'Leistung '+c.power.toLowerCase()}`);return t;}
+const freqTags=c=>el('span','ft',el('span','mono f',mhz(c.rx,4)),tags(c));
 // Alles hier merkt nur vor. Geschrieben wird erst unter „Schreiben“.
 function selScan(v){const w=work(),l=[...sel].filter(n=>flag(w,SCAN,n)!==v);for(const n of l)stage(n,{...snap(w,n),s:v});selNote=l.length?`Suchlauf ${v?'an':'aus'} für ${kan(l.length)} vorgemerkt. Ins Funkgerät kommt es unter „Schreiben“.`:`Der Suchlauf war dort schon ${v?'an':'aus'}.`;sel.clear();paint();}
 function selDel(){const l=[...sel].filter(n=>!onBand(n)),h=[...sel].filter(n=>onBand(n));for(const n of l)mark(n);selNote=(l.length?`${kan(l.length)} zum Löschen vorgemerkt. Gelöscht wird erst unter „Schreiben“.`:'')+(h.length?` Kanal ${h.join(' und ')} bleibt, weil er am Gerät auf Band A oder B eingestellt ist.`:'');sel.clear();paint();}
@@ -825,11 +827,11 @@ function paintChannels(){seg($('bands'),[['all','Alle'],['2-m','2 m'],['70-cm','
   paintBandDial(all);
   if(delMode){$('c-note').textContent=selNote||'Hake Kanäle an und wähle dann unten, was geschehen soll.';
     const can=l.filter(c=>!isGone(c.n)).map(c=>c.n),every=can.length>0&&can.every(n=>sel.has(n));$('b-selall').textContent=every?'Keine':'Alle';$('b-selall').disabled=!can.length;$('b-selall').onclick=()=>{for(const n of can)every?sel.delete(n):sel.add(n);selNote='';paintChannels();};
-    $('chlist').replaceChildren(...(l.length?l.map(c=>{const g=isGone(c.n),on=onBand(c.n),nm=c.name||'Ohne Namen',f=el('span','mono f',mhz(c.rx,4));
+    $('chlist').replaceChildren(...(l.length?l.map(c=>{const g=isGone(c.n),on=onBand(c.n),nm=c.name||'Ohne Namen',f=freqTags(c);
       if(g){const x=el('button','link','Behalten');x.id='del-'+c.n;x.disabled=busy;x.setAttribute('aria-label',`Kanal ${c.n}, ${nm}, doch behalten`);x.onclick=()=>{unmark(c.n);selNote='';paint();};return el('div','ch del gone',el('span',''),el('span','stack',el('b','',nm),el('span','bad',`Kanal ${c.n}, wird gelöscht`)),x);}
       const x=document.createElement('input');x.type='checkbox';x.id='sel-'+c.n;x.checked=sel.has(c.n);x.disabled=busy;x.onchange=()=>{x.checked?sel.add(c.n):sel.delete(c.n);selNote='';paintChannels();$('sel-'+c.n)?.focus({preventScroll:true});};
-      return el('label','ch del',x,el('span','stack',nameOf(c),el('span',edits.has(c.n)?'acc':'mut',`Kanal ${c.n}, ${on?`auf Band ${on} eingestellt`:edits.has(c.n)?'geändert':offset(c)}`)),f);}):[el('p','sub','Kein Kanal passt zur Suche.')]));return;}
-  $('chlist').replaceChildren(...(l.length?l.map(c=>{const b=el('button','ch',el('span','mono n',String(c.n)),glyph(c),el('span','stack',nameOf(c),el('span',edits.has(c.n)&&editable()?'acc':'mut',(edits.has(c.n)&&editable()?'Geändert, ':'')+`${offset(c)}, ${c.am?'AM':c.narrow?'schmal':'breit'}`)),el('span','mono f',mhz(c.rx,4)));b.onclick=()=>edit(c.n);return b;}):[el('p','sub','Kein Kanal passt zur Suche.')]));}
+      return el('label','ch del',x,el('span','stack',el('b','',c.name||'Ohne Namen'),el('span',edits.has(c.n)?'acc':'mut',`Kanal ${c.n}, ${on?`auf Band ${on} eingestellt`:edits.has(c.n)?'geändert':offset(c)}`)),f);}):[el('p','sub','Kein Kanal passt zur Suche.')]));return;}
+  $('chlist').replaceChildren(...(l.length?l.map(c=>{const b=el('button','ch',el('span','mono n',String(c.n)),glyph(c),el('span','stack',el('b','',c.name||'Ohne Namen'),el('span',edits.has(c.n)&&editable()?'acc':'mut',edits.has(c.n)&&editable()?'Geändert':`${offset(c)}${c.am?', AM':''}`)),freqTags(c));b.onclick=()=>edit(c.n);return b;}):[el('p','sub','Kein Kanal passt zur Suche.')]));}
 function paint(){
   $('tabs').replaceChildren(...TABS.map(([p,l])=>{const b=el('button','',line(...ICON[p]),p==='schreiben'&&count()?`${l} (${count()})`:l);if((PARENT[page]||page)===p)b.setAttribute('aria-current','page');b.onclick=()=>go(p);return b;}));
   $('conn').textContent=connected?'Verbunden':'Nicht verbunden';$('conn').className=connected?'ok':'mut';$('b-disc').hidden=!connected;$('b-disc').disabled=$('b-connect').disabled=$('b-open').disabled=busy;$('b-connect').textContent=connected?'Neu auslesen':'Verbinden und auslesen';

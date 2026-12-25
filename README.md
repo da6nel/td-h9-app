@@ -12,6 +12,7 @@ Web-App, mit der du das Handfunkgerät **TIDRADIO TD-H9** per Bluetooth vom iPho
 
 - **Auslesen und sichern:** liest den gesamten Speicher, legt beim ersten Mal eine Originalsicherung an und kann sie zurückschreiben
 - **Kanäle:** suchen, bearbeiten, neu anlegen und mehrere auf einmal löschen
+- **Auf einen Blick:** Unter jeder Frequenz steht, ob der Kanal im Suchlauf ist (SCAN), ob er schmal oder breit ist (N, W) und mit welcher Leistung er sendet (L, M, H; RX heißt nur Empfang)
 - **Suchlauf:** für ein ganzes Paket oder für mehrere Kanäle auf einmal an- und ausschalten
 - **Kanalspeicher leeren:** löscht alle Kanäle außer APRS (144,800 MHz) und dem auf Band A oder B eingestellten Kanal, mit Sicherung vorab
 - **Kanalpakete:** Seefunk Rügen, PMR446, Freenet, Flugwetter, Raumstation und Satelliten, Anruf und Direktverkehr, Relais Rügen, Relais Mittelsachsen; nur bei ausreichend freien Plätzen und einzeln wieder entfernbar
