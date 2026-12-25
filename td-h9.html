@@ -197,7 +197,7 @@ svg.map{background:none;border-radius:0}svg.map g[role=button]{cursor:pointer}
 <script>
 'use strict';
 /* ---------- Grundlagen ---------- */
-const VERSION='Fassung 15';
+const VERSION='Fassung 16';
 const $=id=>document.getElementById(id), pause=ms=>new Promise(r=>setTimeout(r,ms));
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ');
 const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
@@ -544,7 +544,7 @@ const PACKS=[
  {id:'see',g:0,name:'Seefunk Rügen',sub:'Verkehrszentralen und Notruf',src:'Zuordnung nach ELWIS. Dort keinesfalls senden.',ch:[['SEE 16','Not- und Anrufkanal',156.8],['SASSNITZ','Kanal 13, Ostseite Rügen',156.65],['STRALSND','Kanal 67, West und Nord',156.375],['WOLGAST','Kanal 9, Greifswalder Bodden',156.45],['WARNEMDE','Kanal 73, bis Darßer Ort',156.675]]},
  {id:'pmr',g:0,name:'PMR446',sub:'Jedermannfunk 446 MHz',src:'Senden ist gesperrt, dafür sind nur zugelassene PMR-Geräte erlaubt.',ch:Array.from({length:16},(_,i)=>['PMR '+(i+1),'Kanal '+(i+1),+(446.00625+i*.0125).toFixed(5),N])},
  {id:'free',g:0,name:'Freenet',sub:'Jedermannfunk 149 MHz',src:'Senden ist gesperrt, dafür sind nur zugelassene Freenet-Geräte erlaubt.',ch:[149.025,149.0375,149.05,149.0875,149.1,149.1125].map((f,i)=>['FREENET'+(i+1),'Kanal '+(i+1),f,N])},
- {id:'wetter',g:0,name:'Flugwetter',sub:'Automatische Ansagen, AM',src:'Nur Wetteransagen, keine Gespräche. Sprechfunk zwischen Piloten und Lotsen darf man in Deutschland nicht gezielt abhören. Auch bei den Ansagen ist die Rechtslage nicht ausdrücklich geklärt.',ch:[['VOLMET B','Wetter Berlin',128.4,{am:1}],['VOLMET H','Wetter Bremen',127.4,{am:1}],['ATIS DD','Flughafen Dresden',118.875,{am:1}],['ATIS BER','Flughafen Berlin',123.775,{am:1}]]},
+ {id:'wetter',g:0,name:'Flugwetter',sub:'Automatische Ansagen, AM',src:'Nur Wetteransagen, keine Gespräche. Sprechfunk zwischen Piloten und Lotsen darf man in Deutschland nicht gezielt abhören. Auch bei den Ansagen ist die Rechtslage nicht ausdrücklich geklärt. Frequenzen: Stand August 2026.',ch:[['ATIS DD','Flughafen Dresden',118.875,{am:1}],['ATIS LEJ','Flughafen Leipzig/Halle',123.95,{am:1}],['ATIS BER','Flughafen Berlin',123.775,{am:1}],['ATIS HAM','Flughafen Hamburg',124.325,{am:1}]]},
  {id:'sat',g:0,name:'Raumstation und Satelliten',sub:'ISS und SO-50',src:'Zu hören nur, während die Station über dir vorbeizieht, meist wenige Minuten. Auf 70 cm verschiebt sich die Frequenz dabei um bis zu 10 kHz.',ch:[['ISS 2M','Sprache und Bilder (SSTV)',145.8],['ISS 70CM','Sprechfunk-Relais',437.8],['ISS APRS','Datenfunk',145.825],['SO-50','Satellit, FM-Relais',436.795]]},
  {id:'ruf',g:1,name:'Anruf und Direktverkehr',sub:'2 m und 70 cm',src:'Auf den Anruffrequenzen nur rufen, dann für das Gespräch wechseln.',ch:[['2M ANRUF','Anruf 2 m',145.5,tx_(145.5,0)],['70 ANRUF','Anruf 70 cm',433.5,tx_(433.5,0)],['2M S55','OV Freiberg, FM schmal',145.225,tx_(145.225,0)]]},
  {id:'rrueg',g:1,name:'Relais Rügen',sub:'Bergen und Greifswald',src:'DB0RUG laut DARC-Ortsverband Rügen. Ob DB0GWD noch läuft, ist unklar.',ch:[['DB0RUG','Bergen, −0,6 MHz, 1750 Hz',145.6,tx_(145.6,-.6)],['DB0GWD','Greifswald, −0,6 MHz, 88,5 Hz',145.675,tx_(145.675,-.6,{tt:885})]]},
