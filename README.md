@@ -2,6 +2,8 @@
 
 Web-App, mit der du das Handfunkgerät **TIDRADIO TD-H9** per Bluetooth vom iPhone aus verwaltest: Kanäle, Einstellungen und APRS. Eine einzige HTML-Datei, ohne Konto, ohne Server im Hintergrund, ohne Kabel.
 
+**App öffnen: <https://da6nel.github.io/td-h9-app/>** (auf dem iPhone im Browser Bluefy)
+
 ![Gerät, Kanäle, Paket und APRS-Karte](bilder/uebersicht.png)
 
 *English: A German-language, single-file web app that manages the TIDRADIO TD-H9 handheld over Bluetooth (Web Bluetooth): channels, settings, channel packs, CSV import, backup and APRS. On iPhone it needs the Bluefy browser. MIT licensed.*
@@ -28,21 +30,23 @@ Die Bilder zeigen Beispieldaten aus einem simulierten Funkgerät.
 | Funkgerät | TIDRADIO TD-H9 mit eingeschaltetem Bluetooth |
 | Handy | iPhone |
 | Browser | **Bluefy**, kostenlos im App Store. Safari und Chrome auf dem iPhone können kein Web Bluetooth. |
-| Webspace | eine Adresse mit **https://**, zum Beispiel eigener Webspace oder GitHub Pages |
 | Zum Senden | Amateurfunkzulassung und eigenes Rufzeichen |
 
 Andere Browser mit Web Bluetooth, etwa Chrome auf Android oder am Computer, könnten ebenfalls gehen. Getestet ist das nicht.
 
 ## Installation
 
-1. Lade [`td-h9.html`](td-h9.html) herunter. Mehr Dateien braucht die App nicht.
-2. Lege die Datei auf deinen Webspace, zum Beispiel per FTP. Die Adresse muss mit `https://` beginnen.
-3. Öffne die Adresse auf dem iPhone in **Bluefy** und erlaube Bluetooth.
-4. Schalte am TD-H9 Bluetooth ein und bleib auf dem normalen Kanalbildschirm.
-5. Tippe auf **Verbinden und auslesen** und wähle dein Gerät (`TD-H9-…`).
-6. Tippe nach dem ersten Auslesen auf **Sichern** und bewahre die Originalsicherung gut auf.
+1. Installiere **Bluefy** aus dem App Store.
+2. Öffne darin <https://da6nel.github.io/td-h9-app/> und erlaube Bluetooth.
+3. Schalte am TD-H9 Bluetooth ein und bleib auf dem normalen Kanalbildschirm.
+4. Tippe auf **Verbinden und auslesen** und wähle dein Gerät (`TD-H9-…`).
+5. Tippe nach dem ersten Auslesen auf **Sichern** und bewahre die Originalsicherung gut auf.
 
-Zum Aktualisieren ersetzt du die Datei an derselben Adresse. Sicherung und installierte Pakete merkt sich der Browser je Adresse.
+Sicherung und installierte Pakete merkt sich der Browser je Adresse. Bleib deshalb bei einer Adresse.
+
+### Auf eigenem Webspace
+
+Lade [`td-h9.html`](td-h9.html) herunter und lege die Datei auf deinen Webspace, zum Beispiel per FTP. Mehr Dateien braucht die App nicht. Die Adresse muss mit `https://` beginnen. Zum Aktualisieren ersetzt du die Datei an derselben Stelle.
 
 ### So kommen Änderungen ins Gerät
 
@@ -79,7 +83,7 @@ Dies ist ein privates Projekt und steht in keiner Verbindung zu TIDRADIO.
 
 ## Datenschutz
 
-Die App lädt nichts nach und schickt keine Daten an einen Server. Sicherungen und Vormerkungen liegen im Browser auf deinem Handy. Was du per APRS sendest, ist öffentlich.
+Die App selbst lädt nichts nach und schickt keine Daten an einen Server. Öffnest du sie über GitHub Pages, sieht GitHub wie bei jeder Webseite deinen Abruf. Sicherungen und Vormerkungen liegen im Browser auf deinem Handy. Was du per APRS sendest, ist öffentlich.
 
 ## Selbst bauen
 
