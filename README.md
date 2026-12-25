@@ -11,7 +11,9 @@ Web-App, mit der du das Handfunkgerät **TIDRADIO TD-H9** per Bluetooth vom iPho
 ## Was die App kann
 
 - **Auslesen und sichern:** liest den gesamten Speicher, legt beim ersten Mal eine Originalsicherung an und kann sie zurückschreiben
-- **Kanäle:** suchen, bearbeiten, neu anlegen und löschen
+- **Kanäle:** suchen, bearbeiten, neu anlegen und mehrere auf einmal löschen
+- **Suchlauf:** für ein ganzes Paket oder für mehrere Kanäle auf einmal an- und ausschalten
+- **Kanalspeicher leeren:** löscht alle Kanäle außer APRS (144,800 MHz) und dem auf Band A oder B eingestellten Kanal, mit Sicherung vorab
 - **Kanalpakete:** Seefunk Rügen, PMR446, Freenet, Flugwetter, Raumstation und Satelliten, Anruf und Direktverkehr, Relais Rügen, Relais Mittelsachsen; nur bei ausreichend freien Plätzen und einzeln wieder entfernbar
 - **CSV-Import:** eigene Liste nach Vorlage oder ein Export aus CHIRP
 - **Einstellungen:** mit einer Erklärung zu jedem Punkt
@@ -50,7 +52,7 @@ Lade [`td-h9.html`](td-h9.html) herunter und lege die Datei auf deinen Webspace,
 
 ### So kommen Änderungen ins Gerät
 
-Änderungen werden zuerst nur vorgemerkt. Erst unter **Schreiben** und nach deiner Bestätigung gehen sie ins Funkgerät. Kanalpakete schreibt die App direkt nach „Kanäle übernehmen“. Geschrieben werden nur die geänderten Stellen, jede wird zurückgelesen, und danach prüft die App den gesamten Speicher.
+Änderungen werden zuerst nur vorgemerkt. Erst unter **Schreiben** und nach deiner Bestätigung gehen sie ins Funkgerät. Kanalpakete schreibt die App direkt nach „Kanäle übernehmen“, und das Leeren des Kanalspeichers beginnt direkt nach dem Sichern. Geschrieben werden nur die geänderten Stellen, jede wird zurückgelesen, und danach prüft die App den gesamten Speicher.
 
 ### APRS einstellen
 
@@ -77,7 +79,7 @@ Namen haben höchstens 8 Zeichen. Bleibt „Senden“ leer, wird es ein reiner E
 - **Empfang:** Nicht alles, was sich empfangen lässt, darf man auch abhören. Es gelten die Regeln deines Landes.
 - **Kanaldaten:** Relais und Frequenzen können veraltet sein, die sächsische Relaisliste hat den Stand Juli 2022.
 - **Auf eigene Gefahr:** Die App schreibt in den Speicher des Funkgeräts. Mach vorher eine Sicherung. Eine Gewährleistung gibt es nicht.
-- **Prüfstand:** Am echten Gerät erprobt sind Auslesen, Kanäle und Einstellungen schreiben, das Paket Seefunk sowie APRS-Empfang und -Senden. Das Wiederherstellen einer Sicherung und die neueren Funktionen (weitere Pakete, CSV-Import, Löschen in der Liste) sind bisher nur am simulierten Gerät geprüft.
+- **Prüfstand:** Am echten Gerät erprobt sind Auslesen, Kanäle und Einstellungen schreiben, das Paket Seefunk sowie APRS-Empfang und -Senden. Das Wiederherstellen einer Sicherung und die neueren Funktionen (weitere Pakete, CSV-Import, Löschen in der Liste, Suchlauf für mehrere Kanäle, Kanalspeicher leeren) sind bisher nur am simulierten Gerät geprüft.
 
 Dies ist ein privates Projekt und steht in keiner Verbindung zu TIDRADIO.
 

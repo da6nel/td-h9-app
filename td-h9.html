@@ -53,6 +53,7 @@ input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--acc);fle
 .seg button[aria-pressed=true]{background:var(--fg);color:var(--bg);font-weight:600}
 #c-acts{gap:11px}#c-acts .link{padding-left:0;padding-right:0}
 .x{width:44px;height:44px;border:1px solid var(--mut);border-radius:10px;color:var(--bad);font-size:24px;line-height:1;text-align:center;padding:0}
+#s-bar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:10px 0;background:var(--bg);box-shadow:0 24px 0 var(--bg)}#s-bar .btn{padding:0 4px;font-size:15px;font-weight:500}#s-bar .btn:disabled{color:var(--mut)!important;border-color:var(--line)!important}.nm{display:flex;align-items:center;gap:7px}.ch svg.sc{color:var(--ok);flex-shrink:0}
 .gone b{text-decoration:line-through;color:var(--mut)}
 .ch{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:66px;border-bottom:1px solid var(--line);width:100%}
 .ch .n{font-weight:400;font-size:17px;color:var(--mut)}.ch .f{font-size:22px}
@@ -82,8 +83,8 @@ input[type=search],input[type=text],select,textarea,.x{border-radius:6px}
 input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1.3px solid var(--edge);border-radius:4px;background:center/16px no-repeat}
 input[type=checkbox]:checked{border-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffb547' stroke-width='1.6'%3E%3Cpath d='M2.5 8.5l3.7 3.7 7.3-8'/%3E%3C/svg%3E")}
 input[type=checkbox]:disabled{opacity:.5}
-.ch{grid-template-columns:30px 22px minmax(0,1fr) auto;gap:10px;min-height:60px}.ch.del{grid-template-columns:30px minmax(0,1fr) auto}.ch .n{font-size:16px}.ch .f{font-size:21px}.ch .mut,.ch .acc,.ch .stack .bad{font-size:13px}.ch svg{color:var(--mut)}
-#c-acts{gap:16px}.pk{grid-template-columns:22px minmax(0,1fr) auto}
+.ch{grid-template-columns:30px 22px minmax(0,1fr) auto;gap:10px;min-height:60px}.ch.del{grid-template-columns:22px minmax(0,1fr) auto;gap:14px}.ch .n{font-size:16px}.ch .f{font-size:21px}.ch .mut,.ch .acc,.ch .stack .bad{font-size:13px}.ch svg{color:var(--mut)}
+#b-wipe:not(:disabled){background:var(--bad);border-color:var(--bad);color:var(--ink)}#c-acts{gap:16px}.pk{grid-template-columns:22px minmax(0,1fr) auto}
 nav{padding:4px 4px calc(6px + env(safe-area-inset-bottom))}nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;min-width:54px;font-size:12px;color:var(--mut);white-space:nowrap}nav button[aria-current=page]{background:none;color:var(--acc)}
 svg.map{background:none;border-radius:0}svg.map g[role=button]{cursor:pointer}
 </style>
@@ -103,18 +104,20 @@ svg.map{background:none;border-radius:0}svg.map g[role=button]{cursor:pointer}
 <div class="row"><div class="stack"><b id="o-title">Noch keine Originalsicherung</b><span class="mut" id="o-info">Entsteht beim ersten Auslesen</span></div><button class="link" id="b-save" disabled>Sichern</button></div>
 <div class="row"><div class="stack"><b>Sicherung ansehen</b><span class="mut">.img-Datei vom iPhone laden</span></div><button class="link" id="b-open">Wählen</button></div>
 <div class="row"><div class="stack"><b>Wiederherstellen</b><span class="mut">Fragt vorher noch einmal nach</span></div><button class="link" id="b-rest">Öffnen</button></div>
+<div class="row"><div class="stack"><b>Kanalspeicher leeren</b><span class="mut">Alle Kanäle außer APRS löschen</span></div><button class="link" id="b-wipepage">Öffnen</button></div>
 </div>
 <input type="file" id="file" hidden aria-label="Sicherungsdatei">
 <details><summary>Protokoll</summary><div id="log"></div><button class="btn" id="b-log" style="margin-top:10px">Protokoll kopieren</button><textarea id="manual" rows="5" readonly hidden aria-label="Text zum manuellen Kopieren"></textarea></details>
 </section>
 
 <section class="page" id="p-kanaele" hidden>
-<div class="bar"><h1 id="c-title">Kanäle</h1><button class="btn a" id="b-deldone" style="width:auto;min-height:44px" hidden>Fertig</button><div class="bar" id="c-acts"><button class="link" id="b-delmode">Löschen</button><button class="link" id="b-import">Importieren</button><button class="link" id="b-new">Neu</button></div></div>
+<div class="bar" style="flex-wrap:wrap"><h1 id="c-title">Kanäle</h1><div class="bar" id="s-acts" style="gap:18px" hidden><button class="link" id="b-selall">Alle</button><button class="link" id="b-deldone">Fertig</button></div><div class="bar" id="c-acts"><button class="link" id="b-delmode">Auswählen</button><button class="link" id="b-import">Importieren</button><button class="link" id="b-new">Neu</button></div></div>
 <input type="search" id="q" aria-label="Kanäle durchsuchen" placeholder="Name, Nummer oder Frequenz">
 <div class="hero" id="c-dial" hidden></div>
 <div class="seg" id="bands"></div>
 <p class="sub" id="c-note" hidden></p>
 <div id="chlist"></div>
+<div id="s-bar" hidden><button class="btn" id="b-scan1">Suchlauf an</button><button class="btn" id="b-scan0">Suchlauf aus</button><button class="btn" id="b-seldel" style="border-color:var(--bad);color:var(--bad)">Löschen</button></div>
 </section>
 
 <section class="page" id="p-kanal" hidden>
@@ -143,6 +146,7 @@ svg.map{background:none;border-radius:0}svg.map g[role=button]{cursor:pointer}
 <div class="back"><button class="link" data-go="import">Zurück</button><h1 id="i-title"></h1></div>
 <div class="hero"><div class="mono" id="i-count" style="font-size:25px"></div><span id="i-kind" class="mut"></span><div id="i-dial" class="stack" style="gap:10px"></div></div>
 <div id="i-form" class="page" style="display:flex;flex-direction:column;gap:14px"><p class="sub" id="i-notes" hidden></p><button class="link" id="b-all" style="align-self:flex-start"></button><div id="pack"></div>
+<label class="row"><span class="stack"><span>Beim Suchlauf dabei</span><span class="mut">Gilt für alle Kanäle, die du übernimmst</span></span><input type="checkbox" id="i-scan" checked></label>
 <div class="row"><label for="i-start">Ablegen ab freiem Kanal</label><select id="i-start" class="mono" style="font-size:20px"></select></div>
 <p class="sub" id="i-hint"></p><button class="btn a" id="b-pack" disabled></button></div>
 <div id="i-done" class="box" hidden><b id="i-res"></b><p id="i-text"></p><button class="btn" id="b-unpack">Paket wieder entfernen</button><button class="btn" id="b-log3">Protokoll kopieren</button></div>
@@ -184,6 +188,15 @@ svg.map{background:none;border-radius:0}svg.map g[role=button]{cursor:pointer}
 <button class="btn" id="b-restore" style="border-color:var(--bad);color:var(--bad)" disabled>Jetzt wiederherstellen</button>
 </section>
 
+<section class="page" id="p-leeren" hidden>
+<div class="back"><button class="link" data-go="geraet">Zurück</button><h1>Kanalspeicher leeren</h1></div>
+<div class="hero"><span class="mut">So sieht der Speicher danach aus</span><div id="l-cells"></div></div>
+<div id="l-rows"></div>
+<p class="sub">Vorher sichert die App den jetzigen Stand als Datei und merkt ihn sich zusätzlich unter „Wiederherstellen“. Installierte Pakete gelten danach als entfernt.</p><p class="bad" id="l-note" hidden></p>
+<label class="check"><input type="checkbox" id="l-ok"><span>Ja, alle Kanäle außer APRS löschen</span></label>
+<button class="btn" id="b-wipe" disabled></button>
+</section>
+
 <section class="page" id="p-schreiben" hidden>
 <div class="stack"><h1 id="w-title"></h1><p class="sub" id="w-sub"></p></div>
 <div id="w-list"></div>
@@ -197,7 +210,7 @@ svg.map{background:none;border-radius:0}svg.map g[role=button]{cursor:pointer}
 <script>
 'use strict';
 /* ---------- Grundlagen ---------- */
-const VERSION='Fassung 17';
+const VERSION='Fassung 18';
 const $=id=>document.getElementById(id), pause=ms=>new Promise(r=>setTimeout(r,ms));
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ');
 const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
@@ -404,7 +417,8 @@ function keep(im){image=im;for(const[id,e]of Object.entries(packs))if(e.state===
 /* ---------- Bearbeiten ---------- */
 // Eine Änderung merkt sich den Kanal vorher und nachher. Ins Gerät kommt sie erst unter „Schreiben“.
 const snap=(im,n)=>({r:[...im.subarray(recAt(n),recAt(n)+16)],m:[...im.subarray(nameAt(n),nameAt(n)+8)],u:flag(im,USED,n),s:flag(im,SCAN,n)});
-const sameSnap=(a,b)=>same(a.r,b.r)&&same(a.m,b.m)&&a.u===b.u&&a.s===b.s;
+const samePk=(a,b)=>same(a.r,b.r)&&same(a.m,b.m)&&a.u===b.u; // ohne Suchlauf: der darf bei Paketkanälen geändert werden
+const sameSnap=(a,b)=>samePk(a,b)&&a.s===b.s;
 function put(im,n,e){im.set(e.r,recAt(n));im.set(e.m,nameAt(n));for(const[base,v]of[[USED,e.u],[SCAN,e.s]]){const i=base+((n-1)>>3),bit=1<<((n-1)&7);im[i]=v?im[i]|bit:im[i]&~bit;}return im;}
 const edits=new Map(store.get('edits')||[]),saveEdits=()=>store.set('edits',edits.size?[...edits]:null);
 const editable=()=>!!image&&!imageInfo.file;
@@ -522,7 +536,7 @@ async function undoTest(){await job(async()=>{await connect();let ok=false;try{
 
 /* ---------- Wiederherstellen ---------- */
 let rsrc='orig',fileImg=null;
-function sources(){const o=[];if(orig)o.push(['orig','Original',orig.b,`Original vom ${day(orig.t)}, ${clock(orig.t)} Uhr`]);const p=store.get('prev');try{if(p){const b=unb64(p.d);if(validImage(b))o.push(['prev','Davor',b,`Stand vor dem letzten Wiederherstellen, ${day(p.t)}, ${clock(p.t)} Uhr`]);}}catch{}if(fileImg)o.push(['file','Datei',fileImg.b,'Datei '+fileImg.n]);return o;}
+function sources(){const o=[];if(orig)o.push(['orig','Original',orig.b,`Original vom ${day(orig.t)}, ${clock(orig.t)} Uhr`]);const p=store.get('prev');try{if(p){const b=unb64(p.d);if(validImage(b))o.push(['prev','Davor',b,`Stand vor dem letzten Leeren oder Wiederherstellen, ${day(p.t)}, ${clock(p.t)} Uhr`]);}}catch{}if(fileImg)o.push(['file','Datei',fileImg.b,'Datei '+fileImg.n]);return o;}
 const target=(cur,b)=>{const w=cur.slice();for(let a=0;a<MEM;a+=BLOCK)if(known(a))w.set(b.subarray(8+a,8+a+BLOCK),8+a);return w;};
 function paintRestore(){const l=sources(),c=l.find(x=>x[0]===rsrc)||l[0];$('r-src').hidden=l.length<2;if(!c){$('r-title').textContent='Keine Sicherung vorhanden';$('r-sub').textContent='Lies zuerst das Funkgerät aus oder öffne eine .img-Datei.';$('r-list').replaceChildren();$('b-restore').disabled=true;return;}rsrc=c[0];
   seg($('r-src'),l.map(x=>[x[0],x[1]]),rsrc,v=>{rsrc=v;$('r-ok').checked=false;paint();});$('r-title').textContent=c[3];let n=0;
@@ -532,14 +546,40 @@ function paintRestore(){const l=sources(),c=l.find(x=>x[0]===rsrc)||l[0];$('r-sr
     for(const d of ALLSETS.values())if(!same(rawSet(live,d),rawSet(w,d)))rows.push(el('div','row',el('div','stack',el('b','',d[0]),el('span','sub','Jetzt: '+setting(live,d)),el('span','acc','Danach: '+setting(w,d)))));
     n=diff(live,w).length;$('r-sub').textContent=n?`${rows.length} Unterschiede zum letzten ausgelesenen Stand${rows.length?'':', nur in nicht angezeigten Werten'}. Der jetzige Stand wird vorher gemerkt.`:'Das Funkgerät entspricht bereits diesem Stand.';$('r-list').replaceChildren(...rows);}
   $('b-restore').disabled=busy||!n||!$('r-ok').checked;}
+// Merkt den Stand vor einem großen Schreibvorgang. Wurde der vorige unterbrochen, bleibt der ältere, vollständige Stand erhalten.
+function keepPrev(im,own=false){const h=store.get('half');if(store.get('prev')&&(own||h&&Date.now()-h<864e5))return store.set('half',Date.now());return store.set('prev',{d:b64(im),t:Date.now()})&&store.set('half',Date.now());}
 async function restore(){const c=sources().find(x=>x[0]===rsrc);await job(async()=>{await connect();let ok=false;
   try{const before=await readAll('Schritt 1 von 3: auslesen …');await logout();if(c[2][7]!==before[7])throw new Error('Die Betriebsart passt nicht zur Sicherung. Nichts geschrieben.');
-    const want=target(before,c[2]);if(!store.set('prev',{d:b64(before),t:Date.now()}))throw new Error('Der jetzige Stand konnte nicht gemerkt werden. Nichts geschrieben.');
+    const want=target(before,c[2]);if(!keepPrev(before,rsrc==='prev'))throw new Error('Der jetzige Stand konnte nicht gemerkt werden. Nichts geschrieben.');
     log(`Wiederherstellen (${c[1]}), ${diff(before,want).length} Blöcke`);await writeDiff(before,want);
-    const after=await readAll('Schritt 3 von 3: alles prüfen …');await logout();ok=true;const bad=diff(want,after);edits.clear();sets.clear();keep(after);$('r-ok').checked=false;
-    for(const[id,e]of Object.entries(packs)){e.l=e.l.filter(([n,,w])=>sameSnap(snap(after,n),w));if(!e.l.length)delete packs[id];}savePacks();if(test&&isFree(after,test.n)){test=null;store.set('test',null);}
+    const after=await readAll('Schritt 3 von 3: alles prüfen …');await logout();ok=true;const bad=diff(want,after);if(!bad.length){store.set('half',null);if(rsrc==='prev')store.set('prev',{d:b64(before),t:Date.now()});}edits.clear();sets.clear();keep(after);$('r-ok').checked=false;
+    for(const[id,e]of Object.entries(packs)){e.l=e.l.filter(([n,,w])=>samePk(snap(after,n),w));if(!e.l.length)delete packs[id];}savePacks();if(test&&isFree(after,test.n)){test=null;store.set('test',null);}
     if(bad.length){log('Abweichende Blöcke: '+bad.map(a=>`0x${a.toString(16)} soll ${hex(block(want,a))} ist ${hex(block(after,a))}`).join(' | '));say('Nach dem Wiederherstellen weichen noch Stellen ab. Bitte schick mir das Protokoll.','bad');}
     else{log('Wiederhergestellt und vollständig geprüft.');say('Wiederhergestellt und vollständig geprüft.','ok');}
+  }finally{grant=null;if(!ok)await logout();}});}
+
+/* ---------- Kanalspeicher leeren ---------- */
+// Es bleiben: Kanäle auf 144,800 MHz und die auf Band A und B eingestellten Kanäle.
+const isAprs=(im,n)=>{const c=channel(im,n);return!!c&&Math.abs(c.rx-144.8)<1e-4;};
+function wipePlan(im){const p={aprs:[],band:[],del:[]};for(let n=1;n<=199;n++){if(isFree(im,n))continue;if(isAprs(im,n))p.aprs.push(n);else if(im[0xcac]===n||im[0xcad]===n){if(channel(im,n))p.band.push(n);}else p.del.push(n);}return p;}
+function paintWipe(){const ready=editable()&&!!live&&liveRead,p=ready?wipePlan(live):{aprs:[],band:[],del:[]},stay=new Set([...p.aprs,...p.band]),s=svg('svg',{viewBox:'0 0 348 65',class:'dial',role:'img','aria-label':ready?`Belegt bleiben: ${[...stay].join(', ')||'keine'}`:'Noch nicht ausgelesen'});
+  for(let n=1;n<=199;n++){const u=stay.has(n);s.append(svg('rect',{x:(n-1)%40*8.7+.5,y:Math.floor((n-1)/40)*13+.5,width:6,height:9.5,rx:1,fill:u?'#ffb547':'none',stroke:u?'none':'#3d5259'}));}
+  $('l-cells').replaceChildren(s);const row=(a,b,c)=>{const v=el('span','mono '+c,b);v.style.fontSize='18px';return el('div','row',el('span','',a),v);},ch=l=>'Kanal '+l.join(', ');
+  $('l-rows').replaceChildren(...(ready?[row('Wird gelöscht',kan(p.del.length),'bad'),row('Bleibt: APRS',p.aprs.length?ch(p.aprs):'nicht vorhanden',p.aprs.length?'ok':'bad'),...p.band.map(n=>row(`Bleibt: Band ${[live[0xcac]===n?'A':'',live[0xcad]===n?'B':''].filter(Boolean).join(' und ')}`,ch([n]),'ok')),row('Bleibt: Einstellungen','alle','ok')]:[el('p','sub','Lies zuerst unter „Gerät“ das Funkgerät aus.')]));
+  const nt=[ready&&!p.aprs.length?'Auf 144,800 MHz liegt kein Kanal.':'',edits.size?`${edits.size===1?'Eine vorgemerkte Kanaländerung verfällt':edits.size+' vorgemerkte Kanaländerungen verfallen'} dabei.`:''].filter(Boolean).join(' ');$('l-note').hidden=!nt;$('l-note').textContent=nt;
+  $('l-ok').disabled=busy||!p.del.length;$('b-wipe').textContent=ready&&!p.del.length?'Nichts zu löschen':`Sichern und ${ready?kan(p.del.length):'Kanäle'} löschen`;$('b-wipe').disabled=busy||!p.del.length||!$('l-ok').checked;}
+async function wipe(){const seen=live,d=new Date(),z=x=>String(x).padStart(2,'0');if(busy||!seen)return;
+  if(!await saveFile(`TD-H9-vor-Leeren-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.img`,seen,'application/octet-stream')){say('Sichern abgebrochen. Es wurde nichts gelöscht.');return;}
+  await job(async()=>{await connect();let ok=false;
+  try{const before=await readAll('Schritt 1 von 3: auslesen …');await logout();
+    for(let n=1;n<=199;n++)if(!sameSnap(snap(before,n),snap(seen,n))){keep(before);$('l-ok').checked=false;throw new Error(`Kanal ${n} wurde am Gerät inzwischen geändert. Nichts gelöscht. Prüfe die Angaben und tippe noch einmal, damit die Sicherung stimmt.`);}
+    const{del}=wipePlan(before),want=before.slice();if(!del.length){keep(before);throw new Error('Es gibt nichts zu löschen.');}for(const n of del)put(want,n,GONE);
+    if(!keepPrev(before))throw new Error('Der jetzige Stand konnte nicht gemerkt werden. Nichts gelöscht.');
+    log(`Kanalspeicher leeren: ${span(del)}, ${diff(before,want).length} Blöcke`);say('Schritt 2 von 3: Kanäle löschen …');await applyBlocks(before,want,del);
+    const after=await readAll('Schritt 3 von 3: alles prüfen …');await logout();ok=true;const bad=diff(want,after);edits.clear();before_.clear();keep(after);$('l-ok').checked=false;
+    for(const[id,e]of Object.entries(packs)){e.l=e.l.filter(([n])=>!isFree(after,n));if(!e.l.length)delete packs[id];}savePacks();if(test&&isFree(after,test.n)){test=null;store.set('test',null);}
+    if(bad.length){log('Abweichende Blöcke: '+bad.map(a=>`0x${a.toString(16)} soll ${hex(block(want,a))} ist ${hex(block(after,a))}`).join(' | '));say('Nach dem Leeren weichen Stellen ab. Bitte schreibe nichts Weiteres und schick mir das Protokoll.','bad');}
+    else{store.set('half',null);log('Kanalspeicher geleert und vollständig geprüft.');say(`${kan(del.length)} gelöscht. ${wipePlan(after).aprs.length?'APRS und alle Einstellungen sind':'Alle Einstellungen sind'} geblieben.`,'ok');}
   }finally{grant=null;if(!ok)await logout();}});}
 
 /* ---------- Kanalpakete ---------- */
@@ -562,15 +602,15 @@ const savePacks=()=>store.set('packs',packs);
 let cur=null,pick=new Set(),start=null;
 const openSlots=()=>live?freeSlots(live).filter(n=>!edits.has(n)):[];
 const already=f=>live?channels(live).find(c=>Math.abs(c.rx-f)<1e-5):null;
-function putCh(im,n,[name,,rx,o={}]){if(o.tx!=null&&!ham(o.tx))throw new Error(`${name}: Sendefrequenz außerhalb des Amateurfunkbands. Nichts geschrieben.`);
+function putCh(im,n,[name,,rx,o={}],scan=false){if(o.tx!=null&&!ham(o.tx))throw new Error(`${name}: Sendefrequenz außerhalb des Amateurfunkbands. Nichts geschrieben.`);
   const d=o.tx==null?0:Math.sign(+(o.tx-rx).toFixed(5)),t=x=>x?(typeof x==='number'?toBcd(x,2):x):[255,255];
   const r=[...toBcd(Math.round(rx*1e5),4),...(o.tx==null?[255,255,255,255]:toBcd(Math.round(o.tx*1e5),4)),...t(o.rt),...t(o.tt),0,0,(o.tx==null?0:1)<<4|(o.narrow?8:0)|(d?dirBits(d):0),o.am?1:0];
-  return put(im,n,{r,m:Array.from({length:8},(_,i)=>name.charCodeAt(i)||0),u:true,s:false});}
-function openPack(p){cur=p;pick=new Set(p.ch.map((_,i)=>i).filter(i=>!already(p.ch[i][2])));start=null;go('paket');}
-async function runPack(){const p=cur,list=p.ch.filter((_,i)=>pick.has(i)),want0=slotsFrom(start,list.length);await job(async()=>{await connect();let ok=false;
+  return put(im,n,{r,m:Array.from({length:8},(_,i)=>name.charCodeAt(i)||0),u:true,s:scan});}
+function openPack(p){cur=p;$('i-scan').checked=true;pick=new Set(p.ch.map((_,i)=>i).filter(i=>!already(p.ch[i][2])));start=null;go('paket');}
+async function runPack(){const p=cur,scan=$('i-scan').checked,list=p.ch.filter((_,i)=>pick.has(i)),want0=slotsFrom(start,list.length);await job(async()=>{await connect();let ok=false;
   try{const before=await readAll('Schritt 1 von 3: auslesen …');await logout();keep(before);
     if(!list.length||want0.length<list.length||want0.some(n=>!isFree(before,n)||edits.has(n)))throw new Error('Diese Plätze sind nicht mehr frei. Bitte neu wählen. Nichts geschrieben.');
-    const want=before.slice();list.forEach((c,i)=>putCh(want,want0[i],c));log(`Paket „${p.name}“ auf Kanäle ${want0.join(', ')}, Blöcke ${diff(before,want).map(x=>'0x'+x.toString(16)).join(', ')}`);
+    const want=before.slice();list.forEach((c,i)=>putCh(want,want0[i],c,scan));log(`Paket „${p.name}“ auf Kanäle ${want0.join(', ')}, Blöcke ${diff(before,want).map(x=>'0x'+x.toString(16)).join(', ')}`);
     const e=packs[p.id]={name:p.name,own:!!p.own,state:'offen',t:Date.now(),l:want0.map(n=>[n,snap(before,n),snap(want,n)])};if(!savePacks())throw new Error('Der Browser kann das Paket nicht vormerken. Nichts geschrieben.');
     say('Schritt 2 von 3: Kanäle schreiben …');await applyBlocks(before,want,want0);
     const after=await readAll('Schritt 3 von 3: alles prüfen …');await logout();keep(after);const bad=diff(want,after);ok=true;
@@ -580,7 +620,7 @@ async function runPack(){const p=cur,list=p.ch.filter((_,i)=>pick.has(i)),want0=
   }finally{grant=null;if(!ok)await logout();}});}
 // Entfernt nur Kanäle, die noch genau so sind, wie das Paket sie angelegt hat.
 async function undoPack(){const id=cur.id,e=packs[id];await job(async()=>{await connect();let ok=false;try{const now=await readAll('Auslesen …');await logout();
-    const same_=e.l.filter(([n,,w])=>sameSnap(snap(now,n),w)),kept=e.l.filter(([n,b,w])=>!sameSnap(snap(now,n),w)&&!sameSnap(snap(now,n),b)).map(x=>x[0]),want=now.slice();
+    const same_=e.l.filter(([n,,w])=>samePk(snap(now,n),w)),kept=e.l.filter(([n,b,w])=>!samePk(snap(now,n),w)&&!samePk(snap(now,n),b)).map(x=>x[0]),want=now.slice();
     const use=same_.filter(([n])=>now[0xcac]!==n&&now[0xcad]!==n),held=same_.filter(x=>!use.includes(x)).map(x=>x[0]);for(const[n,b]of use)put(want,n,b);
     await applyBlocks(now,want,use.map(x=>x[0]));const after=await readAll('Prüfen …');await logout();ok=true;keep(after);
     if(diff(want,after).length){say('Nach dem Entfernen weichen Stellen ab. Bitte schick mir das Protokoll.','bad');log('Entfernen: Abweichung in '+diff(want,after).map(x=>'0x'+x.toString(16)).join(', '));return;}
@@ -605,7 +645,7 @@ function paintPack(){if(!cur)return;const p=cur,e=packs[p.id];{const m=new Map()
   if(!r.includes(start)){let hi=0;if(live)for(const c of channels(live))if(c.n<190)hi=Math.max(hi,c.n);start=r.find(n=>n>hi)??r[0]??null;}
   $('i-start').replaceChildren(...r.map(n=>{const q=el('option','',String(n));q.value=n;q.selected=n===start;return q;}));$('i-start').disabled=busy||!r.length;
   $('i-hint').textContent=!ready?'Lies zuerst unter „Gerät“ das Funkgerät aus.':!k?'Wähle mindestens einen Kanal.':!fits?`Nicht genug Platz: ${k} nötig, ${o.length} frei. Wähle weniger Kanäle oder entferne ein anderes Paket.`:`Belegt ${k===1?'Platz':'die Plätze'} ${span(slotsFrom(start,k))}. Vorhandene Kanäle werden nie überschrieben.`;$('i-hint').className=ready&&k&&!fits?'bad':'sub';
-  $('b-pack').textContent=k===1?'1 Kanal übernehmen':`${k} Kanäle übernehmen`;$('b-pack').disabled=busy||!fits||start==null;}
+  $('b-pack').textContent=k===1?'1 Kanal übernehmen':`${k} Kanäle übernehmen`;$('b-pack').disabled=busy||!fits||start==null;$('i-scan').disabled=busy;}
 /* CSV: eigene Vorlage (Semikolon) oder Export aus CHIRP (Komma) */
 function parseCsv(t){t=t.replace(/^\ufeff/,'');const head=t.split(/\r?\n/,1)[0],sep=(head.match(/;/g)||[]).length>=(head.match(/,/g)||[]).length?';':',',rows=[];let row=[],v='',q=false;
   for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++;}else q=false;}else v+=c;}else if(c==='"')q=true;else if(c===sep){row.push(v);v='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(v);rows.push(row);row=[];v='';}else v+=c;}
@@ -624,7 +664,8 @@ function csvPack(t,file){const rows=parseCsv(t);if(rows.length<2)throw new Error
   if(!ch.length)throw new Error('Kein Kanal lesbar. '+skip.slice(0,3).join('. '));
   return{id:'csv'+Date.now(),own:true,g:2,name:file.replace(/\.[^.]*$/,'').slice(0,40)||'Eigene Liste',ch,src:'',notes:[lock.length?`Senden außerhalb von 144–146 und 430–440 MHz ist nicht erlaubt. Zeile ${lock.slice(0,8).join(', ')}${lock.length>8?' und weitere':''}: nur Empfang.`:'',skip.length?`Nicht übernommen: ${skip.slice(0,4).join('; ')}${skip.length>4?` und ${skip.length-4} weitere`:''}.`:''].filter(Boolean).join(' ')};}
 const TEMPLATE='Name;Empfang;Senden;Ton Senden;Ton Empfang;Betriebsart\r\nBEISPIEL;145,500;simplex;;;FM schmal\r\nRELAIS;439,025;-7,6;88,5;;FM schmal\r\nNUR RX;156,800;;;;FM breit\r\n';
-async function saveFile(name,data,type){const f=new File([data],name,{type});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return;}catch(e){if(e.name==='AbortError')return;}}const a=el('a','');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);}
+// Liefert false, wenn das Sichern abgebrochen wurde.
+async function saveFile(name,data,type){const f=new File([data],name,{type});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return true;}catch(e){if(e.name==='AbortError')return false;}}const a=el('a','');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return true;}
 
 /* ---------- APRS ---------- */
 let listening=false,since=0,packets=0,kbuf=[],kopen=false,rawN=0,here=null,radius=20,aTab='st';
@@ -750,37 +791,46 @@ function paintAprs(){
   $('a-last').textContent=lastPos?`Position gesendet ${ago(lastPos)}${heardBy?', gehört über '+heardBy:''}`:'Noch keine Position gesendet';$('b-pos').disabled=$('b-msg').disabled=busy||!listening;$('tx-ok').disabled=!listening;$('b-pos').hidden=!$('pos-ask').hidden;}
 
 /* ---------- Oberfläche ---------- */
-const TABS=[['geraet','Gerät'],['kanaele','Kanäle'],['aprs','APRS'],['einst','Einstellungen'],['schreiben','Schreiben']],PARENT={restore:'geraet',kanal:'kanaele',import:'kanaele',paket:'kanaele',aprsset:'aprs'};
+const TABS=[['geraet','Gerät'],['kanaele','Kanäle'],['aprs','APRS'],['einst','Einstellungen'],['schreiben','Schreiben']],PARENT={restore:'geraet',leeren:'geraet',kanal:'kanaele',import:'kanaele',paket:'kanaele',aprsset:'aprs'};
 const O=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`,ICON={geraet:['M8 7h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM9 7V2M9 11h4M9 14h4'],kanaele:['M3 6h16M3 11h16M3 16h16M7 4v4M14 9v4M10 14v4'],aprs:[O(11,11,8),O(11,11,3),'M11 1v4M11 17v4M1 11h4M17 11h4'],einst:['M3 6h8M15 6h4M3 16h3M10 16h9',O(13,6,2),O(8,16,2)],schreiben:['M11 3v11M7 10l4 4 4-4M4 19h14']};
-let page='geraet',band='all',delMode=false;
+let page='geraet',band='all',delMode=false,sel=new Set(),selNote='';
+const scanMark=()=>{const s=line(O(9.5,9.5,6),'M14 14l6 6');for(const[k,v]of Object.entries({width:16,height:16,class:'sc',role:'img','aria-label':'Im Suchlauf','stroke-width':1.6}))s.setAttribute(k,v);s.removeAttribute('aria-hidden');return s;};
+const nameOf=c=>el('span','nm',el('b','',c.name||'Ohne Namen'),c.scan?scanMark():null);
+// Alles hier merkt nur vor. Geschrieben wird erst unter „Schreiben“.
+function selScan(v){const w=work(),l=[...sel].filter(n=>flag(w,SCAN,n)!==v);for(const n of l)stage(n,{...snap(w,n),s:v});selNote=l.length?`Suchlauf ${v?'an':'aus'} für ${kan(l.length)} vorgemerkt. Ins Funkgerät kommt es unter „Schreiben“.`:`Der Suchlauf war dort schon ${v?'an':'aus'}.`;sel.clear();paint();}
+function selDel(){const l=[...sel].filter(n=>!onBand(n)),h=[...sel].filter(n=>onBand(n));for(const n of l)mark(n);selNote=(l.length?`${kan(l.length)} zum Löschen vorgemerkt. Gelöscht wird erst unter „Schreiben“.`:'')+(h.length?` Kanal ${h.join(' und ')} bleibt, weil er am Gerät auf Band A oder B eingestellt ist.`:'');sel.clear();paint();}
+const kan=n=>n===1?'1 Kanal':`${n} Kanäle`;
 function seg(box,opts,cur,fn){box.replaceChildren(...opts.map(([v,l])=>{const b=el('button','',l);b.setAttribute('aria-pressed',v===cur);b.onclick=()=>fn(v);return b;}));}
-function go(p){page=p;delMode=false;for(const s of document.querySelectorAll('section.page[id^=p-]'))s.hidden=s.id!=='p-'+p;say('');paint();scrollTo(0,0);}
+function go(p){page=p;delMode=false;sel.clear();selNote='';for(const s of document.querySelectorAll('section.page[id^=p-]'))s.hidden=s.id!=='p-'+p;say('');paint();scrollTo(0,0);}
 function paintChannels(){seg($('bands'),[['all','Alle'],['2-m','2 m'],['70-cm','70 cm'],['x','Übrige']],band,v=>{band=v;paintChannels();});$('b-new').disabled=$('b-delmode').disabled=busy||!editable();if(!editable())delMode=false;
-  $('c-title').textContent=delMode?'Kanäle löschen':'Kanäle';$('c-acts').hidden=delMode;$('b-deldone').hidden=$('c-note').hidden=!delMode;
+  $('c-title').textContent=delMode?`${sel.size} gewählt`:'Kanäle';$('s-acts').hidden=$('s-bar').hidden=!delMode;for(const i of['b-scan1','b-scan0','b-seldel'])$(i).disabled=busy||!sel.size;$('c-acts').hidden=delMode;$('c-note').hidden=!delMode;
   if(!image){$('chlist').replaceChildren(el('p','sub','Lies zuerst das Funkgerät aus oder öffne eine Sicherung.'));return;}
   const q=$('q').value.trim().toLowerCase().replace(',','.'),im=work(),all=channels(im);if(delMode){for(const n of edits.keys())if(isGone(n))all.push(holds(n,edits.get(n).was));all.sort((a,b)=>a.n-b.n);}const l=all.filter(c=>(band==='all'||(ham(c.rx)||'x')===band)&&(!q||String(c.n)===q||c.name.toLowerCase().includes(q)||(/[\d.]{3,}/.test(q)&&mhz(c.rx).includes(q))));
   paintBandDial(all);
-  if(delMode){const k=[...edits.keys()].filter(isGone).length;$('c-note').textContent=k?`${k} vorgemerkt. Gelöscht wird erst unter „Schreiben“.`:'Tippe auf ×, um einen Kanal vorzumerken. Gelöscht wird erst unter „Schreiben“.';
-    $('chlist').replaceChildren(...(l.length?l.map(c=>{const g=isGone(c.n),on=onBand(c.n),nm=c.name||'Ohne Namen';let x=el('span','');if(g||!on){x=el('button',g?'link':'x',g?'Behalten':'×');x.disabled=busy;x.id='del-'+c.n;x.setAttribute('aria-label',`Kanal ${c.n}, ${nm}, ${g?'doch behalten':'zum Löschen vormerken'}`);x.onclick=()=>{g?unmark(c.n):mark(c.n);paint();$('del-'+c.n)?.focus({preventScroll:true});};}
-      return el('div','ch del'+(g?' gone':''),el('span','mono n',String(c.n)),el('span','stack',el('b','',nm),el('span',g?'bad':'mut',`${mhz(c.rx,4)}, ${g?'wird gelöscht':on?`Auf Band ${on} eingestellt`:`${offset(c)}, ${c.power.toLowerCase()}`}`)),x);}):[el('p','sub','Kein Kanal passt zur Suche.')]));return;}
-  $('chlist').replaceChildren(...(l.length?l.map(c=>{const b=el('button','ch',el('span','mono n',String(c.n)),glyph(c),el('span','stack',el('b','',c.name||'Ohne Namen'),el('span',edits.has(c.n)&&editable()?'acc':'mut',(edits.has(c.n)&&editable()?'Geändert, ':'')+`${offset(c)}, ${c.am?'AM':c.narrow?'schmal':'breit'}`)),el('span','mono f',mhz(c.rx,4)));b.onclick=()=>edit(c.n);return b;}):[el('p','sub','Kein Kanal passt zur Suche.')]));}
+  if(delMode){$('c-note').textContent=selNote||'Hake Kanäle an und wähle dann unten, was geschehen soll.';
+    const can=l.filter(c=>!isGone(c.n)).map(c=>c.n),every=can.length>0&&can.every(n=>sel.has(n));$('b-selall').textContent=every?'Keine':'Alle';$('b-selall').disabled=!can.length;$('b-selall').onclick=()=>{for(const n of can)every?sel.delete(n):sel.add(n);selNote='';paintChannels();};
+    $('chlist').replaceChildren(...(l.length?l.map(c=>{const g=isGone(c.n),on=onBand(c.n),nm=c.name||'Ohne Namen',f=el('span','mono f',mhz(c.rx,4));
+      if(g){const x=el('button','link','Behalten');x.id='del-'+c.n;x.disabled=busy;x.setAttribute('aria-label',`Kanal ${c.n}, ${nm}, doch behalten`);x.onclick=()=>{unmark(c.n);selNote='';paint();};return el('div','ch del gone',el('span',''),el('span','stack',el('b','',nm),el('span','bad',`Kanal ${c.n}, wird gelöscht`)),x);}
+      const x=document.createElement('input');x.type='checkbox';x.id='sel-'+c.n;x.checked=sel.has(c.n);x.disabled=busy;x.onchange=()=>{x.checked?sel.add(c.n):sel.delete(c.n);selNote='';paintChannels();$('sel-'+c.n)?.focus({preventScroll:true});};
+      return el('label','ch del',x,el('span','stack',nameOf(c),el('span',edits.has(c.n)?'acc':'mut',`Kanal ${c.n}, ${on?`auf Band ${on} eingestellt`:edits.has(c.n)?'geändert':offset(c)}`)),f);}):[el('p','sub','Kein Kanal passt zur Suche.')]));return;}
+  $('chlist').replaceChildren(...(l.length?l.map(c=>{const b=el('button','ch',el('span','mono n',String(c.n)),glyph(c),el('span','stack',nameOf(c),el('span',edits.has(c.n)&&editable()?'acc':'mut',(edits.has(c.n)&&editable()?'Geändert, ':'')+`${offset(c)}, ${c.am?'AM':c.narrow?'schmal':'breit'}`)),el('span','mono f',mhz(c.rx,4)));b.onclick=()=>edit(c.n);return b;}):[el('p','sub','Kein Kanal passt zur Suche.')]));}
 function paint(){
   $('tabs').replaceChildren(...TABS.map(([p,l])=>{const b=el('button','',line(...ICON[p]),p==='schreiben'&&count()?`${l} (${count()})`:l);if((PARENT[page]||page)===p)b.setAttribute('aria-current','page');b.onclick=()=>go(p);return b;}));
   $('conn').textContent=connected?'Verbunden':'Nicht verbunden';$('conn').className=connected?'ok':'mut';$('b-disc').hidden=!connected;$('b-disc').disabled=$('b-connect').disabled=$('b-open').disabled=busy;$('b-connect').textContent=connected?'Neu auslesen':'Verbinden und auslesen';
   if(dev?.name)$('h-name').textContent=dev.name.replace(/\(BLE\)/,'');
   if(page==='geraet')paintDials();if(image){$('h-mode').textContent='Betriebsart '+MODES[image[7]];$('h-when').textContent=imageInfo.file?', Ansicht der Datei '+imageInfo.file:`, ausgelesen am ${day(imageInfo.t)}, ${clock(imageInfo.t)} Uhr`;}
   if(orig){$('o-title').textContent='Original vom '+day(orig.t);$('o-info').textContent='Unverändert, '+channels(orig.b).length+' Kanäle';$('b-save').disabled=false;}
-  if(page==='kanaele')paintChannels();if(page==='aprs')paintAprs();if(page==='einst')renderSets($('set-body'),SETS);if(page==='aprsset'){$('as-call').textContent=(w=>{const c=setting(w,APRS_SETS.Kennung[1]),n=w[0x308b];return callOk(c)?c+(n>0&&n<16?'-'+n:''):'Kein Rufzeichen';})(work()||new Uint8Array(SIZE));renderSets($('as-body'),APRS_SETS);}if(page==='restore')paintRestore();if(page==='schreiben')paintWrite();if(page==='import')paintImport();if(page==='paket')paintPack();}
+  if(page==='kanaele')paintChannels();if(page==='aprs')paintAprs();if(page==='einst')renderSets($('set-body'),SETS);if(page==='aprsset'){$('as-call').textContent=(w=>{const c=setting(w,APRS_SETS.Kennung[1]),n=w[0x308b];return callOk(c)?c+(n>0&&n<16?'-'+n:''):'Kein Rufzeichen';})(work()||new Uint8Array(SIZE));renderSets($('as-body'),APRS_SETS);}if(page==='restore')paintRestore();if(page==='leeren')paintWipe();if(page==='schreiben')paintWrite();if(page==='import')paintImport();if(page==='paket')paintPack();}
 async function copyLog(e){const b=e.currentTarget,o=b.textContent,t=`${VERSION}\n${navigator.userAgent}\n`+lines.join('\n');try{await navigator.clipboard.writeText(t);b.textContent='Kopiert';setTimeout(()=>b.textContent=o,1500);}catch{go('geraet');document.querySelector('details').open=true;const m=$('manual');m.hidden=false;m.value=t;m.focus();m.select();}}
 $('b-connect').onclick=()=>job(async()=>{await connect();const old=live,im=await readAll('Lese aus …').finally(logout);if(old){const d=[];for(let i=8;i<SIZE;i++)if(old[i]!==im[i])d.push(`0x${i.toString(16)}: ${hex([old[i]])}→${hex([im[i]])}`);log(`Unterschiede zur vorigen Auslesung: ${d.length?d.slice(0,40).join(', ')+(d.length>40?` und ${d.length-40} weitere`:''):'keine'}`);}keep(im);log(`Ausgewählt ist Band ${im[0x300c]===1?'B':im[0x300c]===0?'A':'unbekannt'}.`);log(`Ausgelesen: ${channels(im).length} Kanäle, Betriebsart ${MODES[im[7]]}, Antwortformat ${tail?37:36} Bytes`);say('Auslesen vollständig.','ok');});
 $('b-disc').onclick=()=>{try{dev.gatt.disconnect();}catch{}setTimeout(()=>{if(connected)onLost();},400);};
 $('b-save').onclick=async()=>{const n=`TD-H9-Original-${new Date(orig.t).toISOString().slice(0,10)}.img`,f=new File([orig.b],n,{type:'application/octet-stream'});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return;}catch(e){if(e.name==='AbortError')return;}}const a=el('a','');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);};
 $('b-open').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const b=new Uint8Array(await f.arrayBuffer());if(!validImage(b)){say('Das ist keine TD-H9-Sicherung.','bad');return;}image=b;imageInfo={file:f.name};fileImg={b,n:f.name};rsrc='file';say('Sicherung geöffnet, nur zur Ansicht. Unter „Wiederherstellen“ kannst du sie ins Gerät schreiben.','ok');paint();};
-$('q').oninput=paintChannels;$('b-import').onclick=()=>go('import');$('b-setup').onclick=()=>go('aprsset');$('b-listen').onclick=toggleListen;$('b-log').onclick=$('b-log2').onclick=$('b-log3').onclick=copyLog;$('b-pack').onclick=runPack;$('b-delmode').onclick=()=>{delMode=true;say('');paintChannels();scrollTo(0,0);};$('b-deldone').onclick=()=>{delMode=false;paintChannels();scrollTo(0,0);};$('k-own-ok').onchange=()=>{$('k-err').hidden=true;};$('b-csv').onclick=()=>$('csvfile').click();$('b-tpl').onclick=()=>saveFile('TD-H9-Vorlage.csv','\ufeff'+TEMPLATE,'text/csv');
+$('q').oninput=paintChannels;$('b-import').onclick=()=>go('import');$('b-setup').onclick=()=>go('aprsset');$('b-listen').onclick=toggleListen;$('b-log').onclick=$('b-log2').onclick=$('b-log3').onclick=copyLog;$('b-pack').onclick=runPack;$('b-scan1').onclick=()=>selScan(true);$('b-scan0').onclick=()=>selScan(false);$('b-seldel').onclick=selDel;$('b-delmode').onclick=()=>{delMode=true;say('');paintChannels();scrollTo(0,0);};$('b-deldone').onclick=()=>{delMode=false;sel.clear();selNote='';paintChannels();scrollTo(0,0);};$('k-own-ok').onchange=()=>{$('k-err').hidden=true;};$('b-csv').onclick=()=>$('csvfile').click();$('b-tpl').onclick=()=>saveFile('TD-H9-Vorlage.csv','\ufeff'+TEMPLATE,'text/csv');
 $('csvfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const b=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b);}catch{t=new TextDecoder('windows-1252').decode(b);}openPack(csvPack(t,f.name));}catch(x){say(x.message||String(x),'bad');scrollTo(0,0);}};
 $('b-unpack').onclick=undoPack;$('i-start').onchange=()=>{start=+$('i-start').value;};
-$('w-ok').onchange=paintWrite;$('tx-ok').onchange=()=>{txOk=$('tx-ok').checked;log(txOk?'Senden freigegeben.':'Senden gesperrt.');};$('b-msg').onclick=sendMsg;$('b-yes').onclick=()=>{store.set('bsw',true);$('b-ask').hidden=true;log('Umschalten auf Band B am Display bestätigt.');say('Gut. Ab jetzt schaltet die App selbst um. Du kannst nun senden.','ok');};$('b-no').onclick=()=>{store.set('bsw',false);$('b-ask').hidden=true;log('Umschalten auf Band B: Anzeige folgt NICHT.');say('Senden ist jetzt gesperrt. Bitte schick mir das Protokoll.','bad');};$('m-text').oninput=msgLen;$('m-to').oninput=()=>paintAprs();$('b-pos').onclick=()=>askPos().then(paintIf);$('pos-no').onclick=()=>{posAsk=null;$('pos-ask').hidden=true;paintAprs();};$('pos-yes').onclick=sendPos;$('b-rest').onclick=()=>{$('r-ok').checked=false;go('restore');};$('r-ok').onchange=paintRestore;$('b-restore').onclick=restore;$('b-write').onclick=writeEdits;$('k-cancel').onclick=()=>go('kanaele');$('k-form').onsubmit=e=>{e.preventDefault();finish();};$('k-del').onclick=erase;
+$('w-ok').onchange=paintWrite;$('tx-ok').onchange=()=>{txOk=$('tx-ok').checked;log(txOk?'Senden freigegeben.':'Senden gesperrt.');};$('b-msg').onclick=sendMsg;$('b-yes').onclick=()=>{store.set('bsw',true);$('b-ask').hidden=true;log('Umschalten auf Band B am Display bestätigt.');say('Gut. Ab jetzt schaltet die App selbst um. Du kannst nun senden.','ok');};$('b-no').onclick=()=>{store.set('bsw',false);$('b-ask').hidden=true;log('Umschalten auf Band B: Anzeige folgt NICHT.');say('Senden ist jetzt gesperrt. Bitte schick mir das Protokoll.','bad');};$('m-text').oninput=msgLen;$('m-to').oninput=()=>paintAprs();$('b-pos').onclick=()=>askPos().then(paintIf);$('pos-no').onclick=()=>{posAsk=null;$('pos-ask').hidden=true;paintAprs();};$('pos-yes').onclick=sendPos;$('b-rest').onclick=()=>{$('r-ok').checked=false;go('restore');};$('r-ok').onchange=paintRestore;$('b-restore').onclick=restore;$('b-wipepage').onclick=()=>{$('l-ok').checked=false;go('leeren');};$('l-ok').onchange=paintWipe;$('b-wipe').onclick=wipe;$('b-write').onclick=writeEdits;$('k-cancel').onclick=()=>go('kanaele');$('k-form').onsubmit=e=>{e.preventDefault();finish();};$('k-del').onclick=erase;
 $('b-new').onclick=()=>{const f=freeSlots(work());f.length?edit(f[0],true):say('Es ist kein Speicherplatz frei.');};
 for(const i of['k-rx','k-shift'])$(i).oninput=hint;$('k-dir').onchange=()=>{const rx=num($('k-rx').value);if('-11'.includes($('k-dir').value)&&!$('k-shift').value)$('k-shift').value=ham(rx)==='70-cm'?'7,6':'0,6';hint();};
 $('b-undo').onclick=undoTest;
