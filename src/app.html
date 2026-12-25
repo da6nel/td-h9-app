@@ -84,7 +84,8 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:2
 input[type=checkbox]:checked{border-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffb547' stroke-width='1.6'%3E%3Cpath d='M2.5 8.5l3.7 3.7 7.3-8'/%3E%3C/svg%3E")}
 input[type=checkbox]:disabled{opacity:.5}
 .ch{grid-template-columns:30px 22px minmax(0,1fr) auto;gap:10px;min-height:60px}.ch.del{grid-template-columns:22px minmax(0,1fr) auto;gap:14px}.ch .n{font-size:16px}.ch .f{font-size:21px}.ch .mut,.ch .acc,.ch .stack .bad{font-size:13px}.ch svg{color:var(--mut)}
-#b-wipe:not(:disabled){background:var(--bad);border-color:var(--bad);color:var(--ink)}#c-acts{gap:16px}.pk{grid-template-columns:22px minmax(0,1fr) auto}
+#b-wipe:not(:disabled){background:var(--bad);border-color:var(--bad);color:var(--ink)}#live{scroll-margin:20px 0 170px}#live.err{border-color:var(--bad)}#live .bar{min-height:24px}#live #v-p{font-size:20px;line-height:1}#v-s{font-size:14px;color:var(--mut)}#live.box #v-s{font-size:15px;color:var(--sub)}#live.box{gap:4px}#v-bar{height:6px;background:var(--line);border-radius:1px}#v-bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:1px}
+#c-acts{gap:16px}.pk{grid-template-columns:22px minmax(0,1fr) auto}
 nav{padding:4px 4px calc(6px + env(safe-area-inset-bottom))}nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;min-width:54px;font-size:12px;color:var(--mut);white-space:nowrap}nav button[aria-current=page]{background:none;color:var(--acc)}
 svg.map{background:none;border-radius:0}svg.map g[role=button]{cursor:pointer}
 </style>
@@ -92,6 +93,7 @@ svg.map{background:none;border-radius:0}svg.map g[role=button]{cursor:pointer}
 <body>
 <main>
 <p id="msg" role="status" class="box" hidden></p>
+<div id="live" hidden><div class="bar"><b id="v-t" role="status"></b><span id="v-p" class="mono acc"></span></div><div id="v-bar"><i></i></div><span id="v-s"></span></div>
 
 <section class="page" id="p-geraet">
 <div class="bar"><div class="stack"><h1>TD-H9</h1><span class="ed">DA6NEL Edition</span></div><span id="conn" class="mut">Nicht verbunden</span></div>
@@ -210,7 +212,7 @@ svg.map{background:none;border-radius:0}svg.map g[role=button]{cursor:pointer}
 <script>
 'use strict';
 /* ---------- Grundlagen ---------- */
-const VERSION='Fassung 18';
+const VERSION='Fassung 19';
 const $=id=>document.getElementById(id), pause=ms=>new Promise(r=>setTimeout(r,ms));
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ');
 const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
@@ -220,7 +222,17 @@ const store={get(k){try{return JSON.parse(localStorage.getItem('h9.'+k));}catch{
 const b64=b=>btoa(String.fromCharCode(...b)), unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const T0=performance.now(), lines=[];
 function log(m){lines.push(new Date().toLocaleTimeString('de-DE')+'  '+m); if(lines.length>400)lines.shift(); $('log').textContent=lines.slice(-80).join('\n');}
-function say(m,c=''){const e=$('msg'); e.hidden=!m; e.textContent=m||''; e.className='box '+c;}
+// Während ein Knopf arbeitet, stehen Fortschritt und Fehler direkt über ihm. Erfolge und alles andere stehen oben auf der Seite.
+let at=null,step='';
+const WORK={'b-pack':'Wird übernommen …','b-unpack':'Wird entfernt …','b-write':'Wird geschrieben …','b-restore':'Wird wiederhergestellt …','b-wipe':'Wird gelöscht …','b-undo':'Wird entfernt …'};
+function say(m,c=''){const e=$('msg'),v=$('live');
+  if(m&&at&&c!=='ok'&&$(at).offsetParent){e.hidden=true;$(at).before(v);const first=v.hidden;v.hidden=false;const run=!c&&/…|\d %$/.test(m);let t=m,sub='',p=null,x;
+    if(run){if(x=/^(Schritt \d von \d): (.*)$/.exec(m)){step=x[1];t=x[2];}if(x=/^Schreibe (Stelle (\d+) von (\d+))/.exec(m)){t=$('v-t').textContent;p=Math.floor((x[2]-1)*100/x[3]);sub=x[1];}else if(x=/ (\d+) %$/.exec(t)){p=+x[1];t=t.slice(0,x.index);}else if(t===m)step='';
+      t=t.replace(/ …$/,'');t=t[0].toUpperCase()+t.slice(1);sub=[step,sub].filter(Boolean).join(', ');}
+    else{sub=m;t=c==='bad'?/Protokoll/.test(m)?'Abweichung gefunden':'Nicht fertig geworden':'Hinweis';}
+    v.className=(run?'hero':'box')+(c==='bad'?' err':'');if($('v-t').textContent!==t)$('v-t').textContent=t;$('v-t').className=c==='bad'?'bad':'';$('v-s').textContent=sub;$('v-s').hidden=!sub;$('v-p').textContent=p==null?'':p+' %';$('v-bar').hidden=!run;$('v-bar').firstElementChild.style.width=(p||0)+'%';
+    if(first||!run)v.scrollIntoView({block:'nearest'});return;}
+  v.hidden=true;e.hidden=!m;e.textContent=m||'';e.className='box '+c;if(m&&at)scrollTo(0,0);}
 const MEM=0x3140, SIZE=MEM+8, BLOCK=32, MODES={0x4e:'Normal',0x48:'HAM',0x47:'GMRS'};
 const validImage=b=>b&&b.length===SIZE&&String.fromCharCode(...b.slice(0,4))==='TDH9'&&!!MODES[b[7]];
 
@@ -409,15 +421,19 @@ async function writeBlock(a,next,before){
 // Während Auslesen und Schreiben ruht das Mithören und läuft danach weiter.
 async function listenOff(){if(!aprsCh)return;try{await limit(aprsCh.stopNotifications(),4000,'APRS');}catch{}aprsCh?.removeEventListener('characteristicvaluechanged',onAprs);}
 async function listenOn(){aprsCh.removeEventListener('characteristicvaluechanged',onAprs);aprsCh.addEventListener('characteristicvaluechanged',onAprs);kbuf=[];kopen=false;await limit(aprsCh.startNotifications(),10000,'APRS');}
-async function job(fn,keepListening=true){if(busy)return;busy=true;const was=keepListening&&listening;if(was)await listenOff();$('prog').hidden=false;$('prog').value=0;paint();let lock=null;try{lock=await navigator.wakeLock?.request('screen');}catch{}
+async function job(fn,id=null){if(busy)return;say('');busy=true;at=id;step='';const old=id&&$(id).textContent;const was=listening;if(was)await listenOff();$('prog').hidden=false;$('prog').value=0;paint();if(id)say('Verbinde …');let lock=null;try{lock=await navigator.wakeLock?.request('screen');}catch{}
   try{await fn();}catch(e){log('FEHLER: '+(e.message||e));if(e.name==='NotFoundError'||/cancel/i.test(e.message||''))say('Kein Funkgerät ausgewählt.');else say(e.message||String(e),'bad');}
-  finally{if(was){listening=false;if(connected&&aprsCh)try{await listenOn();listening=true;log('APRS-Mithören läuft weiter.');}catch(e){log('APRS: '+(e.message||e));}}busy=false;$('prog').hidden=true;try{await lock?.release();}catch{}paint();}}
+  finally{if(was){listening=false;if(connected&&aprsCh)try{await listenOn();listening=true;log('APRS-Mithören läuft weiter.');}catch(e){log('APRS: '+(e.message||e));}}busy=false;if(id)$(id).textContent=old;$('prog').hidden=true;try{await lock?.release();}catch{}paint();
+    // Ist der Knopf nach der Arbeit nicht mehr da, zieht die Meldung nach oben um.
+    const v=$('live');if(id&&!v.hidden&&!v.offsetParent){const t=$('v-s').textContent,c=$('v-t').className;at=null;say(t,c);scrollTo(0,0);}at=null;}}
 function keep(im){image=im;for(const[id,e]of Object.entries(packs))if(e.state==='gut'){const l=e.l.filter(([n])=>!isFree(im,n));if(l.length<e.l.length){e.l=l;if(!l.length)delete packs[id];savePacks();}}for(const[n,e]of edits)if(sameSnap(snap(im,n),e.now))edits.delete(n);for(const[k,e]of sets)if(!ALLSETS.has(k)||same(rawSet(im,ALLSETS.get(k)),e.now))sets.delete(k);live=im;saveEdits();saveSets();imageInfo={t:Date.now()};liveRead=true;store.set('last',{d:b64(im),t:imageInfo.t});if(!orig){orig={b:im.slice(),t:imageInfo.t};if(!store.set('orig',{d:b64(im),t:orig.t}))log('Browser speichert nicht dauerhaft.');}}
 
 /* ---------- Bearbeiten ---------- */
 // Eine Änderung merkt sich den Kanal vorher und nachher. Ins Gerät kommt sie erst unter „Schreiben“.
 const snap=(im,n)=>({r:[...im.subarray(recAt(n),recAt(n)+16)],m:[...im.subarray(nameAt(n),nameAt(n)+8)],u:flag(im,USED,n),s:flag(im,SCAN,n)});
 const samePk=(a,b)=>same(a.r,b.r)&&same(a.m,b.m)&&a.u===b.u; // ohne Suchlauf: der darf bei Paketkanälen geändert werden
+// Halb geschrieben nach einem Abbruch: Daten, Name und Belegt-Kennung stehen je für sich noch alt oder schon neu.
+const halfOf=(c,a,b)=>['r','m'].every(k=>same(c[k],a[k])||same(c[k],b[k]))&&(c.u===a.u||c.u===b.u);
 const sameSnap=(a,b)=>samePk(a,b)&&a.s===b.s;
 function put(im,n,e){im.set(e.r,recAt(n));im.set(e.m,nameAt(n));for(const[base,v]of[[USED,e.u],[SCAN,e.s]]){const i=base+((n-1)>>3),bit=1<<((n-1)&7);im[i]=v?im[i]|bit:im[i]&~bit;}return im;}
 const edits=new Map(store.get('edits')||[]),saveEdits=()=>store.set('edits',edits.size?[...edits]:null);
@@ -498,14 +514,14 @@ function describe(n,e){const f=x=>{const im=put(new Uint8Array(SIZE),n,x),c=chan
   return{t:`Kanal ${n}, ${a.Name}`,l:Object.keys(b).filter(k=>a[k]!==b[k]).map(k=>[k,a[k],b[k]]).concat(own)};}
 async function writeEdits(){const list=[...edits].sort((a,b)=>a[0]-b[0]),ns=list.map(x=>x[0]),sl=[...sets].map(([k,e])=>[ALLSETS.get(k),e]);await job(async()=>{await connect();let ok=false;
   try{const before=await readAll('Schritt 1 von 3: auslesen …');await logout();
-    for(const[n,e]of list){const c=snap(before,n);if(!sameSnap(c,e.was)&&!sameSnap(c,e.now))throw new Error(`Kanal ${n} wurde am Gerät inzwischen geändert. Verwirf diese Änderung und lies neu aus. Nichts geschrieben.`);}
+    for(const[n,e]of list){const c=snap(before,n);if(!halfOf(c,e.was,e.now)||c.s!==e.was.s&&c.s!==e.now.s)throw new Error(`Kanal ${n} wurde am Gerät inzwischen geändert. Verwirf diese Änderung und lies neu aus. Nichts geschrieben.`);}
     for(const[d,e]of sl){const c=rawSet(before,d);if(!same(c,e.was)&&!same(c,e.now))throw new Error(`„${d[0]}“ wurde am Gerät inzwischen geändert. Verwirf diese Änderung und lies neu aus. Nichts geschrieben.`);}
     const want=before.slice();for(const[n,e]of list)put(want,n,e.now);for(const[d,e]of sl)putSet(want,d,e.now);log(`Schreibe Kanäle ${ns.join(', ')||'keine'}, Einstellungen ${sl.map(x=>x[0][0]).join(', ')||'keine'}, Blöcke ${diff(before,want).map(x=>'0x'+x.toString(16)).join(', ')||'keine'}`);
     say('Schritt 2 von 3: Änderungen schreiben …');await applyBlocks(before,want,ns,sl.map(x=>x[0]));
     const after=await readAll('Schritt 3 von 3: alles prüfen …');await logout();ok=true;const bad=diff(want,after);keep(after);$('w-ok').checked=false;
     if(bad.length){log('Abweichende Blöcke: '+bad.map(a=>`0x${a.toString(16)} soll ${hex(block(want,a))} ist ${hex(block(after,a))}`).join(' | '));say('Es haben sich andere Stellen geändert. Bitte schreibe nichts Weiteres und schick mir das Protokoll.','bad');}
     else{log('Änderungen geschrieben, übriger Speicher unverändert.');const n=ns.length+sl.length;say(n===1?'Die Änderung ist im Funkgerät.':`${n} Änderungen sind im Funkgerät.`,'ok');}
-  }finally{grant=null;if(!ok)await logout();}});}
+  }finally{grant=null;if(!ok)await logout();}},'b-write');}
 function paintWrite(){const n=count(),on=editable();$('w-title').textContent=n?`${n} ${n===1?'Änderung':'Änderungen'}`:'Keine Änderungen';$('w-sub').textContent=n?'Noch nicht im Funkgerät gespeichert.':'Kanäle und Einstellungen änderst du in ihren Bereichen, hier werden sie geschrieben.';
   $('w-list').replaceChildren(...[...edits].sort((a,b)=>a[0]-b[0]).map(([k,e])=>{const d=describe(k,e),x=el('button','link','Verwerfen');x.style.color='var(--sub)';x.disabled=busy;x.setAttribute('aria-label',`Änderung an Kanal ${k} verwerfen`);x.onclick=()=>{edits.delete(k);saveEdits();paint();};
     return el('div','row',el('div','stack',el('b','',d.t),...d.l.flatMap(([q,a,b])=>[a!=null&&b!=null?el('span','sub',`${q}: ${a}`):null,b==null?el('span','bad',a):el('span','acc',a==null?`${q}: ${b}`:`Neu: ${b}`)].filter(Boolean))),x);}),
@@ -528,11 +544,11 @@ async function applyBlocks(from,to,ns,ss=[]){const back=putBack(to,from,ns);for(
 const known=a=>a<0x1f80||a>=0x3000;
 async function writeDiff(from,to){const l=diff(from,to);if(l.some(a=>!known(a)))throw new Error('Sicherheitsprüfung: Unbekannter Speicherbereich. Nichts geschrieben.');
   sid=null;const id=sid=await login();if(!same(id,[...from.subarray(0,8)]))throw new Error('Die Betriebsart des Geräts passt nicht. Nichts geschrieben.');
-  for(let i=0;i<l.length;i++){if(l.length>8)say(`Schreibe Stelle ${i+1} von ${l.length} …`);await writeBlock(l[i],block(to,l[i]),block(from,l[i]));}await logout();}
+  for(let i=0;i<l.length;i++){say(`Schreibe Stelle ${i+1} von ${l.length} …`);await writeBlock(l[i],block(to,l[i]),block(from,l[i]));}await logout();}
 async function undoTest(){await job(async()=>{await connect();let ok=false;try{
     const now=await readAll('Auslesen …');await logout();const n=test.n,want=putBack(now,unb64(test.before),[n]);
     await applyBlocks(now,want,[n]);keep(want);log(`Testkanal ${n} entfernt.`);say(`Testkanal ${n} ist entfernt.`,'ok');test=null;store.set('test',null);ok=true;
-  }finally{grant=null;if(!ok)await logout();}});}
+  }finally{grant=null;if(!ok)await logout();}},'b-undo');}
 
 /* ---------- Wiederherstellen ---------- */
 let rsrc='orig',fileImg=null;
@@ -551,12 +567,12 @@ function keepPrev(im,own=false){const h=store.get('half');if(store.get('prev')&&
 async function restore(){const c=sources().find(x=>x[0]===rsrc);await job(async()=>{await connect();let ok=false;
   try{const before=await readAll('Schritt 1 von 3: auslesen …');await logout();if(c[2][7]!==before[7])throw new Error('Die Betriebsart passt nicht zur Sicherung. Nichts geschrieben.');
     const want=target(before,c[2]);if(!keepPrev(before,rsrc==='prev'))throw new Error('Der jetzige Stand konnte nicht gemerkt werden. Nichts geschrieben.');
-    log(`Wiederherstellen (${c[1]}), ${diff(before,want).length} Blöcke`);await writeDiff(before,want);
+    log(`Wiederherstellen (${c[1]}), ${diff(before,want).length} Blöcke`);say('Schritt 2 von 3: Sicherung schreiben …');await writeDiff(before,want);
     const after=await readAll('Schritt 3 von 3: alles prüfen …');await logout();ok=true;const bad=diff(want,after);if(!bad.length){store.set('half',null);if(rsrc==='prev')store.set('prev',{d:b64(before),t:Date.now()});}edits.clear();sets.clear();keep(after);$('r-ok').checked=false;
     for(const[id,e]of Object.entries(packs)){e.l=e.l.filter(([n,,w])=>samePk(snap(after,n),w));if(!e.l.length)delete packs[id];}savePacks();if(test&&isFree(after,test.n)){test=null;store.set('test',null);}
     if(bad.length){log('Abweichende Blöcke: '+bad.map(a=>`0x${a.toString(16)} soll ${hex(block(want,a))} ist ${hex(block(after,a))}`).join(' | '));say('Nach dem Wiederherstellen weichen noch Stellen ab. Bitte schick mir das Protokoll.','bad');}
     else{log('Wiederhergestellt und vollständig geprüft.');say('Wiederhergestellt und vollständig geprüft.','ok');}
-  }finally{grant=null;if(!ok)await logout();}});}
+  }finally{grant=null;if(!ok)await logout();}},'b-restore');}
 
 /* ---------- Kanalspeicher leeren ---------- */
 // Es bleiben: Kanäle auf 144,800 MHz und die auf Band A und B eingestellten Kanäle.
@@ -569,7 +585,7 @@ function paintWipe(){const ready=editable()&&!!live&&liveRead,p=ready?wipePlan(l
   const nt=[ready&&!p.aprs.length?'Auf 144,800 MHz liegt kein Kanal.':'',edits.size?`${edits.size===1?'Eine vorgemerkte Kanaländerung verfällt':edits.size+' vorgemerkte Kanaländerungen verfallen'} dabei.`:''].filter(Boolean).join(' ');$('l-note').hidden=!nt;$('l-note').textContent=nt;
   $('l-ok').disabled=busy||!p.del.length;$('b-wipe').textContent=ready&&!p.del.length?'Nichts zu löschen':`Sichern und ${ready?kan(p.del.length):'Kanäle'} löschen`;$('b-wipe').disabled=busy||!p.del.length||!$('l-ok').checked;}
 async function wipe(){const seen=live,d=new Date(),z=x=>String(x).padStart(2,'0');if(busy||!seen)return;
-  if(!await saveFile(`TD-H9-vor-Leeren-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.img`,seen,'application/octet-stream')){say('Sichern abgebrochen. Es wurde nichts gelöscht.');return;}
+  if(!await saveFile(`TD-H9-vor-Leeren-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.img`,seen,'application/octet-stream')){at='b-wipe';say('Sichern abgebrochen. Es wurde nichts gelöscht.');at=null;return;}
   await job(async()=>{await connect();let ok=false;
   try{const before=await readAll('Schritt 1 von 3: auslesen …');await logout();
     for(let n=1;n<=199;n++)if(!sameSnap(snap(before,n),snap(seen,n))){keep(before);$('l-ok').checked=false;throw new Error(`Kanal ${n} wurde am Gerät inzwischen geändert. Nichts gelöscht. Prüfe die Angaben und tippe noch einmal, damit die Sicherung stimmt.`);}
@@ -580,7 +596,7 @@ async function wipe(){const seen=live,d=new Date(),z=x=>String(x).padStart(2,'0'
     for(const[id,e]of Object.entries(packs)){e.l=e.l.filter(([n])=>!isFree(after,n));if(!e.l.length)delete packs[id];}savePacks();if(test&&isFree(after,test.n)){test=null;store.set('test',null);}
     if(bad.length){log('Abweichende Blöcke: '+bad.map(a=>`0x${a.toString(16)} soll ${hex(block(want,a))} ist ${hex(block(after,a))}`).join(' | '));say('Nach dem Leeren weichen Stellen ab. Bitte schreibe nichts Weiteres und schick mir das Protokoll.','bad');}
     else{store.set('half',null);log('Kanalspeicher geleert und vollständig geprüft.');say(`${kan(del.length)} gelöscht. ${wipePlan(after).aprs.length?'APRS und alle Einstellungen sind':'Alle Einstellungen sind'} geblieben.`,'ok');}
-  }finally{grant=null;if(!ok)await logout();}});}
+  }finally{grant=null;if(!ok)await logout();}},'b-wipe');}
 
 /* ---------- Kanalpakete ---------- */
 // Kanal: [Name, Beschreibung, Empfang, {tx, tt (CTCSS in 0,1 Hz), narrow, am}]. Ohne tx ist es ein reiner Empfangskanal.
@@ -617,18 +633,18 @@ async function runPack(){const p=cur,scan=$('i-scan').checked,list=p.ch.filter((
     if(bad.length){e.state='abweichung';log('Abweichende Blöcke: '+bad.map(a=>`0x${a.toString(16)} soll ${hex(block(want,a))} ist ${hex(block(after,a))}`).join(' | '));say('Es haben sich andere Stellen geändert. Bitte schick mir das Protokoll.','bad');}
     else{e.state='gut';log('Paket geschrieben, übriger Speicher unverändert.');say(`Fertig. ${list.length===1?'Der Kanal ist':list.length+' Kanäle sind'} im Funkgerät.`,'ok');}
     savePacks();
-  }finally{grant=null;if(!ok)await logout();}});}
+  }finally{grant=null;if(!ok)await logout();}},'b-pack');}
 // Entfernt nur Kanäle, die noch genau so sind, wie das Paket sie angelegt hat.
-async function undoPack(){const id=cur.id,e=packs[id];await job(async()=>{await connect();let ok=false;try{const now=await readAll('Auslesen …');await logout();
-    const same_=e.l.filter(([n,,w])=>samePk(snap(now,n),w)),kept=e.l.filter(([n,b,w])=>!samePk(snap(now,n),w)&&!samePk(snap(now,n),b)).map(x=>x[0]),want=now.slice();
+async function undoPack(){const id=cur.id,e=packs[id];await job(async()=>{await connect();let ok=false;try{const now=await readAll('Schritt 1 von 3: auslesen …');await logout();
+    const ours=([n,b,w])=>samePk(snap(now,n),w)||e.state!=='gut'&&halfOf(snap(now,n),b,w),same_=e.l.filter(ours),kept=e.l.filter(x=>!ours(x)&&!samePk(snap(now,x[0]),x[1])).map(x=>x[0]),want=now.slice();
     const use=same_.filter(([n])=>now[0xcac]!==n&&now[0xcad]!==n),held=same_.filter(x=>!use.includes(x)).map(x=>x[0]);for(const[n,b]of use)put(want,n,b);
-    await applyBlocks(now,want,use.map(x=>x[0]));const after=await readAll('Prüfen …');await logout();ok=true;keep(after);
+    say('Schritt 2 von 3: Kanäle entfernen …');await applyBlocks(now,want,use.map(x=>x[0]));const after=await readAll('Schritt 3 von 3: alles prüfen …');await logout();ok=true;keep(after);
     if(diff(want,after).length){say('Nach dem Entfernen weichen Stellen ab. Bitte schick mir das Protokoll.','bad');log('Entfernen: Abweichung in '+diff(want,after).map(x=>'0x'+x.toString(16)).join(', '));return;}
     log(`Paket „${e.name}“ entfernt: Kanäle ${use.map(x=>x[0]).join(', ')||'keine'}${kept.length?', geändert und behalten: '+kept.join(', '):''}${held.length?', noch ausgewählt: '+held.join(', '):''}`);
     if(held.length){e.l=e.l.filter(([n])=>held.includes(n));say(`Kanal ${held.join(', ')} ist am Gerät noch auf Band A oder B eingestellt. Wähle dort einen anderen und entferne das Paket erneut. Der Rest ist entfernt.`);}
     else{delete packs[id];say('Das Paket ist entfernt.'+(kept.length?` Von dir geänderte Kanäle sind geblieben: ${kept.join(', ')}.`:''),'ok');if(e.own)go2='import';}
     savePacks();
-  }finally{grant=null;if(!ok)await logout();}});if(go2){const m=$('msg').textContent;go(go2);go2=null;say(m,'ok');}}
+  }finally{grant=null;if(!ok)await logout();}},'b-unpack');if(go2){const m=$('msg').textContent;go(go2);go2=null;say(m,'ok');}}
 let go2=null;
 function slotsFrom(a,k){return openSlots().filter(n=>n>=a).slice(0,k);}
 const span=l=>{const o=[];for(const n of l){const z=o.at(-1);if(z&&z[1]===n-1)z[1]=n;else o.push([n,n]);}return o.map(([a,b])=>a===b?a:a+' bis '+b).join(', ');};
@@ -820,7 +836,7 @@ function paint(){
   if(dev?.name)$('h-name').textContent=dev.name.replace(/\(BLE\)/,'');
   if(page==='geraet')paintDials();if(image){$('h-mode').textContent='Betriebsart '+MODES[image[7]];$('h-when').textContent=imageInfo.file?', Ansicht der Datei '+imageInfo.file:`, ausgelesen am ${day(imageInfo.t)}, ${clock(imageInfo.t)} Uhr`;}
   if(orig){$('o-title').textContent='Original vom '+day(orig.t);$('o-info').textContent='Unverändert, '+channels(orig.b).length+' Kanäle';$('b-save').disabled=false;}
-  if(page==='kanaele')paintChannels();if(page==='aprs')paintAprs();if(page==='einst')renderSets($('set-body'),SETS);if(page==='aprsset'){$('as-call').textContent=(w=>{const c=setting(w,APRS_SETS.Kennung[1]),n=w[0x308b];return callOk(c)?c+(n>0&&n<16?'-'+n:''):'Kein Rufzeichen';})(work()||new Uint8Array(SIZE));renderSets($('as-body'),APRS_SETS);}if(page==='restore')paintRestore();if(page==='leeren')paintWipe();if(page==='schreiben')paintWrite();if(page==='import')paintImport();if(page==='paket')paintPack();}
+  if(page==='kanaele')paintChannels();if(page==='aprs')paintAprs();if(page==='einst')renderSets($('set-body'),SETS);if(page==='aprsset'){$('as-call').textContent=(w=>{const c=setting(w,APRS_SETS.Kennung[1]),n=w[0x308b];return callOk(c)?c+(n>0&&n<16?'-'+n:''):'Kein Rufzeichen';})(work()||new Uint8Array(SIZE));renderSets($('as-body'),APRS_SETS);}if(page==='restore')paintRestore();if(page==='leeren')paintWipe();if(page==='schreiben')paintWrite();if(page==='import')paintImport();if(page==='paket')paintPack();if(at&&busy)$(at).textContent=WORK[at];}
 async function copyLog(e){const b=e.currentTarget,o=b.textContent,t=`${VERSION}\n${navigator.userAgent}\n`+lines.join('\n');try{await navigator.clipboard.writeText(t);b.textContent='Kopiert';setTimeout(()=>b.textContent=o,1500);}catch{go('geraet');document.querySelector('details').open=true;const m=$('manual');m.hidden=false;m.value=t;m.focus();m.select();}}
 $('b-connect').onclick=()=>job(async()=>{await connect();const old=live,im=await readAll('Lese aus …').finally(logout);if(old){const d=[];for(let i=8;i<SIZE;i++)if(old[i]!==im[i])d.push(`0x${i.toString(16)}: ${hex([old[i]])}→${hex([im[i]])}`);log(`Unterschiede zur vorigen Auslesung: ${d.length?d.slice(0,40).join(', ')+(d.length>40?` und ${d.length-40} weitere`:''):'keine'}`);}keep(im);log(`Ausgewählt ist Band ${im[0x300c]===1?'B':im[0x300c]===0?'A':'unbekannt'}.`);log(`Ausgelesen: ${channels(im).length} Kanäle, Betriebsart ${MODES[im[7]]}, Antwortformat ${tail?37:36} Bytes`);say('Auslesen vollständig.','ok');});
 $('b-disc').onclick=()=>{try{dev.gatt.disconnect();}catch{}setTimeout(()=>{if(connected)onLost();},400);};
