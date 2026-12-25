@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<!-- TD-H9, DA6NEL Edition. © 2026 Daniel Gappel (DA6NEL). MIT-Lizenz: Weitergabe und Änderung erlaubt, dieser Hinweis muss erhalten bleiben. Schrift DA6NEL Mono: © 2026 Daniel Gappel, nur als Teil dieser App. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c1417">
+<meta name="author" content="Daniel Gappel (DA6NEL)">
+<title>TD-H9 von DA6NEL</title>
+<style>
+@font-face{font-family:'DA6NEL Mono';font-weight:400;src:url(data:font/woff2;base64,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) format('woff2')}
+@font-face{font-family:'DA6NEL Mono';font-weight:700;src:url(data:font/woff2;base64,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) format('woff2')}
+:root{color-scheme:dark;--bg:#0c1417;--card:#111d21;--line:#22333a;--edge:#4a6169;--fg:#eaf0ee;--mut:#93a7ac;--sub:#b4c4c7;--glass:linear-gradient(#15252a,#111d21 55%);--acc:#ffb547;--ink:#1a1204;--ok:#7fd6a2;--bad:#ff9a86}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 -apple-system,system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 20px}
+section.page{display:flex;flex-direction:column;gap:16px}
+[hidden]{display:none!important}
+#msg{margin-bottom:16px}
+h1{margin:0;font-size:26px;font-weight:500}h2{margin:0;font-size:17px;font-weight:500}b{font-weight:500}p{margin:0}
+.mono{font-family:'DA6NEL Mono',monospace;font-weight:400}
+.mut{color:var(--mut);font-size:14px}.sub{color:var(--sub);font-size:15px}.ok{color:var(--ok)}.bad{color:var(--bad)}.acc{color:var(--acc)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hero{background:var(--glass);border:1px solid var(--line);border-radius:8px;padding:14px 15px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:80%;display:flex;flex-direction:column;gap:3px;align-self:flex-start}.bub div{background:var(--line);border-radius:14px;padding:10px 14px;overflow-wrap:anywhere}.bub.me{align-self:flex-end;align-items:flex-end}.bub.me div{background:var(--acc);color:var(--ink)}
+.hero .mono{font-size:32px;line-height:1.1;overflow-wrap:anywhere}
+.box{background:var(--card);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;text-align:inherit;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{min-height:52px;border-radius:12px;padding:10px 16px;font-weight:600;text-align:center;width:100%;border:1px solid var(--edge)}
+.btn.w{background:var(--fg);color:var(--bg);border-color:var(--fg)}.btn.a{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.btn:disabled{background:transparent;color:var(--mut);border-color:var(--line)}
+.link{color:var(--acc);font-weight:500;min-height:44px;padding:0 2px;white-space:nowrap}
+.link:disabled{color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line);width:100%;padding:6px 0}
+.row>:first-child{min-width:0}.row>:last-child{text-align:right;flex-shrink:0;max-width:60%}
+.row>:only-child{text-align:left;max-width:none}
+.set{border-bottom:1px solid var(--line)}.set .row{border:0}.lab{display:flex;align-items:center}.lab>:first-child{min-width:0;hyphens:auto;-webkit-hyphens:auto}.lab .q{margin:0 -6px 0 -3px}
+.q{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.q span{width:26px;height:26px;border:1px solid var(--mut);color:var(--mut);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}.q[aria-expanded=true] span{border-color:var(--acc);color:var(--acc)}
+.help{background:var(--card);border-radius:12px;padding:12px 14px;margin:0 0 12px;display:flex;flex-direction:column;gap:6px;font-size:15px}.help .tip{color:var(--ok)}
+.stack{display:flex;flex-direction:column;gap:2px}
+input[type=search],input[type=text]{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--edge);border-radius:12px;background:var(--card)}
+input::placeholder{color:var(--mut)}
+select{font:inherit;color:var(--acc);min-height:44px;min-width:84px;max-width:190px;background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:0 10px}
+.pk{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:62px;border-bottom:1px solid var(--line)}
+input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--acc);flex-shrink:0}
+.check{display:flex;gap:12px;align-items:center;min-height:44px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--card)}
+.seg button{min-height:44px;border-radius:9px;text-align:center;color:var(--sub);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg);font-weight:600}
+#c-acts{gap:11px}#c-acts .link{padding-left:0;padding-right:0}
+.x{width:44px;height:44px;border:1px solid var(--mut);border-radius:10px;color:var(--bad);font-size:24px;line-height:1;text-align:center;padding:0}
+.gone b{text-decoration:line-through;color:var(--mut)}
+.ch{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:66px;border-bottom:1px solid var(--line);width:100%}
+.ch .n{font-weight:400;font-size:17px;color:var(--mut)}.ch .f{font-size:22px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(10px + env(safe-area-inset-bottom))}
+nav div{max-width:560px;margin:auto;display:flex;justify-content:space-between}
+nav button{min-height:48px;padding:0 8px;border-radius:10px;font-size:13px;font-weight:500;color:var(--sub)}
+nav button[aria-current=page]{background:var(--line);color:var(--acc)}
+progress{width:100%;height:10px;accent-color:var(--acc)}
+#log{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--sub);max-height:260px;overflow:auto}
+svg.map{width:100%;background:var(--card);border-radius:16px;display:block}
+textarea{width:100%;background:var(--card);color:var(--fg);border:1px solid var(--edge);border-radius:12px;padding:10px;font:12px ui-monospace,monospace}
+summary{min-height:44px;display:flex;align-items:center;color:var(--acc);font-weight:500}
+.pk{padding:8px 0}
+
+.back{display:flex;flex-direction:column;align-items:flex-start}.back .link{padding:0}
+.ed{font-family:'DA6NEL Mono',monospace;font-size:14px;color:var(--mut)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:8px}
+.bnd{padding:14px 15px 8px;display:flex;flex-direction:column;gap:8px}.bnd+.bnd{border-top:1px solid var(--line)}.bnd .bar{align-items:flex-end}.bnd .f{font-size:36px;line-height:1;white-space:nowrap}.hero .mut .mono{font-size:14px}.hero .q span{border-color:var(--mut)!important;color:var(--mut)!important}.hero .q[aria-expanded=true] span{border-color:var(--acc)!important;color:var(--acc)!important}
+svg.dial{display:block;width:100%}svg.dial text,svg.map text{font-family:'DA6NEL Mono',monospace}
+.keys{display:flex;gap:18px;font-size:13px;color:var(--mut)}.keys span{display:flex;align-items:center;gap:6px}.keys i{width:7px;height:10px;border-radius:1px;border:1px solid var(--edge)}
+.two{display:flex;gap:10px}.vals{display:flex;justify-content:space-between;gap:10px}.vals .mono{font-size:19px}
+.box,.seg,.help{border-radius:8px}.box{border:1px solid var(--line);background:var(--glass)}
+.btn{min-height:48px;border-radius:6px}.btn.w{background:var(--acc);color:var(--ink);border-color:var(--acc)}.btn.w:disabled,.btn.a:disabled{background:transparent;color:var(--mut);border-color:var(--line)}
+input[type=search],input[type=text],select,textarea,.x{border-radius:6px}
+.bub div{border-radius:8px}
+.seg{padding:0;gap:0;background:none;border-radius:0;border-bottom:1px solid var(--line)}.seg button{border-radius:0;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}.seg button[aria-pressed=true]{background:none;color:var(--fg);font-weight:500;border-bottom-color:var(--acc)}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1.3px solid var(--edge);border-radius:4px;background:center/16px no-repeat}
+input[type=checkbox]:checked{border-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffb547' stroke-width='1.6'%3E%3Cpath d='M2.5 8.5l3.7 3.7 7.3-8'/%3E%3C/svg%3E")}
+input[type=checkbox]:disabled{opacity:.5}
+.ch{grid-template-columns:30px 22px minmax(0,1fr) auto;gap:10px;min-height:60px}.ch.del{grid-template-columns:30px minmax(0,1fr) auto}.ch .n{font-size:16px}.ch .f{font-size:21px}.ch .mut,.ch .acc,.ch .stack .bad{font-size:13px}.ch svg{color:var(--mut)}
+#c-acts{gap:16px}.pk{grid-template-columns:22px minmax(0,1fr) auto}
+nav{padding:4px 4px calc(6px + env(safe-area-inset-bottom))}nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;min-width:54px;font-size:12px;color:var(--mut);white-space:nowrap}nav button[aria-current=page]{background:none;color:var(--acc)}
+svg.map{background:none;border-radius:0}svg.map g[role=button]{cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<p id="msg" role="status" class="box" hidden></p>
+
+<section class="page" id="p-geraet">
+<div class="bar"><div class="stack"><h1>TD-H9</h1><span class="ed">DA6NEL Edition</span></div><span id="conn" class="mut">Nicht verbunden</span></div>
+<div class="glass" id="h-dials"></div>
+<div class="stack" style="gap:10px"><div class="bar"><h2>Kanalspeicher</h2><span class="mono" id="h-count"></span></div><div id="h-cells"></div><div class="keys" id="h-keys"><span><i style="background:#6f8a91;border-color:#6f8a91"></i>Belegt</span><span><i style="background:var(--acc);border-color:var(--acc)"></i>Aus Paketen</span><span><i></i>Frei</span></div><span class="mut"><span id="h-name">TD-H9</span>, <span id="h-mode">noch nicht ausgelesen</span><span id="h-when"></span></span></div>
+<progress id="prog" max="100" value="0" aria-label="Fortschritt" hidden></progress>
+<div class="two"><button class="btn w" id="b-connect">Verbinden und auslesen</button>
+<button class="btn" id="b-disc" hidden>Trennen</button></div>
+<div><h2>Sicherungen</h2>
+<div class="row"><div class="stack"><b id="o-title">Noch keine Originalsicherung</b><span class="mut" id="o-info">Entsteht beim ersten Auslesen</span></div><button class="link" id="b-save" disabled>Sichern</button></div>
+<div class="row"><div class="stack"><b>Sicherung ansehen</b><span class="mut">.img-Datei vom iPhone laden</span></div><button class="link" id="b-open">Wählen</button></div>
+<div class="row"><div class="stack"><b>Wiederherstellen</b><span class="mut">Fragt vorher noch einmal nach</span></div><button class="link" id="b-rest">Öffnen</button></div>
+</div>
+<input type="file" id="file" hidden aria-label="Sicherungsdatei">
+<details><summary>Protokoll</summary><div id="log"></div><button class="btn" id="b-log" style="margin-top:10px">Protokoll kopieren</button><textarea id="manual" rows="5" readonly hidden aria-label="Text zum manuellen Kopieren"></textarea></details>
+</section>
+
+<section class="page" id="p-kanaele" hidden>
+<div class="bar"><h1 id="c-title">Kanäle</h1><button class="btn a" id="b-deldone" style="width:auto;min-height:44px" hidden>Fertig</button><div class="bar" id="c-acts"><button class="link" id="b-delmode">Löschen</button><button class="link" id="b-import">Importieren</button><button class="link" id="b-new">Neu</button></div></div>
+<input type="search" id="q" aria-label="Kanäle durchsuchen" placeholder="Name, Nummer oder Frequenz">
+<div class="hero" id="c-dial" hidden></div>
+<div class="seg" id="bands"></div>
+<p class="sub" id="c-note" hidden></p>
+<div id="chlist"></div>
+</section>
+
+<section class="page" id="p-kanal" hidden>
+<form id="k-form" class="page" style="display:flex;flex-direction:column;gap:14px" autocomplete="off" novalidate>
+<div class="bar"><button type="button" class="link" id="k-cancel">Abbrechen</button><h1 style="font-size:18px" id="k-title"></h1><button type="submit" class="link" id="k-ok" style="font-weight:600">Fertig</button></div>
+<div class="hero" style="gap:4px"><label for="k-rx">Empfang (MHz)</label><input id="k-rx" class="mono" inputmode="decimal" maxlength="9" style="font-size:44px;border:0;background:none;padding:0;width:100%;height:56px"><div class="bar"><span id="k-tx"></span><span id="k-off"></span></div><div id="k-dial"></div></div>
+<div class="row" id="k-slotrow"><label for="k-slot">Speicherplatz</label><select id="k-slot"></select></div>
+<div class="stack" style="gap:6px"><label class="sub" for="k-name">Name (höchstens 8 Zeichen, ohne Umlaute)</label><input type="text" id="k-name" maxlength="8" autocapitalize="characters" autocorrect="off" spellcheck="false"></div>
+<div class="row"><label for="k-dir">Senden</label><select id="k-dir"><option value="0">Simplex</option><option value="-1">Ablage minus</option><option value="1">Ablage plus</option><option value="x">Nur Empfang</option></select></div>
+<div class="row" id="k-shiftrow"><label for="k-shift">Ablage in MHz</label><input type="text" id="k-shift" inputmode="decimal" style="width:120px;text-align:right"></div>
+<div class="stack" style="gap:6px"><span class="sub">Sendeleistung</span><div class="seg" id="k-pow"></div></div>
+<div><div class="row"><label for="k-tt">Ton beim Senden</label><select id="k-tt"></select></div><div class="row"><label for="k-rt">Ton beim Empfang</label><select id="k-rt"></select></div><div class="row"><label for="k-mode">Betriebsart</label><select id="k-mode"><option value="0">FM breit</option><option value="1">FM schmal</option><option value="2">AM</option><option value="3">AM schmal</option></select></div><label class="row"><span>Beim Suchlauf dabei</span><input type="checkbox" id="k-scan"></label></div>
+<p id="k-band"></p><p id="k-err" class="bad" role="alert" hidden></p>
+<button type="button" class="btn" id="k-del" style="border-color:var(--bad);color:var(--bad)">Kanal löschen</button></form>
+</section>
+
+<section class="page" id="p-import" hidden>
+<div class="back"><button class="link" data-go="kanaele">Zurück</button><h1>Kanäle importieren</h1></div>
+<div class="box"><div class="bar"><span>Freie Plätze im Gerät</span><span class="mono acc" id="i-free" style="font-size:24px"></span></div></div>
+<div id="i-list"></div>
+<button class="btn" id="b-csv">Eigene CSV-Datei öffnen</button><button class="link" id="b-tpl" style="align-self:center">CSV-Vorlage sichern</button>
+<input type="file" id="csvfile" hidden aria-label="CSV-Datei">
+</section>
+
+<section class="page" id="p-paket" hidden>
+<div class="back"><button class="link" data-go="import">Zurück</button><h1 id="i-title"></h1></div>
+<div class="hero"><div class="mono" id="i-count" style="font-size:25px"></div><span id="i-kind" class="mut"></span><div id="i-dial" class="stack" style="gap:10px"></div></div>
+<div id="i-form" class="page" style="display:flex;flex-direction:column;gap:14px"><p class="sub" id="i-notes" hidden></p><button class="link" id="b-all" style="align-self:flex-start"></button><div id="pack"></div>
+<div class="row"><label for="i-start">Ablegen ab freiem Kanal</label><select id="i-start" class="mono" style="font-size:20px"></select></div>
+<p class="sub" id="i-hint"></p><button class="btn a" id="b-pack" disabled></button></div>
+<div id="i-done" class="box" hidden><b id="i-res"></b><p id="i-text"></p><button class="btn" id="b-unpack">Paket wieder entfernen</button><button class="btn" id="b-log3">Protokoll kopieren</button></div>
+<p class="sub" id="i-src"></p>
+</section>
+
+<section class="page" id="p-aprs" hidden>
+<div class="bar"><div class="stack"><h1>APRS</h1><span id="a-state" class="mut">Hört nicht mit</span></div><button class="link" id="b-setup">Einstellungen</button></div>
+<div class="seg" id="a-tabs"></div>
+<div class="box" id="a-warn" hidden></div>
+<button class="btn w" id="b-listen">Mithören starten</button>
+<div id="a-list"></div>
+<div id="a-map" hidden class="page" style="display:flex;flex-direction:column;gap:12px"><div id="mapbox"></div><div class="seg" id="rad"></div><div class="hero" id="a-card" hidden></div>
+<label class="mut" for="loc">Dein Standort als Locator, zum Beispiel JO64RN</label>
+<div class="bar"><input type="text" id="loc" maxlength="8" autocapitalize="characters" autocomplete="off"><button class="link" id="b-gps">Mein Standort</button></div></div>
+<div id="a-msgs" class="page" style="display:flex;flex-direction:column;gap:12px" hidden>
+<div class="stack" style="gap:6px"><label class="sub" for="m-to">An Station</label><input type="text" id="m-to" list="m-calls" maxlength="9" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Rufzeichen mit SSID"><datalist id="m-calls"></datalist></div>
+<div id="m-list" class="page" style="display:flex;flex-direction:column;gap:12px"></div>
+<div class="stack" style="gap:6px"><div class="bar mut"><label for="m-text">Neue Nachricht</label><span id="m-len">0 von 67 Zeichen</span></div><div class="bar"><input type="text" id="m-text" maxlength="67" autocomplete="off"><button class="btn a" id="b-msg" style="width:auto">Senden</button></div><span class="mut">Nachrichten sind für alle mitlesbar.</span></div></div>
+<div class="box" id="b-ask" hidden><b>Zeigt der Pfeil am Funkgerät jetzt auf Band B?</b><div class="bar"><button class="btn" id="b-no">Nein</button><button class="btn w" id="b-yes">Ja</button></div></div>
+<label class="check"><input type="checkbox" id="tx-ok"><span>Die App darf senden. Sie prüft vorher Band B und schaltet darauf um.</span></label>
+<div class="hero" id="a-me"><div class="bar"><div class="stack"><div class="mono" id="a-call" style="font-size:24px"></div><span id="a-last" class="mut"></span></div><button class="btn a" id="b-pos" style="width:auto">Position senden</button></div>
+<div id="pos-ask" class="page" style="display:flex;flex-direction:column;gap:10px" hidden><span id="pos-text"></span><div class="bar"><button class="btn" id="pos-no">Abbrechen</button><button class="btn a" id="pos-yes">Jetzt senden</button></div></div></div>
+</section>
+
+<section class="page" id="p-aprsset" hidden>
+<div class="back"><button class="link" data-go="aprs">Zurück</button><h1>APRS im Funkgerät</h1></div>
+<div class="hero"><span>Du sendest als</span><div class="mono" id="as-call" style="font-size:40px"></div><span>Handfunkgeräte nutzen meist SSID 7</span></div><div id="as-body"></div><p class="sub">Änderungen landen unter „Schreiben“ und gehen erst nach deiner Bestätigung ins Funkgerät. Ist eine Bake eingeschaltet, sendet das Funkgerät von selbst.</p>
+</section>
+
+<section class="page" id="p-einst" hidden>
+<h1>Einstellungen</h1><p class="sub">Änderungen landen unter „Schreiben“ und gehen erst nach deiner Bestätigung ins Funkgerät. Tippe auf ein Fragezeichen, dann erklärt die App die Einstellung.</p><div id="set-body"></div><button class="btn" data-go="aprsset">APRS einrichten</button>
+</section>
+
+<section class="page" id="p-restore" hidden>
+<div class="back"><button class="link" data-go="geraet">Zurück</button><h1>Wiederherstellen</h1></div>
+<div class="seg" id="r-src"></div><div class="box"><b id="r-title"></b><p class="sub" id="r-sub"></p></div><div id="r-list"></div>
+<label class="check"><input type="checkbox" id="r-ok"><span>Ich möchte diesen Stand ins Funkgerät schreiben. Spätere Änderungen gehen dort verloren.</span></label>
+<button class="btn" id="b-restore" style="border-color:var(--bad);color:var(--bad)" disabled>Jetzt wiederherstellen</button>
+</section>
+
+<section class="page" id="p-schreiben" hidden>
+<div class="stack"><h1 id="w-title"></h1><p class="sub" id="w-sub"></p></div>
+<div id="w-list"></div>
+<div id="w-form" class="page" style="display:flex;flex-direction:column;gap:14px"><div class="box"><b class="ok" id="w-orig"></b><span class="sub">Die App schreibt nur die geänderten Stellen, liest jede Stelle zurück und prüft danach den gesamten Speicher. Bei einer Abweichung hält sie an.</span></div>
+<label class="check"><input type="checkbox" id="w-ok">Ich habe die Änderungen geprüft</label><button class="btn a" id="b-write" disabled>Ins Funkgerät schreiben</button></div>
+<div class="box" id="t-done" hidden><b>Testkanal</b><p id="t-text"></p><button class="btn" id="b-undo">Testkanal entfernen</button></div>
+<button class="btn" id="b-log2">Protokoll kopieren</button>
+</section>
+</main>
+<nav aria-label="Bereiche"><div id="tabs"></div></nav>
+<script>
+'use strict';
+/* ---------- Grundlagen ---------- */
+const VERSION='Fassung 15';
+const $=id=>document.getElementById(id), pause=ms=>new Promise(r=>setTimeout(r,ms));
+const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ');
+const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+const el=(tag,cls,...kids)=>{const e=document.createElement(tag); if(cls)e.className=cls; e.append(...kids.filter(k=>k!=null)); return e;};
+const uuid=s=>`0000${s}-0000-1000-8000-00805f9b34fb`;
+const store={get(k){try{return JSON.parse(localStorage.getItem('h9.'+k));}catch{return null;}},set(k,v){try{v==null?localStorage.removeItem('h9.'+k):localStorage.setItem('h9.'+k,JSON.stringify(v));return true;}catch{return false;}}};
+const b64=b=>btoa(String.fromCharCode(...b)), unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const T0=performance.now(), lines=[];
+function log(m){lines.push(new Date().toLocaleTimeString('de-DE')+'  '+m); if(lines.length>400)lines.shift(); $('log').textContent=lines.slice(-80).join('\n');}
+function say(m,c=''){const e=$('msg'); e.hidden=!m; e.textContent=m||''; e.className='box '+c;}
+const MEM=0x3140, SIZE=MEM+8, BLOCK=32, MODES={0x4e:'Normal',0x48:'HAM',0x47:'GMRS'};
+const validImage=b=>b&&b.length===SIZE&&String.fromCharCode(...b.slice(0,4))==='TDH9'&&!!MODES[b[7]];
+
+/* ---------- Kanäle im Speicherabbild (Adressen inklusive 8 Byte Kennung) ---------- */
+const recAt=n=>8+n*16, nameAt=n=>8+0xd40+(n-1)*8, USED=8+0x1900, SCAN=8+0x1920;
+const bcd=b=>{let v=0;for(let i=b.length-1;i>=0;i--){if((b[i]>>4)>9||(b[i]&15)>9)return null;v=v*100+(b[i]>>4)*10+(b[i]&15);}return v;};
+const toBcd=(v,len)=>{const o=[];for(let i=0;i<len;i++){const p=v%100;o.push(Math.floor(p/10)<<4|p%10);v=Math.floor(v/100);}return o;};
+const freq=b=>{if(b[0]===255||b.every(x=>!x))return null;const v=bcd(b);return v?v/1e5:null;};
+function tone(b){const[lo,hi]=b;if((lo===255&&hi===255)||(!lo&&!hi))return'Aus';if((hi&0xc0)>=0x80)return'DCS '+(hi&15)+(lo>>4)+(lo&15)+((hi&0xc0)===0xc0?' invertiert':'');const v=bcd(b);return v&&v>=500&&v<=3000?'CTCSS '+(v/10).toFixed(1).replace('.',',')+' Hz':'Unbekannt';}
+const flag=(im,base,n)=>!!(im[base+((n-1)>>3)]&1<<((n-1)&7));
+function channel(im,n){const r=im.subarray(recAt(n),recAt(n)+16),rx=freq(r.subarray(0,4));if(!rx)return null;
+  const nm=im.subarray(nameAt(n),nameAt(n)+8);let e=nm.findIndex(b=>!b||b===255);if(e<0)e=8;
+  return{n,rx,tx:freq(r.subarray(4,8)),name:String.fromCharCode(...nm.subarray(0,e)).trim(),rxTone:tone(r.subarray(8,10)),txTone:tone(r.subarray(10,12)),power:['Niedrig','Mittel','Hoch','Unbekannt'][r[14]>>4&3],narrow:!!(r[14]&8),am:!!(r[15]&1),scan:flag(im,SCAN,n)};}
+const channels=im=>{const o=[];for(let n=1;n<=199;n++){const c=channel(im,n);if(c)o.push(c);}return o;};
+const ham=f=>(f>=144&&f<=146)?'2-m':(f>=430&&f<=440)?'70-cm':null;
+const mhz=(f,d=5)=>f.toFixed(d);
+function offset(c){if(c.tx==null)return'Nur Empfang';const d=c.tx-c.rx;return Math.abs(d)<1e-6?'Simplex':'Ablage '+(d<0?'−':'+')+String(+Math.abs(d).toFixed(4)).replace('.',',')+' MHz';}
+
+/* ---------- Einstellungen ---------- */
+const AN=['Aus','An'],BTN=['Keine','UKW-Radio','GPS','','Ton','Alarm','Wetter','PTT 2','OD-PTT'],BTL=['Keine','UKW-Radio','GPS','Rauschsperre öffnen','Ton','Alarm','Wetter'],STEP=['2,5','5','6,25','10','12,5','25','50','0,5','8,33'].map(x=>x+' kHz'),seq=(a,b,u='')=>Array.from({length:b-a+1},(_,i)=>(a+i)+u);
+// [Name, Adresse, Werte | 'zahl' | 'text:Länge' | 'u16', Maske, Verschiebung]
+const SETS={
+ 'Häufig gebraucht':[['Rauschsperre',0xcb1,seq(0,9).map(x=>'Stufe '+x)],['Beleuchtung',0xcb5,['Dauerhaft','5 Sekunden','10 Sekunden','15 Sekunden','30 Sekunden']],['Tastenton',0xca9,AN,4,2],['Sendezeitbegrenzung',0xcb2,['Aus',...[30,60,90,120,150,180,210].map(x=>x+' Sekunden')]],['Relais-Rufton',0xcaa,['1000 Hz','1450 Hz','1750 Hz','2100 Hz'],0x30,4],['Stromsparen',0xcb4,['Aus','1:1','1:2','1:3','1:4']],['Zweikanalwache',0xcab,AN,4,2],['Mikrofonverstärkung',0x1f28,seq(0,9)],['Tastensperre automatisch',0xca9,AN,16,4]],
+ 'Anzeige und Tasten':[['Menüsprache',0x1f30,['Englisch','Chinesisch','Türkisch','Russisch','Deutsch','Spanisch','Italienisch','Französisch','Thai']],['Helligkeit',0xca5,['Stufe 5','Stufe 4','Stufe 3','Stufe 2','Stufe 1']],['Ansicht',0x1f31,['Einzeln','Doppelt','Klassisch']],['PF1 kurz',0xc99,BTN],['PF1 lang',0xc9c,BTL],['PF2 kurz',0xc9a,BTN],['PF2 lang',0xc9d,BTL]],
+ 'VFO und Suchlauf':[['Schrittweite A',0xcb0,STEP,0xf0,4],['Schrittweite B',0xcb0,STEP,15,0],['Suchlauf setzt fort',0xca9,['Nach Zeit','Nach Träger','Stoppt'],0xc0,6]],
+ 'Bluetooth und Ton':[['Bluetooth-Rolle',0x1f2a,['Empfänger (Receiver)','Sender (Emitter)']],['Mikrofon',0x1f2b,seq(1,5).map(x=>'Stufe '+x)],['Lautsprecher',0x1f2c,seq(1,5).map(x=>'Stufe '+x)],['VOX',0xcaf,['Aus','1','2','3','4','5'],7,0],['Rogerpiep',0xcb3,['Aus','Ton 1','Ton 2'],0xc0,6]],
+ 'GPS':[['GPS',0x306e,AN],['Zeitzone',0x3070,seq(-12,12).map(x=>'UTC'+(x>=0?'+':'')+x)],['Geschwindigkeit',0x3071,['km/h','Knoten','m/s']],['Entfernung',0x3072,['km','Seemeilen','Meilen']]]
+};
+const APRS_SETS={
+ 'Kennung':[['APRS',0x3084,AN],['Rufzeichen',0x3085,'text:6'],['SSID',0x308b,seq(0,15)],['Bakentext',0x309d,'text:64'],['Position',0x3083,['Feste Koordinaten','GPS']]],
+ 'Automatisch senden':[['Bake nach Zeit',0x30f7,AN],['Abstand in Sekunden',0x30f8,'u16'],['Bake mit PTT',0x30f6,AN],['Weg 1',0x30e1,'text:8'],['Weg 1, Sprünge',0x30e9,seq(0,9)],['Weg 2',0x30ea,'text:8'],['Weg 2, Sprünge',0x30f2,seq(0,9)]],
+ 'Empfang':[['Empfang auf',0x3116,['Aus','Band A','Band B']],['Senden auf',0x3117,['A fest','B fest','A automatisch','B automatisch','A und B']],['Bake einblenden',0x311b,AN]]
+};
+function setting(im,[,at,t,mask=255,sh=0]){
+  if(typeof t==='string'&&t.startsWith('text')){const b=im.subarray(at,at+ +t.slice(5));let e=b.findIndex(x=>!x||x===255);if(e<0)e=b.length;const s=b.subarray(0,e);return s.every(x=>x>31&&x<127)?String.fromCharCode(...s).trim()||'Leer':'Unbekannt';}
+  if(t==='u16')return(im[at]|im[at+1]<<8)+' Sekunden';
+  return t[(im[at]&mask)>>sh]||'Unbekannt';}
+/* Erklärungen: Name -> [was es bewirkt, Empfehlung] */
+const HELP={
+'Rauschsperre':['Blendet das Rauschen aus, wenn niemand sendet. Je höher die Stufe, desto stärker muss ein Signal sein, damit du es hörst.','Stufe 0 für APRS, Stufe 2 bis 3 für Sprechfunk.'],
+'Beleuchtung':['Wie lange das Display nach dem letzten Tastendruck hell bleibt.','15 Sekunden. „Dauerhaft“ kostet Akku.'],
+'Tastenton':['Piepton bei jedem Tastendruck.','Geschmackssache.'],
+'Sendezeitbegrenzung':['Beendet das Senden nach dieser Zeit von selbst, falls die PTT klemmt oder du dich verplauderst.','180 Sekunden. „Aus“ ist nicht ratsam.'],
+'Relais-Rufton':['Ton, mit dem manche Relais geöffnet werden. Er wird nur auf Tastendruck gesendet, dafür kannst du PF1 oder PF2 mit „Ton“ belegen.','1750 Hz, das ist in Deutschland üblich.'],
+'Stromsparen':['Schaltet den Empfänger in Pausen kurz ab. Je höher die zweite Zahl, desto länger die Pause und desto eher fehlt der Anfang einer Sendung.','Aus für APRS, sonst 1:1 oder 1:2.'],
+'Zweikanalwache':['Hört abwechselnd auf Band A und Band B. Dabei kann der Anfang einer Sendung fehlen.','Aus, solange du APRS empfangen willst.'],
+'Mikrofonverstärkung':['Wie laut deine Stimme gesendet wird. Zu hoch klingt verzerrt, zu niedrig leise.','Mittlere Stufe. Lass dir von einer Gegenstation sagen, wie du klingst.'],
+'Tastensperre automatisch':['Sperrt die Tasten nach kurzer Zeit gegen versehentliches Drücken.','An, wenn du das Gerät in der Tasche trägst.'],
+'Menüsprache':['Sprache der Menüs im Funkgerät.','Notiere dir vorher die Reihenfolge, falls du dich in einer fremden Sprache wiederfindest.'],
+'Helligkeit':['Helligkeit des Displays.','Mittlere Stufe, draußen in der Sonne höher.'],
+'Ansicht':['Ob das Display ein Band oder beide zeigt. Abgehört wird unabhängig davon, das regelt die Zweikanalwache.','Doppelt, wenn du Seefunk und APRS im Blick haben willst.'],
+'PF1 kurz':['Was die obere freie Seitentaste bei kurzem Druck macht.','„Alarm“ und „PTT 2“ mit Bedacht belegen, sie können senden.'],
+'PF1 lang':['Was dieselbe Taste bei langem Druck macht.','„Rauschsperre öffnen“ ist praktisch, um schwache Signale zu hören.'],
+'PF2 kurz':['Was die untere freie Seitentaste bei kurzem Druck macht.','„UKW-Radio“ oder „Ton“ für Relais.'],
+'PF2 lang':['Was dieselbe Taste bei langem Druck macht.','Lege hierhin etwas, das du selten brauchst.'],
+'Schrittweite A':['Sprung der Frequenz bei jedem Druck auf die Pfeiltasten, wenn Band A frei abgestimmt wird.','12,5 kHz passt auf 2 m und 70 cm meistens.'],
+'Schrittweite B':['Dasselbe für Band B.','12,5 kHz.'],
+'Suchlauf setzt fort':['Was nach einem Fund passiert. Nach Zeit: läuft nach kurzer Zeit weiter. Nach Träger: läuft weiter, wenn das Signal weg ist. Stoppt: bleibt stehen.','Nach Träger.'],
+'Bluetooth-Rolle':['Legt fest, ob das Gerät sich mit Telefon und App verbindet oder selbst ein Headset sucht. Hier gesperrt, weil ein falscher Wert die Verbindung zu dieser App verhindern könnte.','Empfänger (Receiver).'],
+'Mikrofon':['Lautstärke eines Bluetooth-Mikrofons, etwa am Headset.','Stufe 3.'],
+'Lautsprecher':['Lautstärke eines Bluetooth-Lautsprechers oder Headsets.','Stufe 3.'],
+'VOX':['Sendet von selbst, sobald das Mikrofon ein Geräusch hört, ganz ohne PTT. Je höher die Stufe, desto empfindlicher.','Aus. Sonst sendet das Gerät auch bei Wind oder Gesprächen nebenan.'],
+'Rogerpiep':['Hängt beim Loslassen der PTT einen Ton an.','Aus. Über Relais und im Amateurfunk stört er oft.'],
+'GPS':['Schaltet den Satellitenempfänger ein. Nötig, damit das Funkgerät seine eigene Position kennt.','An für die eigene APRS-Bake, sonst Aus, das schont den Akku.'],
+'Zeitzone':['Abweichung der Uhr von der Weltzeit.','UTC+1 im Winter, UTC+2 im Sommer.'],
+'Geschwindigkeit':['Einheit für die angezeigte Geschwindigkeit.','km/h, auf dem Wasser Knoten.'],
+'Entfernung':['Einheit für die angezeigte Entfernung zu anderen Stationen.','km.'],
+'APRS':['Schaltet die APRS-Funktion ein. Ohne sie gibt das Gerät keine empfangenen Pakete an die App weiter.','An.'],
+'Rufzeichen':['Unter diesem Rufzeichen sendet das Gerät. Trage nur dein eigenes ein, ohne SSID.','DA6NEL.'],
+'SSID':['Unterscheidet mehrere Geräte mit demselben Rufzeichen. Üblich sind 7 für Handfunkgeräte, 9 für Fahrzeuge und 13 für Wetterstationen.','7. Zwei Geräte sollten nie dieselbe SSID nutzen.'],
+'Bakentext':['Kurzer Text, der mit jeder Position gesendet wird. Alle können ihn lesen.','Kurz halten, denn lange Pakete gehen leichter verloren.'],
+'Position':['Woher die eigene Bake des Funkgeräts die Position nimmt. GPS: aktueller Standort. Feste Koordinaten: immer derselbe, im Gerät gespeicherte Ort.','GPS unterwegs.'],
+'Bake nach Zeit':['Das Funkgerät sendet deine Position regelmäßig von selbst, auch ohne diese App. Sie kann öffentlich im Internet erscheinen.','Nur einschalten, wenn du das willst. Danach wieder ausschalten.'],
+'Abstand in Sekunden':['Zeit zwischen zwei Baken.','1800 an einem festen Ort, 120 bis 300 unterwegs.'],
+'Bake mit PTT':['Sendet deine Position zusätzlich beim Sprechen, wenn du die PTT drückst oder loslässt.','Aus, damit beim Sprechfunk keine Datentöne stören.'],
+'Weg 1':['Bittet Digipeater, dein Paket zu wiederholen. WIDE1 spricht auch kleine Stationen in der Nähe an.','WIDE1.'],
+'Weg 1, Sprünge':['Wie oft über diesen Weg wiederholt werden darf. WIDE1 mit 1 ergibt WIDE1-1.','1.'],
+'Weg 2':['Zweiter Schritt der Weitergabe. WIDE2 spricht hoch gelegene Digipeater an.','WIDE2.'],
+'Weg 2, Sprünge':['Wie oft über den zweiten Weg wiederholt werden darf. Mehr Sprünge belegen die Frequenz in einem großen Gebiet.','1.'],
+'Empfang auf':['Auf welchem Band das Gerät APRS-Pakete auswertet.','Band B, dort liegt bei dir 144,800 MHz.'],
+'Senden auf':['Auf welchem Band die eigene Bake des Geräts sendet. Pakete aus dieser App gehen immer über das ausgewählte Band, deshalb schaltet die App vorher auf B um.','B fest.'],
+'Bake einblenden':['Zeigt empfangene Stationen kurz groß auf dem Display. Das kann dich aus einem Menü werfen.','Aus, wenn du mit der App mithörst.']};
+const CHELP={'k-rx':['Die Frequenz, auf der du hörst.','Punkt oder Komma geht beides, zum Beispiel 145,500.'],'k-slot':['Nummer, unter der du den Kanal am Gerät findest. Angeboten werden nur freie Plätze.','Ähnliche Kanäle nebeneinander legen.'],'k-name':['Anzeigename auf dem Display.','Kurz und eindeutig, zum Beispiel der Ort des Relais.'],
+'k-dir':['Simplex: Senden und Empfangen auf derselben Frequenz. Ablage: Relais hören auf einer anderen Frequenz, als sie senden. Nur Empfang: Die PTT ist gesperrt.','Bei Relais meist „Ablage minus“.'],'k-shift':['Abstand zwischen Sende- und Empfangsfrequenz.','0,6 auf 2 m, 7,6 auf 70 cm.'],'k-pow':['Mit wie viel Leistung du sendest. Mehr Leistung bringt mehr Reichweite, kostet aber Akku.','So wenig wie nötig.'],
+'k-tt':['Unhörbarer Ton, der beim Senden mitläuft. Viele Relais öffnen nur, wenn er stimmt.','Den Wert aus der Relaisliste nehmen, sonst Aus.'],'k-rt':['Dein Gerät bleibt stumm, bis ein Signal genau diesen Ton enthält.','Aus. Sonst wunderst du dich, warum du nichts hörst.'],'k-mode':['Breit und schmal müssen zur Gegenstation passen. AM braucht nur der Flugfunk.','Breit für APRS und Seefunk. Bei Relais nach Angabe in der Relaisliste.'],'k-scan':['Ob der Suchlauf diesen Kanal mit abhört.','Nur wichtige Kanäle, dann läuft der Suchlauf schneller.']};
+const openHelp=new Set();
+function helpBox([a,b]){return el('div','help',el('span','',a),el('span','tip','Empfehlung: '+b));}
+function qBtn(key,name,fn){const q=el('button','q',el('span','','?'));q.type='button';q.setAttribute('aria-label','Erklärung zu '+name);q.setAttribute('aria-expanded',openHelp.has(key));q.onclick=e=>{e.preventDefault();openHelp.has(key)?openHelp.delete(key):openHelp.add(key);fn(q);};return q;}
+const LOCKED=new Set([0x1f2a]); // Bluetooth-Rolle: ein falscher Wert könnte die App aussperren
+const sid4=d=>d[1]+':'+(d[3]??255),ALLSETS=new Map([...Object.values(SETS),...Object.values(APRS_SETS)].flat().map(d=>[sid4(d),d]));
+const slen=d=>typeof d[2]==='string'?(d[2]==='u16'?2:+d[2].slice(5)):1,rawSet=(im,d)=>[...im.subarray(d[1],d[1]+slen(d))].map(x=>x&(d[3]??255));
+const putSet=(im,d,v)=>{const m=d[3]??255;v.forEach((x,i)=>{im[d[1]+i]=im[d[1]+i]&~m|x&m;});return im;};
+const sets=new Map(store.get('sets')||[]),saveSets=()=>store.set('sets',sets.size?[...sets]:null);
+for(const k of[...sets.keys()])if(!ALLSETS.has(k))sets.delete(k);
+const callOk=c=>/^(?=.*\d)(?=.*[A-Z])[A-Z0-9]{3,6}$/.test(c);
+function stageSet(d,now){const k=sid4(d),was=sets.get(k)?.was||rawSet(image,d);if(same(was,now))sets.delete(k);else sets.set(k,{was,now});saveSets();$('w-ok').checked=false;}
+function control(d,w){const ro=!editable()||busy||LOCKED.has(d[1]),t=d[2];if(ro)return el('span','acc',setting(w,d));let c;
+  if(Array.isArray(t)){c=el('select','');const cur=(w[d[1]]&(d[3]??255))>>(d[4]||0);if(!t[cur]){const o=el('option','','Unverändert');o.value=cur;o.selected=true;c.append(o);}t.forEach((l,i)=>{if(!l)return;const o=el('option','',l);o.value=i;o.selected=i===cur;c.append(o);});
+    c.onchange=()=>{const v=+c.value;if((d[1]===0x30f7||d[1]===0x30f6)&&v===1&&!callOk(setting(work(),APRS_SETS.Kennung[1]))){say('Trage zuerst dein Rufzeichen ein, sonst sendet die Bake ohne gültige Kennung.','bad');paint();scrollTo(0,0);return;}stageSet(d,[v<<(d[4]||0)]);say('');paint();};}
+  else{c=el('input','');c.type='text';c.style.cssText='width:'+(slen(d)>20?'200px':'130px')+';text-align:right;color:var(--acc)';const cur=setting(w,d);c.value=t==='u16'?String(w[d[1]]|w[d[1]+1]<<8):cur==='Leer'||cur==='Unbekannt'?'':cur;c.autocomplete='off';c.spellcheck=false;
+    if(t==='u16')c.inputMode='numeric';else{c.maxLength=slen(d);if(slen(d)<20)c.autocapitalize='characters';}
+    c.onchange=()=>{let v=c.value.trim(),bad='';if(t==='u16'){const n=+v;if(!/^\d+$/.test(v)||n<60||n>65534)bad='Der Abstand muss zwischen 60 und 65534 Sekunden liegen.';else stageSet(d,[n&255,n>>8]);}
+      else{if(slen(d)<20)v=v.toUpperCase();if(!/^[\x20-\x7e]*$/.test(v)||v.length>slen(d))bad=`${d[0]}: höchstens ${slen(d)} Zeichen, keine Umlaute.`;else if(d[1]===0x3085&&!callOk(v))bad='Das Rufzeichen gehört ohne SSID hierher, zum Beispiel DA6NEL.';else if(v!==(cur==='Leer'?'':cur))stageSet(d,Array.from({length:slen(d)},(_,i)=>v.charCodeAt(i)||0));}
+      say(bad,'bad');paint();if(bad)scrollTo(0,0);};}
+  c.setAttribute('aria-label',d[0]);return c;}
+function renderSets(box,groups){box.replaceChildren();if(!image){box.append(el('p','sub','Lies zuerst das Funkgerät aus.'));return;}
+  const w=work();for(const[g,list]of Object.entries(groups)){const b=el('div','');b.style.marginBottom='22px';b.append(el('h2','',g));for(const d of list){const h=HELP[d[0]],k=sid4(d),chg=editable()&&sets.has(k)?el('span','mut','Geändert'):null,x=el('div','set',el('div','row',el('span','stack',el('span','lab',el('span','',d[0]),h?qBtn(k,d[0],q=>{const on=openHelp.has(k);q.setAttribute('aria-expanded',on);x.querySelector('.help')?.remove();if(on)x.append(helpBox(h));}):null),chg),control(d,w)));if(h&&openHelp.has(k))x.append(helpBox(h));b.append(x);}box.append(b);}}
+
+/* ---------- Zustand ---------- */
+let image=null,live=null,orig=null,imageInfo=null,busy=false,liveRead=false,test=store.get('test');
+{const o=store.get('orig'),l=store.get('last');try{if(o){const b=unb64(o.d);if(validImage(b))orig={b,t:o.t};}if(l){const b=unb64(l.d);if(validImage(b)){image=live=b;imageInfo={t:l.t};}}}catch{}}
+const day=t=>new Date(t).toLocaleDateString('de-DE'), clock=t=>new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+
+/* ---------- Bluetooth ---------- */
+const MAGIC=[0x50,0x56,0x4f,0x4a,0x48,0x5c,0x14];
+let dev=null,tx=null,rx=[],wake=null,lost=false,connected=false,aprsCh=null,tail=null,grant=null,sid=null;
+async function limit(p,ms,what){let t;try{return await Promise.race([p,new Promise((_,j)=>{t=setTimeout(()=>j(new Error(what+': keine Reaktion.')),ms);})]);}finally{clearTimeout(t);}}
+function onProg(e){const v=e.target.value;for(let i=0;i<v.byteLength;i++)rx.push(v.getUint8(i));wake?.();}
+function onLost(){if(!connected&&!dev)return;lost=true;connected=false;tx=null;aprsCh=aprsTx=null;listening=false;txOk=false;$('tx-ok').checked=false;wake?.();log('Verbindung getrennt.');paint();}
+async function have(n,ms){const end=performance.now()+ms;while(rx.length<n){if(lost)throw Object.assign(new Error('Das Funkgerät hat die Verbindung getrennt.'),{final:true});const left=end-performance.now();if(left<=0)return false;await new Promise(r=>{const t=setTimeout(r,Math.min(left,500));wake=()=>{clearTimeout(t);r();};});wake=null;}return true;}
+async function take(n,ms,what){if(!await have(n,ms))throw new Error(`${what}: Zeit abgelaufen, ${rx.length} von ${n} Bytes.`);return rx.splice(0,n);}
+// Einziger Weg zum Funkgerät. Schreibbefehle (0x57) gehen nur mit einer Freigabe, die genau diesen Block und Inhalt nennt.
+async function send(b){
+  const ok=(b.length===7&&same(b,MAGIC))||(b.length===1&&[2,6,0x45].includes(b[0]))||(b.length===4&&b[0]===0x52&&b[3]===BLOCK&&(b[1]<<8|b[2])+BLOCK<=MEM)
+    ||(b.length===37&&b[0]===0x57&&grant&&grant.a===(b[1]<<8|b[2])&&same(grant.d,b.slice(4,36)));
+  if(!ok)throw Object.assign(new Error('Befehl gesperrt.'),{final:true});
+  if(!tx)throw Object.assign(new Error('Nicht verbunden.'),{final:true});
+  const d=Uint8Array.from(b);
+  if(tx.properties.write)await tx.writeValueWithResponse(d);else await tx.writeValueWithoutResponse(d);}
+async function ack(w,ms=3000){const b=await take(1,ms,w);if(b[0]!==6)throw new Error(`${w}: unerwartete Antwort ${hex(b)}.`);}
+async function connect(){
+  if(connected)return;
+  if(!window.isSecureContext)throw new Error('Bitte die Seite mit https:// öffnen.');
+  if(!navigator.bluetooth)throw new Error('Dieser Browser kann kein Bluetooth. Bitte in Bluefy öffnen.');
+  dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'TD-H9'}],optionalServices:[uuid('ff00'),uuid('af00')]});
+  dev.removeEventListener('gattserverdisconnected',onLost);dev.addEventListener('gattserverdisconnected',onLost);await link();}
+let progCh=null,aprsTx=null;
+async function link(){
+  progCh?.removeEventListener('characteristicvaluechanged',onProg);aprsCh?.removeEventListener('characteristicvaluechanged',onAprs);progCh=aprsCh=aprsTx=null;
+  for(let n=1;;n++){let r=null;try{
+    say('Verbinde …');lost=false;
+    const s=await limit(dev.gatt.connect(),15000,'Verbindung');
+    const f=await limit(s.getPrimaryService(uuid('ff00')),10000,'Dienst FF00');
+    const w=await limit(f.getCharacteristic(uuid('ff02')),10000,'Schreibkanal');
+    r=await limit(f.getCharacteristic(uuid('ff01')),10000,'Antwortkanal');
+    r.addEventListener('characteristicvaluechanged',onProg);await limit(r.startNotifications(),10000,'Antworten');
+    lost=false;tx=w;progCh=r;connected=true;log('Verbunden mit '+dev.name);
+    try{const q=await limit(s.getPrimaryService(uuid('af00')),8000,'APRS');aprsCh=await limit(q.getCharacteristic(uuid('af02')),8000,'APRS');aprsTx=await limit(q.getCharacteristic(uuid('af01')),8000,'APRS');}catch(e){log('Kein APRS-Dienst: '+(e.message||e));}
+    paint();return;
+  }catch(e){r?.removeEventListener('characteristicvaluechanged',onProg);log(`Verbindung Versuch ${n}: ${e.message||e}`);try{dev.gatt.disconnect();}catch{}connected=false;tx=null;if(n>=3)throw e;await pause(1200);}}}
+// Antwortet das Gerät nicht, baut die App die Verbindung einmal selbst neu auf und versucht es dann noch zweimal.
+async function login(){tail=null;for(let n=1;;n++){try{
+    rx=[];await send(MAGIC);await ack('Anmeldung');await send([2]);
+    let f=await take(1,3000,'Kennung');for(let i=0;f[0]===6&&i<4;i++)f=await take(1,3000,'Kennung');
+    const id=[...f,...await take(7,3000,'Kennung')];
+    if(String.fromCharCode(...id.slice(0,4))!=='TDH9'||!MODES[id[7]])throw Object.assign(new Error('Unbekannte Gerätekennung '+hex(id)),{stop:true});
+    await send([6]);await ack('Lesemodus');return id;
+  }catch(e){if(e.stop)throw e;log(`Anmeldung Versuch ${n}: ${e.message}`);
+    if(n>=4)throw Object.assign(new Error('Das Funkgerät antwortet nicht. Geh am Gerät aus dem Menü auf den normalen Kanalbildschirm, schließe die Rauschsperre und versuche es noch einmal. Hilft das nicht, schalte es aus und wieder ein.'),{final:true});
+    if(n===2){say('Keine Antwort, verbinde neu …');log('Baue die Verbindung neu auf.');try{dev.gatt.disconnect();}catch{}await pause(1500);connected=false;await link();await pause(500);}
+    else{try{await send([0x45]);}catch{}await pause(800);}}}}
+async function logout(){if(!tx||lost)return;try{await limit(send([0x45]),2000,'Abmeldung');await pause(400);}catch{}}
+async function readBlock(a){const head=[0x57,a>>8,a&255,BLOCK];for(let n=1;;n++){try{
+    if(n>1){try{await send([0x45]);}catch(e){if(e.final)throw e;}await pause(900);const id=await login();if(sid&&!same(id,sid))throw Object.assign(new Error('Das Gerät meldet sich plötzlich anders. Gestoppt.'),{final:true});}
+    rx=[];await send([0x52,a>>8,a&255,BLOCK]);
+    let h=await take(4,3000,'Block 0x'+a.toString(16));for(let i=0;i<4&&!same(h,head);i++)h=[...h.slice(1),...await take(1,1000,'Blockanfang')];
+    if(!same(h,head))throw new Error('Block 0x'+a.toString(16)+': falscher Anfang.');
+    const d=await take(BLOCK,3000,'Block 0x'+a.toString(16));
+    if(tail===null)tail=await have(1,400)?1:0;
+    if(tail)await take(1,1000,'Prüfbyte');return d;
+  }catch(e){if(e.final||n>=4)throw e;log(`${e.message} Melde neu an, Versuch ${n+1}.`);await pause(300);}}}
+async function readAll(label){sid=null;const id=sid=await login(),im=new Uint8Array(SIZE);im.set(id);
+  for(let a=0;a<MEM;a+=BLOCK){im.set(await readBlock(a),8+a);const p=Math.floor((a+BLOCK)*100/MEM);if(p!==$('prog').value){$('prog').value=p;say(`${label} ${p} %`);}}
+  return im;}
+// Schreibt einen Block und liest ihn zurück. Bei fehlender Bestätigung zählt nur, was wirklich im Gerät steht.
+async function writeBlock(a,next,before){
+  if(!same(await readBlock(a),before))throw new Error(`Der Speicher bei 0x${a.toString(16)} hat sich geändert. Nichts geschrieben.`);
+  for(let n=1;;n++){
+    rx=[];grant={a,d:[...next]};
+    try{await send([0x57,a>>8,a&255,BLOCK,...next,next.reduce((s,x)=>s+x&255,0)]);await ack('Schreiben 0x'+a.toString(16),4000);}
+    catch(e){if(e.final)throw e;log(e.message);}finally{grant=null;}
+    await pause(120);const now=await readBlock(a);
+    if(same(now,next)){log(`Block 0x${a.toString(16)} geschrieben und geprüft.`);return;}
+    if(!same(now,before)||n>=2)throw new Error(`Block 0x${a.toString(16)} stimmt nach dem Schreiben nicht. Gestoppt.`);
+    log('Block unverändert, zweiter Versuch.');}}
+// Während Auslesen und Schreiben ruht das Mithören und läuft danach weiter.
+async function listenOff(){if(!aprsCh)return;try{await limit(aprsCh.stopNotifications(),4000,'APRS');}catch{}aprsCh?.removeEventListener('characteristicvaluechanged',onAprs);}
+async function listenOn(){aprsCh.removeEventListener('characteristicvaluechanged',onAprs);aprsCh.addEventListener('characteristicvaluechanged',onAprs);kbuf=[];kopen=false;await limit(aprsCh.startNotifications(),10000,'APRS');}
+async function job(fn,keepListening=true){if(busy)return;busy=true;const was=keepListening&&listening;if(was)await listenOff();$('prog').hidden=false;$('prog').value=0;paint();let lock=null;try{lock=await navigator.wakeLock?.request('screen');}catch{}
+  try{await fn();}catch(e){log('FEHLER: '+(e.message||e));if(e.name==='NotFoundError'||/cancel/i.test(e.message||''))say('Kein Funkgerät ausgewählt.');else say(e.message||String(e),'bad');}
+  finally{if(was){listening=false;if(connected&&aprsCh)try{await listenOn();listening=true;log('APRS-Mithören läuft weiter.');}catch(e){log('APRS: '+(e.message||e));}}busy=false;$('prog').hidden=true;try{await lock?.release();}catch{}paint();}}
+function keep(im){image=im;for(const[id,e]of Object.entries(packs))if(e.state==='gut'){const l=e.l.filter(([n])=>!isFree(im,n));if(l.length<e.l.length){e.l=l;if(!l.length)delete packs[id];savePacks();}}for(const[n,e]of edits)if(sameSnap(snap(im,n),e.now))edits.delete(n);for(const[k,e]of sets)if(!ALLSETS.has(k)||same(rawSet(im,ALLSETS.get(k)),e.now))sets.delete(k);live=im;saveEdits();saveSets();imageInfo={t:Date.now()};liveRead=true;store.set('last',{d:b64(im),t:imageInfo.t});if(!orig){orig={b:im.slice(),t:imageInfo.t};if(!store.set('orig',{d:b64(im),t:orig.t}))log('Browser speichert nicht dauerhaft.');}}
+
+/* ---------- Bearbeiten ---------- */
+// Eine Änderung merkt sich den Kanal vorher und nachher. Ins Gerät kommt sie erst unter „Schreiben“.
+const snap=(im,n)=>({r:[...im.subarray(recAt(n),recAt(n)+16)],m:[...im.subarray(nameAt(n),nameAt(n)+8)],u:flag(im,USED,n),s:flag(im,SCAN,n)});
+const sameSnap=(a,b)=>same(a.r,b.r)&&same(a.m,b.m)&&a.u===b.u&&a.s===b.s;
+function put(im,n,e){im.set(e.r,recAt(n));im.set(e.m,nameAt(n));for(const[base,v]of[[USED,e.u],[SCAN,e.s]]){const i=base+((n-1)>>3),bit=1<<((n-1)&7);im[i]=v?im[i]|bit:im[i]&~bit;}return im;}
+const edits=new Map(store.get('edits')||[]),saveEdits=()=>store.set('edits',edits.size?[...edits]:null);
+const editable=()=>!!image&&!imageInfo.file;
+const work=()=>{if(!image||!editable())return image;const w=image.slice();for(const[n,e]of edits)put(w,n,e.now);for(const[k,e]of sets)putSet(w,ALLSETS.get(k),e.now);return w;};
+const count=()=>edits.size+sets.size;
+function stage(n,now){const was=edits.get(n)?.was||snap(image,n);if(sameSnap(was,now))edits.delete(n);else edits.set(n,{was,now});saveEdits();$('w-ok').checked=false;}
+const CT=[670,693,719,744,770,797,825,854,885,915,948,974,1000,1035,1072,1109,1148,1188,1230,1273,1318,1365,1413,1462,1514,1567,1598,1622,1655,1679,1713,1738,1773,1799,1835,1862,1899,1928,1966,1995,2035,2065,2107,2181,2257,2291,2336,2418,2503,2541];
+const DC='023 025 026 031 032 036 043 047 051 053 054 065 071 072 073 074 114 115 116 122 125 131 132 134 143 145 152 155 156 162 165 172 174 205 212 223 225 226 243 244 245 246 251 252 255 261 263 265 266 271 274 306 311 315 325 331 332 343 346 351 356 364 365 371 411 412 413 423 431 432 445 446 452 454 455 462 464 465 466 503 506 516 523 526 532 546 565 606 612 624 627 631 632 654 662 664 703 712 723 731 732 734 743 754'.split(' ');
+const TONES=[[255,255],...CT.map(v=>toBcd(v,2)),...[0x80,0xc0].flatMap(f=>DC.map(c=>{const b=toBcd(+c,2);b[1]|=f;return b;}))].map(b=>[b.join(),tone(b)]);
+function toneSel(box,b){const cur=tone(b)==='Aus'?'255,255':[...b].join(),l=TONES.some(t=>t[0]===cur)?TONES:[[cur,'Unverändert'],...TONES];box.replaceChildren(...l.map(([v,t])=>{const o=el('option','',t);o.value=v;o.selected=v===cur;return o;}));}
+const num=s=>{const v=String(s).trim().replace(',','.');return/^\d{1,3}(\.\d{1,5})?$/.test(v)?+v:NaN;};
+// Kennbits für die Ablage so setzen, wie sie auf vorhandenen Relaiskanälen dieses Geräts stehen.
+function dirBits(sign){const c={};for(const k of channels(image)){if(k.tx==null||Math.abs(k.tx-k.rx)<1e-6||Math.sign(k.tx-k.rx)!==sign)continue;const b=image[recAt(k.n)+14]&3;c[b]=(c[b]||0)+1;}const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return t?+t[0]:sign<0?1:2;}
+let ed=null;
+for(const[id,h]of Object.entries(CHELP)){const f=$(id),lab=id==='k-pow'?f.previousElementSibling:id==='k-scan'?f.previousElementSibling:document.querySelector(`label[for=${id}]`),host=f.closest('.row')||f.closest('.hero')||f.parentElement,q=qBtn(id,lab.textContent,b=>{const on=openHelp.has(id);b.setAttribute('aria-expanded',on);if(host.nextElementSibling?.dataset.h===id)host.nextElementSibling.remove();if(on){const x=helpBox(h);x.dataset.h=id;x.style.marginTop='8px';host.after(x);}});
+  const w=el('span','lab');lab.before(w);w.append(lab,q);if(id==='k-rx')q.firstChild.style.cssText='border-color:var(--ink);color:var(--ink)';}
+function edit(n,isNew){const im=work(),c=channel(im,n),b=snap(im,n);ed={n,isNew,base:b,pow:isNew?0:b.r[14]>>4&3,tx:c?.tx??null};go('kanal');
+  $('k-title').textContent=isNew?'Neuer Kanal':'Kanal '+n;$('k-slotrow').hidden=!isNew;if(isNew)$('k-slot').replaceChildren(...freeSlots(im).map(x=>{const o=el('option','',String(x));o.value=x;o.selected=x===n;return o;}));
+  $('k-rx').value=c?mhz(c.rx):'';$('k-name').value=c?.name||'';const d=c?.tx==null?null:+(c.tx-c.rx).toFixed(5);$('k-dir').value=isNew?'0':d==null?'x':d===0?'0':d<0?'-1':'1';$('k-shift').value=d?String(Math.abs(d)).replace('.',','):'';
+  toneSel($('k-tt'),isNew?[255,255]:b.r.slice(10,12));toneSel($('k-rt'),isNew?[255,255]:b.r.slice(8,10));$('k-mode').value=isNew?'0':String((b.r[15]&1)*2+(b.r[14]>>3&1));$('k-scan').checked=!isNew&&b.s;
+  const ro=!editable();for(const x of $('k-form').querySelectorAll('input,select'))x.disabled=ro;$('k-ok').hidden=$('k-del').hidden=ro;if(isNew)$('k-del').hidden=true;$('k-err').hidden=true;hint();}
+function calc(){const rx=num($('k-rx').value),d=$('k-dir').value;if(d==='x')return{rx,tx:null};if(d==='0')return{rx,tx:rx};return{rx,tx:+(rx+ +d*num($('k-shift').value)).toFixed(5)};}
+function hint(){const{rx,tx}=calc(),d=$('k-dir').value,p=$('k-band');$('k-dial').replaceChildren(...(rx>0?[dial(rangeOf(rx),rx,tx!=null&&tx>0&&tx!==rx?[tx]:[])]:[]));$('k-shiftrow').hidden=d==='x'||d==='0';
+  $('k-tx').textContent=tx==null?'Senden gesperrt':'Senden '+(tx>0?mhz(tx):'?');$('k-off').textContent=tx==null||!(tx>0)?'':offset({rx,tx});
+  const h=tx!=null&&ham(tx);p.textContent=tx==null?'Reiner Empfangskanal, die PTT ist gesperrt.':!(tx>0)?'Bitte die Frequenz vollständig eingeben.':h?`Sendefrequenz liegt im ${h}-Amateurfunkband.`:'Sendefrequenz liegt außerhalb von 2 m und 70 cm.';p.className=tx==null||!(tx>0)?'sub':h?'ok':'bad';
+  seg($('k-pow'),[[0,'Niedrig'],[1,'Mittel'],[2,'Hoch']],ed.pow,v=>{if(editable()){ed.pow=v;hint();}});}
+function finish(){const err=m=>{$('k-err').textContent=m;$('k-err').hidden=false;},{rx,tx}=calc(),name=$('k-name').value.trim(),n=ed.isNew?+$('k-slot').value:ed.n;
+  if(!n)return err('Es ist kein Speicherplatz frei.');if(!(rx>=18&&rx<=600))return err('Die Empfangsfrequenz muss zwischen 18 und 600 MHz liegen.');
+  if(!/^[\x20-\x7e]{0,8}$/.test(name))return err('Der Name darf höchstens 8 Zeichen ohne Umlaute haben.');
+  const kept=!ed.isNew&&ed.tx!=null&&tx!=null&&Math.abs(ed.tx-tx)<1e-6;
+  if(tx!=null&&!(tx>=18&&tx<=600))return err('Bitte prüfe die Ablage.');if(tx!=null&&!ham(tx)&&!kept)return err('Außerhalb von 144–146 und 430–440 MHz legt die App keine Sendekanäle an. Wähle bei „Senden“ den Eintrag „Nur Empfang“.');
+  const o=ed.isNew?{r:Array(16).fill(0),m:Array(8).fill(0),u:true,s:false}:{r:[...ed.base.r],m:[...ed.base.m],u:ed.base.u,s:ed.base.s},old=ed.isNew?null:channel(work(),n);
+  if(!old||old.rx!==rx)o.r.splice(0,4,...toBcd(Math.round(rx*1e5),4));
+  if(!old||(old.tx??null)!==tx)o.r.splice(4,4,...(tx==null?[255,255,255,255]:toBcd(Math.round(tx*1e5),4)));
+  if(!old||old.name!==name)o.m=[...Array(8)].map((_,i)=>name.charCodeAt(i)||0);
+  if($('k-rt').value!==(tone(o.r.slice(8,10))==='Aus'&&old?'255,255':o.r.slice(8,10).join()))o.r.splice(8,2,...$('k-rt').value.split(',').map(Number));
+  if($('k-tt').value!==(tone(o.r.slice(10,12))==='Aus'&&old?'255,255':o.r.slice(10,12).join()))o.r.splice(10,2,...$('k-tt').value.split(',').map(Number));
+  const m=+$('k-mode').value;let b=o.r[14]&~0x38|ed.pow<<4|(m&1)<<3;const sg=tx==null?0:Math.sign(+(tx-rx).toFixed(5));if(!old||old.rx!==rx||(old.tx??null)!==tx)b=b&~3|(sg?dirBits(sg):0);o.r[14]=b;o.r[15]=o.r[15]&~1|m>>1;o.s=$('k-scan').checked;
+  stage(n,o);go('kanaele');say(edits.has(n)?`Kanal ${n} ist vorgemerkt. Ins Funkgerät kommt er unter „Schreiben“.`:`Kanal ${n} ist unverändert.`);}
+const GONE={r:Array(16).fill(255),m:Array(8).fill(255),u:false,s:false},before_=new Map();
+const onBand=n=>[image[0xcac]===n?'A':'',image[0xcad]===n?'B':''].filter(Boolean).join(' und ');
+const holds=(n,e)=>channel(put(new Uint8Array(SIZE),n,e),n);
+const isGone=n=>edits.has(n)&&!holds(n,edits.get(n).now)&&!!holds(n,edits.get(n).was);
+// Merkt das Löschen vor. Ein noch nicht geschriebener neuer Kanal wird nur verworfen.
+function mark(n){const e=edits.get(n);if(e&&!holds(n,e.was)){edits.delete(n);saveEdits();return false;}if(e)before_.set(n,e.now);else before_.delete(n);stage(n,GONE);return true;}
+function unmark(n){const p=before_.get(n);before_.delete(n);if(p)stage(n,p);else{edits.delete(n);saveEdits();}}
+function erase(){const n=ed.n;if(onBand(n)){$('k-err').textContent='Dieser Kanal ist im Gerät als Startkanal für A oder B eingestellt. Wähle dort zuerst einen anderen und lies neu aus.';$('k-err').hidden=false;return;}
+  const m=mark(n);go('kanaele');say(m?`Kanal ${n} ist zum Löschen vorgemerkt.`:`Der neue Kanal ${n} ist verworfen.`);}
+/* ---------- Skalen ---------- */
+const NS='http://www.w3.org/2000/svg',svg=(t,a,...k)=>{const e=document.createElementNS(NS,t);for(const q in a)e.setAttribute(q,a[q]);e.append(...k);return e;};
+// [von, bis, Teilstrich, Beschriftung, Nachkommastellen]
+const RANGES=[[144,146,.05,.5,1],[430,440,.25,2,0],[446,446.2,.0125,.05,2],[149,149.15,.0125,.05,2],[156,163,.25,1,0],[118,138,.5,4,0]];
+const rangeOf=f=>RANGES.find(([a,b])=>f>=a&&f<=b)||[Math.floor(f),Math.floor(f)+1,.05,.25,2];
+function dial([a,b,step,lab,dec],cur,marks=[]){const W=318,s=svg('svg',{viewBox:`0 0 ${W} 48`,class:'dial',role:'img','aria-label':`Skala ${a} bis ${b} MHz${cur?', Zeiger auf '+mhz(cur,4):''}`}),x=f=>8+(f-a)/(b-a)*(W-16),n=Math.round((b-a)/step),big=Math.round(lab/step),ln=(x1,y1,y2,c,w=1)=>s.append(svg('line',{x1,x2:x1,y1,y2,stroke:c,'stroke-width':w}));
+  for(let i=0;i<=n;i++){const p=x(a+i*step),m=i%big===0;ln(p,30-(m?14:big%2===0&&i%(big/2)===0?9:5),30,m?'#93a7ac':'#3d5259');if(m)s.append(svg('text',{x:Math.min(Math.max(p,18),W-18),y:44,fill:'#93a7ac','font-size':11,'text-anchor':'middle'},(a+i*step).toFixed(dec)));}
+  s.append(svg('line',{x1:8,x2:W-8,y1:30.5,y2:30.5,stroke:'#3d5259'}));for(const f of new Set(marks))if(f>=a&&f<=b)ln(x(f),4,12,'#eaf0ee',1.4);
+  if(cur>=a&&cur<=b){ln(x(cur),1,34,'#ffb547',1.5);s.append(svg('path',{d:`M${x(cur)-4} 0h8l-4 6z`,fill:'#ffb547'}));}return s;}
+// Was beim letzten Auslesen auf Band A und B lag
+function bandInfo(im,b){const mode=im[0xcaa+b]&3,n=im[0xcac+b],sel=im[0x300c]===b;if(mode===0){const at=b?0x1968:0x1958;return{sel,name:'VFO',rx:freq(im.subarray(at,at+4))};}const c=n>0&&n<200?channel(im,n):null;return{sel,name:c?c.name||'Kanal '+n:'Kein Kanal',rx:c?.rx??null};}
+function paintDials(){const box=$('h-dials');if(!image){box.replaceChildren(...['A','B'].map(l=>el('div','bnd',el('div','bar',el('span','stack',el('span','mut','Band '+l),el('b','','Nicht ausgelesen')),el('span','mono f mut','---.---')),dial(RANGES[0]))));}
+  else box.replaceChildren(...[0,1].map(b=>{const i=bandInfo(image,b),f=el('span','mono f',i.rx?mhz(i.rx,Math.abs(i.rx*1e3-Math.round(i.rx*1e3))<1e-4?3:i.rx*1e4%1>1e-3&&i.rx*1e4%1<.999?5:4):'---.---');return el('div','bnd',el('div','bar',el('span','stack',el('span',i.sel?'acc':'mut','Band '+'AB'[b]+(i.sel?', aktiv':'')),el('b','',i.name)),f),dial(i.rx?rangeOf(i.rx):RANGES[0],i.rx));}));
+  const mine=new Set(Object.values(packs).flatMap(e=>e.l.map(x=>x[0]))),s=svg('svg',{viewBox:'0 0 348 65',class:'dial',role:'img','aria-label':'Belegung der 199 Speicherplätze'});let k=0;
+  for(let n=1;n<=199;n++){const u=image&&channel(image,n);if(u)k++;s.append(svg('rect',{x:(n-1)%40*8.7+.5,y:Math.floor((n-1)/40)*13+.5,width:6,height:9.5,rx:1,fill:u?mine.has(n)&&!imageInfo.file?'#ffb547':'#6f8a91':'none',stroke:u?'none':'#3d5259'}));}
+  $('h-cells').replaceChildren(s);$('h-count').textContent=(image?k:'?')+' / 199';}
+const GLYPH={s:'M3 11h16M7 7l-4 4 4 4M15 7l4 4-4 4',r:'M3 7h13M12 3l4 4-4 4M19 15H6M10 11l-4 4 4 4',e:'M11 3v12M6 10l5 5 5-5M4 19h14'};
+const line=(...d)=>svg('svg',{width:22,height:22,viewBox:'0 0 22 22',fill:'none',stroke:'currentColor','stroke-width':1.2,'stroke-linecap':'round','aria-hidden':'true'},...d.map(p=>svg('path',{d:p})));
+const glyph=c=>line(GLYPH[c.tx==null?'e':Math.abs(c.tx-c.rx)<1e-6?'s':'r']);
+function paintBandDial(all){const b=$('c-dial');b.hidden=delMode||!image||band==='x';if(b.hidden)return;const a=bandInfo(image,image[0x300c]===1?1:0),out=[];
+  for(const[k,rg,l]of[['2-m',RANGES[0],'2-m-Band'],['70-cm',RANGES[1],'70-cm-Band']]){if(band!=='all'&&band!==k)continue;const f=all.filter(c=>ham(c.rx)===k).map(c=>c.rx),on=a.rx&&ham(a.rx)===k;out.push(el('div','stack',el('div','bar mut',el('span','',`${f.length} ${f.length===1?'Kanal':'Kanäle'} im ${l}`),on?el('span','acc mono',`Band ${image[0x300c]===1?'B':'A'} ${mhz(a.rx,4)}`):null),dial(rg,on?a.rx:null,f)));}b.replaceChildren(...out);}
+function describe(n,e){const f=x=>{const im=put(new Uint8Array(SIZE),n,x),c=channel(im,n);return c&&{Name:c.name||'Ohne Namen',Empfang:mhz(c.rx),Senden:c.tx==null?'Gesperrt':mhz(c.tx),Leistung:c.power,'Ton beim Senden':c.txTone,'Ton beim Empfang':c.rxTone,Betriebsart:(c.am?'AM':'FM')+(c.narrow?' schmal':c.am?'':' breit'),Suchlauf:c.scan?'Ja':'Nein'};},a=f(e.was),b=f(e.now);
+  if(!b)return{t:`Kanal ${n} löschen`,l:[['Bisher',`${a.Name}, ${a.Empfang}`,null]]};if(!a)return{t:`Kanal ${n} neu`,l:Object.entries(b).slice(0,4).map(([k,v])=>[k,null,v])};
+  return{t:`Kanal ${n}, ${a.Name}`,l:Object.keys(b).filter(k=>a[k]!==b[k]).map(k=>[k,a[k],b[k]])};}
+async function writeEdits(){const list=[...edits].sort((a,b)=>a[0]-b[0]),ns=list.map(x=>x[0]),sl=[...sets].map(([k,e])=>[ALLSETS.get(k),e]);await job(async()=>{await connect();let ok=false;
+  try{const before=await readAll('Schritt 1 von 3: auslesen …');await logout();
+    for(const[n,e]of list){const c=snap(before,n);if(!sameSnap(c,e.was)&&!sameSnap(c,e.now))throw new Error(`Kanal ${n} wurde am Gerät inzwischen geändert. Verwirf diese Änderung und lies neu aus. Nichts geschrieben.`);}
+    for(const[d,e]of sl){const c=rawSet(before,d);if(!same(c,e.was)&&!same(c,e.now))throw new Error(`„${d[0]}“ wurde am Gerät inzwischen geändert. Verwirf diese Änderung und lies neu aus. Nichts geschrieben.`);}
+    const want=before.slice();for(const[n,e]of list)put(want,n,e.now);for(const[d,e]of sl)putSet(want,d,e.now);log(`Schreibe Kanäle ${ns.join(', ')||'keine'}, Einstellungen ${sl.map(x=>x[0][0]).join(', ')||'keine'}, Blöcke ${diff(before,want).map(x=>'0x'+x.toString(16)).join(', ')||'keine'}`);
+    say('Schritt 2 von 3: Änderungen schreiben …');await applyBlocks(before,want,ns,sl.map(x=>x[0]));
+    const after=await readAll('Schritt 3 von 3: alles prüfen …');await logout();ok=true;const bad=diff(want,after);keep(after);$('w-ok').checked=false;
+    if(bad.length){log('Abweichende Blöcke: '+bad.map(a=>`0x${a.toString(16)} soll ${hex(block(want,a))} ist ${hex(block(after,a))}`).join(' | '));say('Es haben sich andere Stellen geändert. Bitte schreibe nichts Weiteres und schick mir das Protokoll.','bad');}
+    else{log('Änderungen geschrieben, übriger Speicher unverändert.');const n=ns.length+sl.length;say(n===1?'Die Änderung ist im Funkgerät.':`${n} Änderungen sind im Funkgerät.`,'ok');}
+  }finally{grant=null;if(!ok)await logout();}});}
+function paintWrite(){const n=count(),on=editable();$('w-title').textContent=n?`${n} ${n===1?'Änderung':'Änderungen'}`:'Keine Änderungen';$('w-sub').textContent=n?'Noch nicht im Funkgerät gespeichert.':'Kanäle und Einstellungen änderst du in ihren Bereichen, hier werden sie geschrieben.';
+  $('w-list').replaceChildren(...[...edits].sort((a,b)=>a[0]-b[0]).map(([k,e])=>{const d=describe(k,e),x=el('button','link','Verwerfen');x.style.color='var(--sub)';x.disabled=busy;x.setAttribute('aria-label',`Änderung an Kanal ${k} verwerfen`);x.onclick=()=>{edits.delete(k);saveEdits();paint();};
+    return el('div','row',el('div','stack',el('b','',d.t),...d.l.flatMap(([q,a,b])=>[a!=null&&b!=null?el('span','sub',`${q}: ${a}`):null,b==null?el('span','bad',a):el('span','acc',a==null?`${q}: ${b}`:`Neu: ${b}`)].filter(Boolean))),x);}),
+    ...[...sets].map(([k,e])=>{const d=ALLSETS.get(k),f=v=>setting(putSet(new Uint8Array(SIZE),d,v),d),x=el('button','link','Verwerfen');x.style.color='var(--sub)';x.disabled=busy;x.setAttribute('aria-label',d[0]+' verwerfen');x.onclick=()=>{sets.delete(k);saveSets();paint();};return el('div','row',el('div','stack',el('b','',d[0]),el('span','sub','Bisher: '+f(e.was)),el('span','acc','Neu: '+f(e.now))),x);}));
+  $('w-form').hidden=!n;$('w-orig').textContent=orig?'Originalsicherung vom '+day(orig.t)+' ist vorhanden':'Noch keine Originalsicherung';$('b-write').disabled=busy||!n||!orig||!on||!$('w-ok').checked;
+  $('t-done').hidden=!test;$('b-undo').disabled=busy;if(test)$('t-text').textContent=`Vom Schreibtest liegt noch der Kanal „TEST“ auf Platz ${test.n}.`;}
+
+/* ---------- Schreibhelfer ---------- */
+function isFree(im,n){const r=im.subarray(recAt(n),recAt(n)+16),m=im.subarray(nameAt(n),nameAt(n)+8);
+  return!flag(im,USED,n)&&(r.every(x=>x===255)||r.every(x=>!x))&&(m.every(x=>x===255)||m.every(x=>!x))&&im[0xcac]!==n&&im[0xcad]!==n;}
+const freeSlots=im=>{const o=[];for(let n=1;n<=199;n++)if(isFree(im,n))o.push(n);return o;};
+// Reiner Empfangskanal: Sendefrequenz leer (FF), Töne aus, niedrige Leistung, FM breit, nicht im Suchlauf.
+// Stellt genau die genannten Kanäle aus b in einer Kopie von now wieder her.
+function putBack(now,b,ns){const w=now.slice();for(const n of ns){w.set(b.subarray(recAt(n),recAt(n)+16),recAt(n));w.set(b.subarray(nameAt(n),nameAt(n)+8),nameAt(n));for(const base of[USED,SCAN]){const i=base+((n-1)>>3),bit=1<<((n-1)&7);w[i]=(w[i]&~bit)|(b[i]&bit);}}return w;}
+const diff=(a,b)=>{const s=[];for(let x=0;x<MEM;x+=BLOCK)if(!same(a.subarray(8+x,8+x+BLOCK),b.subarray(8+x,8+x+BLOCK)))s.push(x);return s;};
+const block=(im,a)=>[...im.subarray(8+a,8+a+BLOCK)];
+function onlyThese(a,b,ns){return same(putBack(b,a,ns),a);}
+async function applyBlocks(from,to,ns,ss=[]){const back=putBack(to,from,ns);for(const d of ss)putSet(back,d,rawSet(from,d));
+  if(!same(back,from))throw new Error('Sicherheitsprüfung: Es wären andere Stellen betroffen. Nichts geschrieben.');await writeDiff(from,to);}
+const known=a=>a<0x1f80||a>=0x3000;
+async function writeDiff(from,to){const l=diff(from,to);if(l.some(a=>!known(a)))throw new Error('Sicherheitsprüfung: Unbekannter Speicherbereich. Nichts geschrieben.');
+  sid=null;const id=sid=await login();if(!same(id,[...from.subarray(0,8)]))throw new Error('Die Betriebsart des Geräts passt nicht. Nichts geschrieben.');
+  for(let i=0;i<l.length;i++){if(l.length>8)say(`Schreibe Stelle ${i+1} von ${l.length} …`);await writeBlock(l[i],block(to,l[i]),block(from,l[i]));}await logout();}
+async function undoTest(){await job(async()=>{await connect();let ok=false;try{
+    const now=await readAll('Auslesen …');await logout();const n=test.n,want=putBack(now,unb64(test.before),[n]);
+    await applyBlocks(now,want,[n]);keep(want);log(`Testkanal ${n} entfernt.`);say(`Testkanal ${n} ist entfernt.`,'ok');test=null;store.set('test',null);ok=true;
+  }finally{grant=null;if(!ok)await logout();}});}
+
+/* ---------- Wiederherstellen ---------- */
+let rsrc='orig',fileImg=null;
+function sources(){const o=[];if(orig)o.push(['orig','Original',orig.b,`Original vom ${day(orig.t)}, ${clock(orig.t)} Uhr`]);const p=store.get('prev');try{if(p){const b=unb64(p.d);if(validImage(b))o.push(['prev','Davor',b,`Stand vor dem letzten Wiederherstellen, ${day(p.t)}, ${clock(p.t)} Uhr`]);}}catch{}if(fileImg)o.push(['file','Datei',fileImg.b,'Datei '+fileImg.n]);return o;}
+const target=(cur,b)=>{const w=cur.slice();for(let a=0;a<MEM;a+=BLOCK)if(known(a))w.set(b.subarray(8+a,8+a+BLOCK),8+a);return w;};
+function paintRestore(){const l=sources(),c=l.find(x=>x[0]===rsrc)||l[0];$('r-src').hidden=l.length<2;if(!c){$('r-title').textContent='Keine Sicherung vorhanden';$('r-sub').textContent='Lies zuerst das Funkgerät aus oder öffne eine .img-Datei.';$('r-list').replaceChildren();$('b-restore').disabled=true;return;}rsrc=c[0];
+  seg($('r-src'),l.map(x=>[x[0],x[1]]),rsrc,v=>{rsrc=v;$('r-ok').checked=false;paint();});$('r-title').textContent=c[3];let n=0;
+  if(!live){$('r-sub').textContent='Zum Vergleich zuerst das Funkgerät auslesen.';$('r-list').replaceChildren();}
+  else if(c[2][7]!==live[7]){$('r-sub').textContent='Diese Sicherung stammt aus einer anderen Betriebsart und passt nicht.';$('r-list').replaceChildren();}
+  else{const w=target(live,c[2]),rows=[];for(let k=1;k<=199;k++){const a=snap(live,k),b=snap(w,k);if(!sameSnap(a,b)){const x=channel(live,k),y=channel(w,k),f=z=>z?`${z.name||'Ohne Namen'}, ${mhz(z.rx,4)}`:'Leer';rows.push(el('div','row',el('div','stack',el('b','','Kanal '+k),el('span','sub','Jetzt: '+f(x)),el('span','acc','Danach: '+(f(x)===f(y)?'andere Kanaldaten':f(y))))));}}
+    for(const d of ALLSETS.values())if(!same(rawSet(live,d),rawSet(w,d)))rows.push(el('div','row',el('div','stack',el('b','',d[0]),el('span','sub','Jetzt: '+setting(live,d)),el('span','acc','Danach: '+setting(w,d)))));
+    n=diff(live,w).length;$('r-sub').textContent=n?`${rows.length} Unterschiede zum letzten ausgelesenen Stand${rows.length?'':', nur in nicht angezeigten Werten'}. Der jetzige Stand wird vorher gemerkt.`:'Das Funkgerät entspricht bereits diesem Stand.';$('r-list').replaceChildren(...rows);}
+  $('b-restore').disabled=busy||!n||!$('r-ok').checked;}
+async function restore(){const c=sources().find(x=>x[0]===rsrc);await job(async()=>{await connect();let ok=false;
+  try{const before=await readAll('Schritt 1 von 3: auslesen …');await logout();if(c[2][7]!==before[7])throw new Error('Die Betriebsart passt nicht zur Sicherung. Nichts geschrieben.');
+    const want=target(before,c[2]);if(!store.set('prev',{d:b64(before),t:Date.now()}))throw new Error('Der jetzige Stand konnte nicht gemerkt werden. Nichts geschrieben.');
+    log(`Wiederherstellen (${c[1]}), ${diff(before,want).length} Blöcke`);await writeDiff(before,want);
+    const after=await readAll('Schritt 3 von 3: alles prüfen …');await logout();ok=true;const bad=diff(want,after);edits.clear();sets.clear();keep(after);$('r-ok').checked=false;
+    for(const[id,e]of Object.entries(packs)){e.l=e.l.filter(([n,,w])=>sameSnap(snap(after,n),w));if(!e.l.length)delete packs[id];}savePacks();if(test&&isFree(after,test.n)){test=null;store.set('test',null);}
+    if(bad.length){log('Abweichende Blöcke: '+bad.map(a=>`0x${a.toString(16)} soll ${hex(block(want,a))} ist ${hex(block(after,a))}`).join(' | '));say('Nach dem Wiederherstellen weichen noch Stellen ab. Bitte schick mir das Protokoll.','bad');}
+    else{log('Wiederhergestellt und vollständig geprüft.');say('Wiederhergestellt und vollständig geprüft.','ok');}
+  }finally{grant=null;if(!ok)await logout();}});}
+
+/* ---------- Kanalpakete ---------- */
+// Kanal: [Name, Beschreibung, Empfang, {tx, tt (CTCSS in 0,1 Hz), narrow, am}]. Ohne tx ist es ein reiner Empfangskanal.
+const N={narrow:1},tx_=(rx,d,o={})=>({tx:+(rx+d).toFixed(5),narrow:1,...o});
+const PACKS=[
+ {id:'see',g:0,name:'Seefunk Rügen',sub:'Verkehrszentralen und Notruf',src:'Zuordnung nach ELWIS. Dort keinesfalls senden.',ch:[['SEE 16','Not- und Anrufkanal',156.8],['SASSNITZ','Kanal 13, Ostseite Rügen',156.65],['STRALSND','Kanal 67, West und Nord',156.375],['WOLGAST','Kanal 9, Greifswalder Bodden',156.45],['WARNEMDE','Kanal 73, bis Darßer Ort',156.675]]},
+ {id:'pmr',g:0,name:'PMR446',sub:'Jedermannfunk 446 MHz',src:'Senden ist gesperrt, dafür sind nur zugelassene PMR-Geräte erlaubt.',ch:Array.from({length:16},(_,i)=>['PMR '+(i+1),'Kanal '+(i+1),+(446.00625+i*.0125).toFixed(5),N])},
+ {id:'free',g:0,name:'Freenet',sub:'Jedermannfunk 149 MHz',src:'Senden ist gesperrt, dafür sind nur zugelassene Freenet-Geräte erlaubt.',ch:[149.025,149.0375,149.05,149.0875,149.1,149.1125].map((f,i)=>['FREENET'+(i+1),'Kanal '+(i+1),f,N])},
+ {id:'wetter',g:0,name:'Flugwetter',sub:'Automatische Ansagen, AM',src:'Nur Wetteransagen, keine Gespräche. Sprechfunk zwischen Piloten und Lotsen darf man in Deutschland nicht gezielt abhören. Auch bei den Ansagen ist die Rechtslage nicht ausdrücklich geklärt.',ch:[['VOLMET B','Wetter Berlin',128.4,{am:1}],['VOLMET H','Wetter Bremen',127.4,{am:1}],['ATIS DD','Flughafen Dresden',118.875,{am:1}],['ATIS BER','Flughafen Berlin',123.775,{am:1}]]},
+ {id:'sat',g:0,name:'Raumstation und Satelliten',sub:'ISS und SO-50',src:'Zu hören nur, während die Station über dir vorbeizieht, meist wenige Minuten. Auf 70 cm verschiebt sich die Frequenz dabei um bis zu 10 kHz.',ch:[['ISS 2M','Sprache und Bilder (SSTV)',145.8],['ISS 70CM','Sprechfunk-Relais',437.8],['ISS APRS','Datenfunk',145.825],['SO-50','Satellit, FM-Relais',436.795]]},
+ {id:'ruf',g:1,name:'Anruf und Direktverkehr',sub:'2 m und 70 cm',src:'Auf den Anruffrequenzen nur rufen, dann für das Gespräch wechseln.',ch:[['2M ANRUF','Anruf 2 m',145.5,tx_(145.5,0)],['70 ANRUF','Anruf 70 cm',433.5,tx_(433.5,0)],['2M S55','OV Freiberg, FM schmal',145.225,tx_(145.225,0)]]},
+ {id:'rrueg',g:1,name:'Relais Rügen',sub:'Bergen und Greifswald',src:'DB0RUG laut DARC-Ortsverband Rügen. Ob DB0GWD noch läuft, ist unklar.',ch:[['DB0RUG','Bergen, −0,6 MHz, 1750 Hz',145.6,tx_(145.6,-.6)],['DB0GWD','Greifswald, −0,6 MHz, 88,5 Hz',145.675,tx_(145.675,-.6,{tt:885})]]},
+ {id:'rsn',g:1,name:'Relais Mittelsachsen',sub:'Freiberg bis Dresden',src:'Quelle: DARC Distrikt Sachsen, Stand Juli 2022. Prüfe vor dem ersten Ruf, ob das Relais noch in Betrieb ist.',ch:[['DB0FBG','Freiberg, −7,6 MHz',439.025,tx_(439.025,-7.6)],['DB0GC','Pfaffroda, −7,6 MHz, 123,0 Hz',439.45,tx_(439.45,-7.6,{tt:1230})],['DM0HK','Hartha, −0,6 MHz, 1750 Hz',145.6625,tx_(145.6625,-.6)],['DM0MW','Mittweida, −7,6 MHz',439.1625,tx_(439.1625,-7.6)],['DB0CSD','Chemnitz, −7,6 MHz, 1750 Hz',438.7,tx_(438.7,-7.6)],['DB0CHE','Chemnitz, −7,6 MHz, 1750 Hz',438.8125,tx_(438.8125,-7.6)],['DB0FIB','Fichtelberg, −7,6 MHz',439.35,tx_(439.35,-7.6)],['DB0TUD','Dresden, −7,6 MHz, 1750 Hz',438.875,tx_(438.875,-7.6)],['DB0DD','Dresden, −0,6 MHz',145.675,tx_(145.675,-.6)]]}
+];
+// Installierte Pakete: je Kanal der Zustand davor und danach. Altes Einzelpaket wird übernommen.
+let packs=store.get('packs')||{};
+{const p=store.get('pack');if(p){try{const b=unb64(p.before),w=unb64(p.want);packs.see={name:'Seefunk Rügen',state:p.state,t:p.t,l:p.ns.map(n=>[n,snap(b,n),snap(w,n)])};store.set('packs',packs);store.set('pack',null);}catch{}}}
+const savePacks=()=>store.set('packs',packs);
+let cur=null,pick=new Set(),start=null;
+const openSlots=()=>live?freeSlots(live).filter(n=>!edits.has(n)):[];
+const already=f=>live?channels(live).find(c=>Math.abs(c.rx-f)<1e-5):null;
+function putCh(im,n,[name,,rx,o={}]){if(o.tx!=null&&!ham(o.tx))throw new Error(`${name}: Sendefrequenz außerhalb des Amateurfunkbands. Nichts geschrieben.`);
+  const d=o.tx==null?0:Math.sign(+(o.tx-rx).toFixed(5)),t=x=>x?(typeof x==='number'?toBcd(x,2):x):[255,255];
+  const r=[...toBcd(Math.round(rx*1e5),4),...(o.tx==null?[255,255,255,255]:toBcd(Math.round(o.tx*1e5),4)),...t(o.rt),...t(o.tt),0,0,(o.tx==null?0:1)<<4|(o.narrow?8:0)|(d?dirBits(d):0),o.am?1:0];
+  return put(im,n,{r,m:Array.from({length:8},(_,i)=>name.charCodeAt(i)||0),u:true,s:false});}
+function openPack(p){cur=p;pick=new Set(p.ch.map((_,i)=>i).filter(i=>!already(p.ch[i][2])));start=null;go('paket');}
+async function runPack(){const p=cur,list=p.ch.filter((_,i)=>pick.has(i)),want0=slotsFrom(start,list.length);await job(async()=>{await connect();let ok=false;
+  try{const before=await readAll('Schritt 1 von 3: auslesen …');await logout();keep(before);
+    if(!list.length||want0.length<list.length||want0.some(n=>!isFree(before,n)||edits.has(n)))throw new Error('Diese Plätze sind nicht mehr frei. Bitte neu wählen. Nichts geschrieben.');
+    const want=before.slice();list.forEach((c,i)=>putCh(want,want0[i],c));log(`Paket „${p.name}“ auf Kanäle ${want0.join(', ')}, Blöcke ${diff(before,want).map(x=>'0x'+x.toString(16)).join(', ')}`);
+    const e=packs[p.id]={name:p.name,own:!!p.own,state:'offen',t:Date.now(),l:want0.map(n=>[n,snap(before,n),snap(want,n)])};if(!savePacks())throw new Error('Der Browser kann das Paket nicht vormerken. Nichts geschrieben.');
+    say('Schritt 2 von 3: Kanäle schreiben …');await applyBlocks(before,want,want0);
+    const after=await readAll('Schritt 3 von 3: alles prüfen …');await logout();keep(after);const bad=diff(want,after);ok=true;
+    if(bad.length){e.state='abweichung';log('Abweichende Blöcke: '+bad.map(a=>`0x${a.toString(16)} soll ${hex(block(want,a))} ist ${hex(block(after,a))}`).join(' | '));say('Es haben sich andere Stellen geändert. Bitte schick mir das Protokoll.','bad');}
+    else{e.state='gut';log('Paket geschrieben, übriger Speicher unverändert.');say(`Fertig. ${list.length===1?'Der Kanal ist':list.length+' Kanäle sind'} im Funkgerät.`,'ok');}
+    savePacks();
+  }finally{grant=null;if(!ok)await logout();}});}
+// Entfernt nur Kanäle, die noch genau so sind, wie das Paket sie angelegt hat.
+async function undoPack(){const id=cur.id,e=packs[id];await job(async()=>{await connect();let ok=false;try{const now=await readAll('Auslesen …');await logout();
+    const same_=e.l.filter(([n,,w])=>sameSnap(snap(now,n),w)),kept=e.l.filter(([n,b,w])=>!sameSnap(snap(now,n),w)&&!sameSnap(snap(now,n),b)).map(x=>x[0]),want=now.slice();
+    const use=same_.filter(([n])=>now[0xcac]!==n&&now[0xcad]!==n),held=same_.filter(x=>!use.includes(x)).map(x=>x[0]);for(const[n,b]of use)put(want,n,b);
+    await applyBlocks(now,want,use.map(x=>x[0]));const after=await readAll('Prüfen …');await logout();ok=true;keep(after);
+    if(diff(want,after).length){say('Nach dem Entfernen weichen Stellen ab. Bitte schick mir das Protokoll.','bad');log('Entfernen: Abweichung in '+diff(want,after).map(x=>'0x'+x.toString(16)).join(', '));return;}
+    log(`Paket „${e.name}“ entfernt: Kanäle ${use.map(x=>x[0]).join(', ')||'keine'}${kept.length?', geändert und behalten: '+kept.join(', '):''}${held.length?', noch ausgewählt: '+held.join(', '):''}`);
+    if(held.length){e.l=e.l.filter(([n])=>held.includes(n));say(`Kanal ${held.join(', ')} ist am Gerät noch auf Band A oder B eingestellt. Wähle dort einen anderen und entferne das Paket erneut. Der Rest ist entfernt.`);}
+    else{delete packs[id];say('Das Paket ist entfernt.'+(kept.length?` Von dir geänderte Kanäle sind geblieben: ${kept.join(', ')}.`:''),'ok');if(e.own)go2='import';}
+    savePacks();
+  }finally{grant=null;if(!ok)await logout();}});if(go2){const m=$('msg').textContent;go(go2);go2=null;say(m,'ok');}}
+let go2=null;
+function slotsFrom(a,k){return openSlots().filter(n=>n>=a).slice(0,k);}
+const span=l=>{const o=[];for(const n of l){const z=o.at(-1);if(z&&z[1]===n-1)z[1]=n;else o.push([n,n]);}return o.map(([a,b])=>a===b?a:a+' bis '+b).join(', ');};
+function paintImport(){const free=openSlots().length,ready=editable();$('i-free').textContent=ready?free:'?';$('b-csv').disabled=busy;
+  const own=Object.entries(packs).filter(([,e])=>e.own).map(([id,e])=>({id,g:2,name:e.name,own:true,ch:e.l.map(([n,,w])=>{const c=channel(put(new Uint8Array(SIZE),n,w),n);return[c.name,'',c.rx,{tx:c.tx??undefined}];})}));
+  $('i-list').replaceChildren(...[0,1,2].flatMap(g=>{const l=[...PACKS,...own].filter(p=>p.g===g);if(!l.length)return[];const h=el('h2','sub',['Nur Empfang','Amateurfunk, mit Senden','Eigene Listen'][g]);h.style.marginTop='14px';
+    return[h,...l.map(p=>{const e=packs[p.id],k=p.ch.length,b=el('button','row',el('span','stack',el('b','',p.name),el('span',e?(e.state==='gut'?'ok':'bad'):'mut',e?(e.state==='gut'?`${e.l.length} ${e.l.length===1?'Kanal':'Kanäle'}, im Funkgerät`:'Nicht abgeschlossen'):`${k} Kanäle, ${p.sub}`)),el('span','acc',e?'Ansehen':'Wählen'));b.onclick=()=>openPack(p);return b;})];}));
+  if(!ready)$('i-list').prepend(el('p','sub','Lies zuerst unter „Gerät“ das Funkgerät aus, damit die App die freien Plätze kennt.'));}
+function paintPack(){if(!cur)return;const p=cur,e=packs[p.id];{const m=new Map();for(const c of p.ch){const a=rangeOf(c[2]);m.set(a[0],[a,[...(m.get(a[0])?.[1]||[]),c[2]]]);}$('i-dial').replaceChildren(...(m.size<3?[...m.values()].map(([a,f])=>dial(a,null,f)):[]));}$('i-title').textContent=p.name;$('i-form').hidden=!!e;$('i-done').hidden=!e;$('i-src').textContent=p.src||'';$('b-unpack').disabled=busy;$('i-kind').textContent=p.g===0?'Nur Empfang, Senden gesperrt':p.ch.some(c=>c[3]?.tx!=null)?'Senden nur im Amateurfunkband':'Nur Empfang, Senden gesperrt';
+  if(e){const g=e.state==='gut',l=e.l.map(x=>x[0]);$('i-count').textContent=`${l.length} ${l.length===1?'Kanal':'Kanäle'}`;$('i-res').textContent=g?'Im Funkgerät':e.state==='offen'?'Nicht abgeschlossen':'Abweichung gefunden';$('i-res').className=g?'ok':'bad';$('i-text').textContent=g?`${l.length===1?'Er liegt auf Platz':'Sie liegen auf den Plätzen'} ${span(l)}.`:e.state==='offen'?'Das Schreiben wurde unterbrochen. Entferne das Paket und beginne neu.':'Bitte schreibe nichts Weiteres und schick das Protokoll.';return;}
+  const k=pick.size,all=k===p.ch.length;$('i-count').textContent=`${k} von ${p.ch.length} gewählt`;$('b-all').textContent=all?'Alle abwählen':'Alle wählen';$('b-all').onclick=()=>{pick=all?new Set():new Set(p.ch.keys());paintPack();};$('i-notes').hidden=!p.notes;$('i-notes').textContent=p.notes||'';
+  $('pack').replaceChildren(...p.ch.map((x,i)=>{const c=document.createElement('input');c.type='checkbox';c.checked=pick.has(i);c.disabled=busy;c.onchange=()=>{c.checked?pick.add(i):pick.delete(i);paintPack();};const f=el('span','mono',mhz(x[2],x[2]*1e4%1>1e-4&&x[2]*1e4%1<.9999?5:4));f.style.fontSize='20px';const a=already(x[2]);return el('label','pk',c,el('span','stack',el('b','',x[0]||'Ohne Namen'),el('span','mut',x[1]),a?el('span','mut',`Schon auf Kanal ${a.n}${a.name?' ('+a.name+')':''}`):null),f);}));
+  const o=openSlots(),ready=editable(),fits=ready&&k>0&&o.length>=k,r=fits?o.slice(0,o.length-k+1):[];
+  if(!r.includes(start)){let hi=0;if(live)for(const c of channels(live))if(c.n<190)hi=Math.max(hi,c.n);start=r.find(n=>n>hi)??r[0]??null;}
+  $('i-start').replaceChildren(...r.map(n=>{const q=el('option','',String(n));q.value=n;q.selected=n===start;return q;}));$('i-start').disabled=busy||!r.length;
+  $('i-hint').textContent=!ready?'Lies zuerst unter „Gerät“ das Funkgerät aus.':!k?'Wähle mindestens einen Kanal.':!fits?`Nicht genug Platz: ${k} nötig, ${o.length} frei. Wähle weniger Kanäle oder entferne ein anderes Paket.`:`Belegt ${k===1?'Platz':'die Plätze'} ${span(slotsFrom(start,k))}. Vorhandene Kanäle werden nie überschrieben.`;$('i-hint').className=ready&&k&&!fits?'bad':'sub';
+  $('b-pack').textContent=k===1?'1 Kanal übernehmen':`${k} Kanäle übernehmen`;$('b-pack').disabled=busy||!fits||start==null;}
+/* CSV: eigene Vorlage (Semikolon) oder Export aus CHIRP (Komma) */
+function parseCsv(t){t=t.replace(/^\ufeff/,'');const head=t.split(/\r?\n/,1)[0],sep=(head.match(/;/g)||[]).length>=(head.match(/,/g)||[]).length?';':',',rows=[];let row=[],v='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++;}else q=false;}else v+=c;}else if(c==='"')q=true;else if(c===sep){row.push(v);v='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(v);rows.push(row);row=[];v='';}else v+=c;}
+  if(v||row.length){row.push(v);rows.push(row);}return rows.map(r=>r.map(x=>x.trim())).filter(r=>r.some(x=>x));}
+function toneOf(x){x=x.trim().replace(',','.');if(!x||/^(aus|off|0)$/i.test(x))return null;let m=/^(?:ctcss\s*)?(\d{2,3}(?:\.\d)?)(?:\s*hz)?$/i.exec(x);if(m&&!/^\d{3}$/.test(x)){const v=Math.round(m[1]*10);if(CT.includes(v))return v;}m=/^(?:dcs|d)\s*(\d{3})\s*([ni])?$/i.exec(x);if(m&&DC.includes(m[1])){const b=toBcd(+m[1],2);b[1]|=/i/i.test(m[2]||'')?0xc0:0x80;return b;}m=/^(\d{3})(?:\.0)?$/.exec(x);if(m&&CT.includes(m[1]*10))return m[1]*10;throw new Error(`Ton „${x}“ unbekannt`);}
+function csvPack(t,file){const rows=parseCsv(t);if(rows.length<2)throw new Error('Die Datei enthält keine Kanäle.');const h=rows[0].map(x=>x.toLowerCase()),col=(...n)=>{for(const x of n){const i=h.indexOf(x);if(i>=0)return i;}return-1;},chirp=h.includes('frequency')&&h.includes('duplex');
+  const iF=chirp?col('frequency'):col('empfang','rx','frequenz'),iN=col('name'),iT=col('senden','tx');if(iF<0)throw new Error('Die Spalte „Empfang“ fehlt. Nimm am besten die Vorlage.');if(!chirp&&iT<0)throw new Error('Die Spalte „Senden“ fehlt. Nimm am besten die Vorlage.');
+  const ch=[],skip=[],lock=[];rows.slice(1).forEach((r,k)=>{const z=k+2,g=i=>i>=0?r[i]||'':'';if(chirp&&!g(iF))return;try{const rx=num(g(iF).replace(/(\.\d{5})0+$/,'$1'));if(!(rx>=18&&rx<=600))throw new Error('Empfangsfrequenz ungültig');let tx,tt=null,rt=null,mode;
+      if(chirp){const d=g(col('duplex')).toLowerCase(),off=+g(col('offset'))||0,tm=g(col('tone')),rTone=g(col('rtonefreq')),cTone=g(col('ctonefreq'));mode=g(col('mode')).toUpperCase()||'FM';tx=d==='off'?null:d==='+'?rx+off:d==='-'?rx-off:d==='split'?off:rx;
+        if(tm==='Tone')tt=toneOf(rTone);else if(tm==='TSQL'){tt=rt=toneOf(cTone);}else if(tm==='DTCS'){const c=g(col('dtcscode')).padStart(3,'0'),p=(g(col('dtcspolarity'))||'NN').toUpperCase();tt=toneOf('D'+c+(p[0]==='R'?'I':'N'));rt=toneOf('D'+c+(p[1]==='R'?'I':'N'));}else if(tm)throw new Error(`Tonart „${tm}“ wird nicht unterstützt`);}
+      else{const x=g(iT).toLowerCase();mode=g(col('betriebsart','mode')).toUpperCase()||'FM BREIT';tx=!x||/^(nein|aus|gesperrt|-)$/.test(x)?null:x==='simplex'?rx:/^[+\-−]/.test(x)?rx+(/^\+/.test(x)?1:-1)*num(x.slice(1)):num(x);tt=toneOf(g(col('ton senden')));rt=toneOf(g(col('ton empfang')));}
+      const m={'FM':{},'FM BREIT':{},'WFM':null,'NFM':N,'FM SCHMAL':N,'AM':{am:1}}[mode];if(!m)throw new Error(`Betriebsart „${mode}“ wird nicht unterstützt`);
+      if(tx!=null){tx=+(+tx).toFixed(5);if(!(tx>=18&&tx<=600))throw new Error('Sendefrequenz ungültig');if(!ham(tx)||m.am){lock.push(z);tx=null;}}
+      const name=plain(g(iN)).trim().slice(0,8),c={...m};if(tx!=null){c.tx=tx;}if(tt&&tx!=null)c.tt=tt;if(rt)c.rt=rt;ch.push([name,tx==null?'Nur Empfang':offset({rx,tx}),rx,c]);
+    }catch(e){skip.push(`Zeile ${z}: ${e.message}`);}});
+  if(!ch.length)throw new Error('Kein Kanal lesbar. '+skip.slice(0,3).join('. '));
+  return{id:'csv'+Date.now(),own:true,g:2,name:file.replace(/\.[^.]*$/,'').slice(0,40)||'Eigene Liste',ch,src:'',notes:[lock.length?`Senden außerhalb von 144–146 und 430–440 MHz ist nicht erlaubt. Zeile ${lock.slice(0,8).join(', ')}${lock.length>8?' und weitere':''}: nur Empfang.`:'',skip.length?`Nicht übernommen: ${skip.slice(0,4).join('; ')}${skip.length>4?` und ${skip.length-4} weitere`:''}.`:''].filter(Boolean).join(' ')};}
+const TEMPLATE='Name;Empfang;Senden;Ton Senden;Ton Empfang;Betriebsart\r\nBEISPIEL;145,500;simplex;;;FM schmal\r\nRELAIS;439,025;-7,6;88,5;;FM schmal\r\nNUR RX;156,800;;;;FM breit\r\n';
+async function saveFile(name,data,type){const f=new File([data],name,{type});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return;}catch(e){if(e.name==='AbortError')return;}}const a=el('a','');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);}
+
+/* ---------- APRS ---------- */
+let listening=false,since=0,packets=0,kbuf=[],kopen=false,rawN=0,here=null,radius=20,aTab='st';
+const stations=new Map();let messages=store.get('msgs')||[],txOk=false,heardBy='',lastPos=0,lastRx=0,lastTx=0,txq=Promise.resolve(),posAsk=null;
+for(const m of messages)if(m.state==='wartet')m.state='offen';
+const saveMsgs=()=>{messages=messages.slice(-100);store.set('msgs',messages);};
+function incoming(from,to,body,exact){let m=/^(ack|rej)([A-Za-z0-9]{1,5})(\}.*)?$/.exec(body);
+  const mark=(id,st)=>{const q=messages.find(q=>q.out&&q.peer===from&&q.id===id);if(q&&q.state!=='bestätigt'){q.state=st;log(`Nachricht ${id} an ${from}: ${st}.`);saveMsgs();}};
+  if(m){if(exact)mark(m[2],m[1]==='ack'?'bestätigt':'abgelehnt');return;}
+  m=/^(.*)\{([A-Za-z0-9]{1,5})(?:\}([A-Za-z0-9]{0,5}))?$/.exec(body);const txt=m?m[1]:body,id=m?m[2]:'';if(m?.[3]&&exact)mark(m[3],'bestätigt');
+  if(!messages.some(q=>!q.out&&q.peer===from&&q.text===txt&&(id?q.id===id:Date.now()-q.t<600000))){messages.push({peer:from,to,text:txt,id,t:Date.now()});saveMsgs();}
+  if(id&&exact){const q=messages.find(q=>!q.out&&q.peer===from&&q.id===id);if(q){q.exact=true;saveMsgs();}}}
+/* Senden: ein vollständiger KISS-Rahmen je Schreibvorgang. Was hier hineingeht, sendet das Funkgerät sofort aus. */
+function buildFrame(info){const me=myCall(),[c,n]=me.split('-'),ad=(call,ssid,f)=>[...[...call.padEnd(6)].map(x=>x.charCodeAt(0)<<1),f|ssid<<1];
+  const b=[...ad('APZDH9',0,0xe0),...ad(c,+(n||0),0x60),...ad('WIDE1',1,0x61),3,0xf0,...[...info].map(x=>x.charCodeAt(0))];
+  return Uint8Array.from([0xc0,0,...b.flatMap(x=>x===0xc0?[0xdb,0xdc]:x===0xdb?[0xdb,0xdd]:[x]),0xc0]);}
+// Vor jeder Aussendung: im Gerät nachsehen, was auf Band B liegt und welches Band ausgewählt ist, wenn nötig auf B umschalten.
+// 0x3004: 00 = Band A, 01 = Band B. Gibt true zurück, wenn umgeschaltet wurde.
+async function ensureB(){busy=true;paint();await listenOff();let open=false,sw=false;try{open=true;sid=null;sid=await login();
+    const ca=await readBlock(0xca0),sel=await readBlock(0x3000),mode=ca[3]&3,n=ca[5];let q,where;
+    if(mode===0){q=(await readBlock(0x1960)).slice(0,8);where='im VFO';}else{if(!(n>0&&n<200))throw new Error('Auf Band B ist kein gültiger Kanal eingestellt.');q=(await readBlock(n*16&~31)).slice(n*16&31).slice(0,8);where='Kanal '+n;}
+    const rxf=freq(q.slice(0,4)),txf=freq(q.slice(4,8));log(`Band B: ${where}, ${rxf?mhz(rxf,4):'?'} MHz, ausgewählt ist Band ${sel[4]===1?'B':sel[4]===0?'A':'unbekannt'}.`);
+    if(!rxf||!txf||Math.abs(rxf-144.8)>1e-4||Math.abs(txf-144.8)>1e-4)throw new Error(`Nicht gesendet: Auf Band B liegt ${where} ${rxf?mhz(rxf,4)+' MHz':'nichts Lesbares'}${rxf&&!txf?' ohne Sendefrequenz':''}. Nötig ist 144,800 MHz.`);
+    if(sel[4]!==0&&sel[4]!==1)throw new Error('Nicht gesendet: Die Bandwahl im Gerät ist nicht lesbar.');
+    if(sel[4]===0){const nx=[...sel];nx[4]=1;await writeBlock(0x3000,nx,sel);sel[4]=1;sw=true;log('Auf Band B umgeschaltet.');}
+    if(live){live.set(ca,8+0xca0);live.set(sel,8+0x3000);}
+    await logout();open=false;await pause(sw?1500:400);
+  }finally{grant=null;if(open)await logout();if(connected&&aprsCh)try{await listenOn();}catch(e){log('APRS: '+(e.message||e));}busy=false;paint();}
+  return sw;}
+function txProblem(){if(!connected||!aprsTx)return'Starte zuerst das Mithören.';if(!listening)return'Starte zuerst das Mithören.';const me=myCall();if(!me)return'Im Funkgerät ist kein gültiges Rufzeichen eingestellt.';if(!live)return'Lies zuerst das Funkgerät aus.';
+  if(live[0x3084]!==1)return'APRS ist im Funkgerät ausgeschaltet. Schalte es unter „Einstellungen“ ein.';if(live[0x3117]!==1&&live[0x3117]!==3)return'Stelle unter APRS „Einstellungen“ den Punkt „Senden auf“ auf „B fest“ und schreibe ihn ins Funkgerät.';if(store.get('bsw')===false)return'Senden ist gesperrt, weil das Umschalten auf Band B am Gerät nicht geklappt hat.';if(!txOk)return'Setze zuerst das Häkchen, dass die App senden darf.';return'';}
+function transmit(info,what){const run=async()=>{for(;;){const p=txProblem();if(p)throw new Error(p);const w=Math.max(lastTx+4000,lastRx+1500)-Date.now();if(busy||w>0){await pause(busy?500:w);continue;}break;}
+    if(!/^[\x20-\x7e]+$/.test(info)||info.length>90)throw new Error('Unzulässiger Inhalt.');const sw=await ensureB();if(sw&&!store.get('bsw')){$('b-ask').hidden=false;throw new Error('Noch nicht gesendet: Die App hat zum ersten Mal auf Band B umgeschaltet. Bitte beantworte die Frage unten.');}
+    {const p=txProblem();if(p)throw new Error(p);}const d=buildFrame(info);lastTx=Date.now();
+    if(aprsTx.properties.writeWithoutResponse!==false&&aprsTx.writeValueWithoutResponse)await aprsTx.writeValueWithoutResponse(d);else await aprsTx.writeValueWithResponse(d);
+    log(`An das Funkgerät übergeben (${what}, ${d.length} Bytes): ${myCall()}>APZDH9,WIDE1-1:${info}`);};
+  const p=txq.then(run);txq=p.catch(()=>{});return p;}
+const plain=t=>t.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue').replace(/ß/g,'ss').replace(/[„“”]/g,'"').replace(/[‚‘’]/g,"'").replace(/–/g,'-').replace(/…/g,'...').replace(/[{}|~]/g,'').replace(/[^\x20-\x7e]/g,'?');
+async function sendMsg(){const to=$('m-to').value.trim().toUpperCase(),text=plain($('m-text').value.trim());let e=txProblem();
+  if(!e&&!/^[A-Z0-9]{3,6}(-[A-Z0-9]{1,2})?$/.test(to))e='Trage ein Rufzeichen ein, zum Beispiel DA6NEL-9.';if(!e&&to===myCall())e='Das ist deine eigene Kennung.';if(!e&&!text)e='Die Nachricht ist leer.';if(!e&&text.length>67)e=`Mit ausgeschriebenen Umlauten sind es ${text.length} Zeichen, erlaubt sind 67.`;
+  if(e){say(e,'bad');scrollTo(0,0);return;}say('');const id=String((store.get('mid')||0)%999+1);store.set('mid',+id);const m={out:true,peer:to,text,id,t:Date.now(),state:'wartet',tries:0};messages.push(m);saveMsgs();$('m-text').value='';msgLen();paintAprs();
+  // Bis zu drei Aussendungen im Abstand von 30 Sekunden, bis eine Bestätigung kommt.
+  while(m.tries<3&&m.state==='wartet'){try{await transmit(`:${to.padEnd(9)}:${text}{${id}`,'Nachricht an '+to);}catch(x){m.state='offen';log('Nachricht: '+(x.message||x));say(x.message||String(x),'bad');break;}m.tries++;saveMsgs();paintIf();for(let i=0;i<30&&m.state==='wartet';i++)await pause(1000);}
+  if(m.state==='wartet')m.state='offen';saveMsgs();paintIf();}
+const paintIf=()=>{if(page==='aprs')paintAprs();},msgLen=()=>{$('m-len').textContent=`${plain($('m-text').value).length} von 67 Zeichen`;};
+const dm=(v,w,p,n)=>{const a=Math.round(Math.abs(v)*6000),d=Math.floor(a/6000),m=(a-d*6000)/100;return String(d).padStart(w,'0')+m.toFixed(2).padStart(5,'0')+(v<0?n:p);};
+function posInfo(p){return`=${dm(p.lat,2,'N','S')}/${dm(p.lon,3,'E','W')}[${plain(setting(live,APRS_SETS.Kennung[3])).replace(/^(Leer|Unbekannt)$/,'').slice(0,43)}`;}
+async function sendAck(m){const e=txProblem();if(e){say(e,'bad');scrollTo(0,0);return;}try{await transmit(`:${m.peer.padEnd(9)}:ack${m.id}`,'Bestätigung an '+m.peer);m.acked=true;saveMsgs();}catch(x){say(x.message||String(x),'bad');}paintIf();}
+async function askPos(){const e=txProblem()||(Date.now()-lastPos<30000?'Bitte warte zwischen zwei Positionen mindestens 30 Sekunden.':'');if(e){say(e,'bad');scrollTo(0,0);return;}say('Ermittle deinen Standort …');
+  const g=await new Promise(res=>{if(!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.round(p.coords.accuracy)}),()=>res(null),{enableHighAccuracy:true,timeout:15000,maximumAge:10000});});
+  if(!g&&!here){say('Kein Standort. Erlaube Bluefy die Ortung oder trage unter „Karte“ deinen Locator ein.','bad');scrollTo(0,0);return;}say('');posAsk=g||here;if(g){here={lat:g.lat,lon:g.lon};store.set('loc',{s:'',p:here});$('loc').value='';}
+  $('pos-text').textContent=`${myCall()} sendet öffentlich: ${dm(posAsk.lat,2,'N','S')}, ${dm(posAsk.lon,3,'E','W')}${g?` (auf ${g.acc} m genau)`:' (aus deinem gespeicherten Standort, ungenau)'}`;$('pos-ask').hidden=false;}
+async function sendPos(){const p=posAsk;posAsk=null;$('pos-ask').hidden=true;if(!p)return;try{heardBy='';await transmit(posInfo(p),'Position');lastPos=Date.now();say('Position an das Funkgerät übergeben. Es sollte kurz auf Band B senden.','ok');}catch(e){say(e.message||String(e),'bad');}paintAprs();}
+function ax25(b){const p=[];let i=0,last=false;while(!last){if(i+7>b.length||p.length>9)return null;let c='';for(let k=0;k<6;k++){if(b[i+k]&1)return null;c+=String.fromCharCode(b[i+k]>>1);}c=c.trimEnd();if(!/^[A-Z0-9]{1,6}$/.test(c))return null;const s=b[i+6],id=s>>1&15;p.push(c+(id?'-'+id:'')+(p.length>1&&s&128?'*':''));last=!!(s&1);i+=7;}
+  if(p.length<2||(b[i]&0xef)!==3||b[i+1]!==0xf0)return null;return{dst:p[0],src:p[1],via:p.slice(2),info:b.slice(i+2)};}
+const SYM={'/>':'Auto','/[':'Person','/#':'Digipeater','\\#':'Digipeater','/&':'Gateway','/_':'Wetter','/-':'Haus','/k':'Lkw','/u':'Lkw','/v':'Transporter','/s':'Schiff','/Y':'Segelboot','/b':'Fahrrad','/<':'Motorrad','/j':'Geländewagen','/R':'Wohnmobil','/r':'Relais','/O':'Ballon',"/'":'Flugzeug','/^':'Flugzeug','/X':'Hubschrauber'};
+const sym=(t,c)=>c==='#'?'Digipeater':c==='&'?'Gateway':c==='_'?'Wetter':SYM[t+c]||'Station';
+function position(s,o){ // unkomprimiert oder komprimiert
+  let m=/^(\d\d)([\d ]{2}\.[\d ]{2})([NS])(.)(\d{3})([\d ]{2}\.[\d ]{2})([EW])(.)/.exec(s);
+  if(m){const z=x=>+x.replace(/ /g,'0');o.lat=(+m[1]+z(m[2])/60)*(m[3]==='S'?-1:1);o.lon=(+m[5]+z(m[6])/60)*(m[7]==='W'?-1:1);o.kind=sym(m[4],m[8]);o.rest=s.slice(19);}
+  else if(s.length>=13&&/^[\/\\A-Za-j]/.test(s)){const v=k=>[...s.slice(k,k+4)].reduce((a,c)=>a*91+c.charCodeAt(0)-33,0);o.lat=90-v(1)/380926;o.lon=-180+v(5)/190463;o.kind=sym(s[0],s[9]);const c=s.charCodeAt(10)-33,q=s.charCodeAt(11)-33;if(c>=0&&c<90&&(s.charCodeAt(12)-33&0x18)!==0x10)o.speed=(1.08**q-1)*1.852;o.rest=s.slice(13);}
+  else return;
+  if(!(Math.abs(o.lat)<=90&&Math.abs(o.lon)<=180)){delete o.lat;delete o.lon;return;}
+  m=/^(\d{3})\/(\d{3})/.exec(o.rest);if(m&&o.kind!=='Wetter')o.speed=+m[2]*1.852;
+  if(o.kind==='Wetter'){const t=/t(-?\d{2,3})/.exec(o.rest),h=/h(\d\d)/.exec(o.rest);if(t)o.temp=Math.round((+t[1]-32)/1.8);if(h)o.hum=+h[1]||100;}}
+function micE(dst,b,o){const d=dst.split('-')[0];if(d.length<6||b.length<9)return;let lat='';for(const c of d){if(c>='0'&&c<='9')lat+=c;else if(c>='A'&&c<='J')lat+=c.charCodeAt(0)-65;else if(c>='P'&&c<='Y')lat+=c.charCodeAt(0)-80;else if('KLZ'.includes(c))lat+='0';else return;}
+  o.lat=(+lat.slice(0,2)+(+(lat.slice(2,4)+'.'+lat.slice(4)))/60)*(d[3]>='P'?1:-1);
+  let g=b[1]-28+(d[4]>='P'?100:0);if(g>=180&&g<=189)g-=80;else if(g>=190&&g<=199)g-=190;let m=b[2]-28;if(m>=60)m-=60;
+  o.lon=(g+(m+(b[3]-28)/100)/60)*(d[5]>='P'?-1:1);let sp=(b[4]-28)*10+Math.floor((b[5]-28)/10);if(sp>=800)sp-=800;o.speed=sp*1.852;o.kind=sym(String.fromCharCode(b[8]),String.fromCharCode(b[7]));
+  if(!(Math.abs(o.lat)<=90&&Math.abs(o.lon)<=180)){delete o.lat;delete o.lon;}}
+function packet(p,depth=0){const text=new TextDecoder().decode(Uint8Array.from(p.info)),c=text[0],o={call:p.src,t:Date.now(),via:p.via.filter(v=>v.endsWith('*')).map(v=>v.slice(0,-1)).pop()};
+  if(c==='}'&&!depth){const m=/^\}([A-Z0-9-]+)>([A-Z0-9-]+)[^:]*:(.*)$/s.exec(text);if(m)return packet({src:m[1],dst:m[2],via:[p.src+'*'],info:[...new TextEncoder().encode(m[3])]},1);}
+  if(c==='!'||c==='=')position(text.slice(1),o);else if(c==='/'||c==='@')position(text.slice(8),o);
+  else if(c==='`'||c==="'")micE(p.dst,p.info,o);
+  else if(c===';'&&text.length>30){o.call=text.slice(1,10).trim();position(text.slice(18),o);}
+  else if(c===')'){const i=text.search(/[!_]/);if(i>3){o.call=text.slice(1,i);position(text.slice(i+1),o);}}
+  else if(c==='>')o.note=text.slice(1);
+  else if(c===':'){const m=/^:(.{9}):([^\r\n]*)/.exec(text);if(m){const to=m[1].trim(),me=myCall();o.note='Nachricht an '+to;if(me&&to.split('-')[0]===me.split('-')[0])incoming(p.src,to,m[2],to===me);}}
+  if(p.src===myCall()){if(o.via){heardBy=o.via;log('Eigenes Paket über '+o.via+' gehört.');}return;}
+  const old=stations.get(o.call)||{};for(const k of Object.keys(o))if(o[k]===undefined)delete o[k];if(!o.via)old.via=undefined;stations.set(o.call,{...old,...o});}
+function frame(b,how){const p=ax25(b);if(!p){log(`APRS nicht lesbar (${how}): ${hex(b.slice(0,40))}`);return;}packets++;lastRx=Date.now();log(`APRS ${p.src}>${[p.dst,...p.via].join(',')}:${new TextDecoder().decode(Uint8Array.from(p.info)).replace(/[\u0000-\u001f]/g,'·')}`);try{packet(p);}catch(e){log('APRS-Auswertung: '+e.message);}if(page==='aprs')paintAprs();}
+function onAprs(e){const v=e.target.value,b=[];for(let i=0;i<v.byteLength;i++)b.push(v.getUint8(i));if(++rawN<=6)log(`APRS-Rohdaten (${b.length}): ${hex(b)}`);
+  if(!kopen&&!b.includes(0xc0)){frame(b,'roh');return;}
+  for(const x of b){if(x===0xc0){const k=kbuf;kbuf=[];kopen=true;if(k.length>1&&!(k[0]&15)){const o=[];for(let i=1;i<k.length;i++){if(k[i]===0xdb){i++;o.push(k[i]===0xdc?0xc0:k[i]===0xdd?0xdb:k[i]);}else o.push(k[i]);}frame(o,'KISS');}}else if(kopen)kbuf.push(x);}
+  if(b.at(-1)===0xc0)kopen=b.length===1;}
+async function toggleListen(){await job(async()=>{$('prog').hidden=true;if(listening){await listenOff();listening=false;txOk=false;$('tx-ok').checked=false;$('pos-ask').hidden=true;posAsk=null;say('');log(`APRS-Mithören beendet: ${packets} Pakete, ${rawN} Datenblöcke.`);return;}
+  await connect();if(!aprsCh)throw new Error('Das Funkgerät bietet keinen APRS-Dienst an.');
+  await listenOn();listening=true;since=Date.now();say('');log('APRS-Mithören gestartet.');},false);}
+function myCall(){const m=live||image;if(!m)return'';const c=setting(m,APRS_SETS.Kennung[1]),n=m[0x308b];return callOk(c)?c+(n>0&&n<16?'-'+n:''):'';}
+function locator(s){const m=/^([A-R]{2})(\d\d)(?:([A-X]{2})(\d\d)?)?$/i.exec(s.trim());if(!m)return null;const f=c=>c.toUpperCase().charCodeAt(0)-65;let lon=f(m[1][0])*20-180+ +m[2][0]*2,lat=f(m[1][1])*10-90+ +m[2][1];if(m[3]){lon+=f(m[3][0])/12;lat+=f(m[3][1])/24;if(m[4]){lon+=+m[4][0]/120+1/240;lat+=+m[4][1]/240+1/480;}else{lon+=1/24;lat+=1/48;}}else{lon+=1;lat+=.5;}return{lat,lon};}
+function rel(p){if(!here||p.lat==null)return null;const r=Math.PI/180,a=here.lat*r,b=p.lat*r,d=(p.lon-here.lon)*r,h=Math.sin((b-a)/2)**2+Math.cos(a)*Math.cos(b)*Math.sin(d/2)**2,km=12742*Math.asin(Math.sqrt(h)),w=(Math.atan2(Math.sin(d)*Math.cos(b),Math.cos(a)*Math.sin(b)-Math.sin(a)*Math.cos(b)*Math.cos(d))/r+360)%360;return{km,w,dir:['N','NO','O','SO','S','SW','W','NW'][Math.round(w/45)%8]};}
+const dist=r=>(r.km<10?r.km.toFixed(1).replace('.',','):Math.round(r.km))+' km '+r.dir, ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?'gerade eben':m<60?`vor ${m} Min.`:`vor ${Math.floor(m/60)} Std.`;};
+const TOWNS=[['Sassnitz',54.516,13.643],['Bergen',54.418,13.433],['Stralsund',54.309,13.082],['Binz',54.399,13.609],['Glowe',54.570,13.465],['Kap Arkona',54.680,13.433],['Greifswald',54.096,13.381],['Wolgast',54.053,13.777],['Freiberg',50.918,13.343],['Brand-Erbisdorf',50.867,13.325],['Chemnitz',50.833,12.925],['Dresden',51.050,13.738],['Oederan',50.861,13.166]];
+let picked=null;
+function drawMap(){const S=350,C=175,R=144,k=R/radius,P=Math.PI/180,s=svg('svg',{viewBox:`0 0 ${S} ${S}`,class:'map',role:'group','aria-label':`Gehörte Stationen im Umkreis von ${radius} Kilometern, Norden oben`}),t=(x,y,l,c,z,a='middle')=>s.append(svg('text',{x,y,fill:c,'font-size':z,'text-anchor':a},l));
+  for(let d=0;d<360;d+=5){const m=d%30===0,h=m?11:5,q=Math.sin(d*P),w=Math.cos(d*P);s.append(svg('line',{x1:C+q*156,y1:C-w*156,x2:C+q*(156-h),y2:C-w*(156-h),stroke:m?'#93a7ac':'#3d5259'}));if(m)t(C+q*166,C-w*166+4,{0:'N',90:'O',180:'S',270:'W'}[d]||String(d),d%90?'#93a7ac':'#eaf0ee',d%90?10:12);}
+  for(const f of[.25,.5,1])s.append(svg('circle',{cx:C,cy:C,r:R*f,fill:'none',stroke:'#22333a'}));s.append(svg('path',{d:`M${C-R} ${C}h${2*R}M${C} ${C-R}v${2*R}`,stroke:'#22333a'}));
+  let sel=null;if(!here)t(C,C-16,'Trage unten deinen Standort ein.','#b4c4c7',14);
+  else{const at=r=>[C+Math.sin(r.w*P)*r.km*k,C-Math.cos(r.w*P)*r.km*k],put=[],free=(x,y,w)=>{for(const p of put)if(Math.abs(p[1]-y)<14&&x<p[0]+p[2]&&p[0]<x+w)return false;put.push([x,y,w]);return true;};
+    for(const f of[1,.5]){const l=String(Math.round(radius*f*10)/10).replace('.',',')+' km',y=C+R*f-5;free(C-6-l.length*6.6,y,l.length*6.6);t(C-5,y,l,'#93a7ac',11,'end');}put.push([C-9,C+5,18]);
+    const l=[...stations.values()].map(p=>[p,rel(p)]).filter(([,r])=>r&&r.km<=radius).sort((a,b)=>b[0].t-a[0].t);sel=l.find(([p])=>p.call===picked)||l[0]||null;if(sel)l.splice(l.indexOf(sel),1),l.unshift(sel);
+    if(sel){const[x,y]=at(sel[1]);s.append(svg('line',{x1:C,y1:C,x2:x,y2:y,stroke:'#ffb547'}));}
+    for(const e of l){const[p,r]=e,[x,y]=at(r),c=e===sel?'#ffb547':'#eaf0ee',w=p.call.length*7.4,tx=Math.max(4,Math.min(S-w-4,x-w/2)),g=svg('g',{role:'button',tabindex:0,'aria-label':p.call},svg('circle',{cx:x,cy:y,r:20,fill:'transparent'}),svg('circle',{cx:x,cy:y,r:7,fill:'#0c1417',stroke:c}),svg('circle',{cx:x,cy:y,r:2.5,fill:c}));
+      for(const dy of y>C?[21,-12,35,-26]:[-12,21,-26,35])if(free(tx,y+dy,w)){g.append(svg('text',{x:tx,y:y+dy,fill:c,'font-size':12},p.call));break;}const go_=()=>{picked=p.call;paintAprs();};g.onclick=go_;g.onkeydown=q=>{if(q.key==='Enter'||q.key===' '){q.preventDefault();go_();}};s.append(g);}
+    for(const[n,lat,lon]of TOWNS){const r=rel({lat,lon});if(r&&r.km<=radius&&r.km>radius/12){const[x,y]=at(r),w=n.length*6.8,tx=Math.max(4,Math.min(S-w-4,x-w/2));if(free(tx,y+4,w))t(tx,y+4,n,'#7d9297',11,'start');}}}
+  s.append(svg('path',{d:`M${C} ${C-7}l5 12-5-3-5 3z`,fill:'#ffb547'}));$('mapbox').replaceChildren(s);
+  const c=$('a-card');c.hidden=!sel;if(sel){const[p,r]=sel,v=(a,b)=>el('span','stack',el('span','mut',a),el('span','mono',b)),b=el('button','link','Nachricht'),n=el('span','mono',p.call);n.style.fontSize='20px';b.onclick=()=>{$('m-to').value=p.call;aTab='msg';paintAprs();};c.replaceChildren(el('div','bar',n,b),el('div','vals',v('Entfernung',dist1(r)),v('Richtung',Math.round(r.w)%360+'° '+r.dir),v('Gehört',ago(p.t))));}}
+const dist1=r=>(r.km<10?r.km.toFixed(1):String(Math.round(r.km))).replace('.',',')+' km';
+function paintAprs(){
+  const st=$('a-state');st.textContent=listening?`Hört mit seit ${clock(since)}, ${packets} Pakete`:'Hört nicht mit';st.className=listening?'ok':'mut';
+  $('b-listen').textContent=listening?'Mithören beenden':'Mithören starten';$('b-listen').className=listening?'btn':'btn w';$('b-listen').disabled=busy;
+  // Was laut letzter Auslesung den Empfang bremst
+  const w=[];if(live){if(live[0x3084]!==1)w.push('APRS ist aus.');if(live[0x30fb]===1||live[0x3104]===1)w.push('Am Funkgerät ist ein Digipeater eingeschaltet. Schalte ihn dort unter APRS, Relay Set aus.');if(live[0x3116]!==2)w.push(`„Empfang auf“ steht auf ${setting(live,APRS_SETS.Empfang[0])}, nötig ist Band B.`);if(live[0x3117]!==1&&live[0x3117]!==3)w.push(`„Senden auf“ steht auf ${setting(live,APRS_SETS.Empfang[1])}, nötig ist „B fest“.`);if(live[0xcb1])w.push(`Die Rauschsperre steht auf Stufe ${live[0xcb1]}. Für APRS auf Stufe 0 stellen, sonst werden Pakete abgeschnitten.`);}
+  if(live){for(const c of channels(live))if(Math.abs(c.rx-144.8)<1e-4&&c.narrow)w.push(`Kanal ${c.n}${c.name?' ('+c.name+')':''} steht auf FM schmal. APRS braucht FM breit, ändere das unter „Kanäle“.`);if(live[0xcab]&4)w.push('Die Zweikanalwache ist an. Sie kann APRS-Pakete unterbrechen, zum Mithören besser ausschalten.');}
+  $('a-warn').hidden=!w.length;$('a-warn').replaceChildren(...w.map(x=>el('span','sub',x)));
+  $('a-call').textContent=myCall()||'Kein Rufzeichen';
+  seg($('a-tabs'),[['st','Stationen'],['map','Karte'],['msg','Nachrichten']],aTab,v=>{aTab=v;paintAprs();});
+  $('a-list').hidden=aTab!=='st';$('a-map').hidden=aTab!=='map';$('a-msgs').hidden=aTab!=='msg';
+  if(aTab==='st'){const l=[...stations.values()].sort((a,b)=>b.t-a.t).slice(0,100);$('a-list').replaceChildren(...(l.length?l.map(p=>{const r=rel(p),i=[p.kind||'Station'];if(p.speed>1)i.push(Math.round(p.speed)+' km/h');if(p.temp!=null)i.push(p.temp+' °C');if(p.hum)i.push(p.hum+' %');if(p.via)i.push('über '+p.via);if(!p.kind&&p.note)i.splice(0,1,p.note.slice(0,60));const c=el('span','mono',p.call);c.style.fontSize='20px';return el('div','row',el('div','stack',c,el('span','mut',i.join(', '))),el('div','stack',el('b','',r?dist(r):p.lat!=null?'Standort fehlt':''),el('span','mut',ago(p.t))));}):[el('p','sub',listening?'Noch nichts gehört. Am Funkgerät muss APRS an sein und Band B auf 144,800 MHz stehen.':'Starte das Mithören, dann erscheinen hier die gehörten Stationen.')]));}
+  if(aTab==='map'){drawMap();seg($('rad'),[[10,'10 km'],[20,'20 km'],[50,'50 km']],radius,v=>{radius=v;paintAprs();});}
+  if(aTab==='msg'){const to=$('m-to').value.trim().toUpperCase(),peers=[...new Set([...messages.map(m=>m.peer).reverse(),...stations.keys()])].filter(c=>c!==myCall());$('m-calls').replaceChildren(...peers.slice(0,30).map(c=>{const o=el('option','');o.value=c;return o;}));
+    const l=messages.filter(m=>!to||m.peer===to).slice(-30);$('m-list').replaceChildren(...(l.length?l.map(m=>{const st=m.out?{wartet:`warte auf Bestätigung, ${m.tries} von 3`,'bestätigt':'bestätigt',abgelehnt:'abgelehnt',offen:'nicht bestätigt'}[m.state]:'';const h=el('button','link',(m.out?'An ':'Von ')+m.peer);h.style.cssText='min-height:32px;font-size:14px';h.onclick=()=>{$('m-to').value=m.peer;paintAprs();};return el('div','bub'+(m.out?' me':''),h,el('div','',m.text),el('span',m.state==='bestätigt'||m.acked?'ok':'mut',clock(m.t)+' Uhr'+(st?', '+st:m.acked?', bestätigt':'')),!m.out&&m.id&&m.exact&&!m.acked&&Date.now()-m.t<600000?(()=>{const b=el('button','link','Empfang bestätigen');b.onclick=()=>sendAck(m);return b;})():null);}):[el('p','sub','Noch keine Nachrichten.')]));}
+  $('a-last').textContent=lastPos?`Position gesendet ${ago(lastPos)}${heardBy?', gehört über '+heardBy:''}`:'Noch keine Position gesendet';$('b-pos').disabled=$('b-msg').disabled=busy||!listening;$('tx-ok').disabled=!listening;$('b-pos').hidden=!$('pos-ask').hidden;}
+
+/* ---------- Oberfläche ---------- */
+const TABS=[['geraet','Gerät'],['kanaele','Kanäle'],['aprs','APRS'],['einst','Einstellungen'],['schreiben','Schreiben']],PARENT={restore:'geraet',kanal:'kanaele',import:'kanaele',paket:'kanaele',aprsset:'aprs'};
+const O=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`,ICON={geraet:['M8 7h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM9 7V2M9 11h4M9 14h4'],kanaele:['M3 6h16M3 11h16M3 16h16M7 4v4M14 9v4M10 14v4'],aprs:[O(11,11,8),O(11,11,3),'M11 1v4M11 17v4M1 11h4M17 11h4'],einst:['M3 6h8M15 6h4M3 16h3M10 16h9',O(13,6,2),O(8,16,2)],schreiben:['M11 3v11M7 10l4 4 4-4M4 19h14']};
+let page='geraet',band='all',delMode=false;
+function seg(box,opts,cur,fn){box.replaceChildren(...opts.map(([v,l])=>{const b=el('button','',l);b.setAttribute('aria-pressed',v===cur);b.onclick=()=>fn(v);return b;}));}
+function go(p){page=p;delMode=false;for(const s of document.querySelectorAll('section.page[id^=p-]'))s.hidden=s.id!=='p-'+p;say('');paint();scrollTo(0,0);}
+function paintChannels(){seg($('bands'),[['all','Alle'],['2-m','2 m'],['70-cm','70 cm'],['x','Übrige']],band,v=>{band=v;paintChannels();});$('b-new').disabled=$('b-delmode').disabled=busy||!editable();if(!editable())delMode=false;
+  $('c-title').textContent=delMode?'Kanäle löschen':'Kanäle';$('c-acts').hidden=delMode;$('b-deldone').hidden=$('c-note').hidden=!delMode;
+  if(!image){$('chlist').replaceChildren(el('p','sub','Lies zuerst das Funkgerät aus oder öffne eine Sicherung.'));return;}
+  const q=$('q').value.trim().toLowerCase().replace(',','.'),im=work(),all=channels(im);if(delMode){for(const n of edits.keys())if(isGone(n))all.push(holds(n,edits.get(n).was));all.sort((a,b)=>a.n-b.n);}const l=all.filter(c=>(band==='all'||(ham(c.rx)||'x')===band)&&(!q||String(c.n)===q||c.name.toLowerCase().includes(q)||(/[\d.]{3,}/.test(q)&&mhz(c.rx).includes(q))));
+  paintBandDial(all);
+  if(delMode){const k=[...edits.keys()].filter(isGone).length;$('c-note').textContent=k?`${k} vorgemerkt. Gelöscht wird erst unter „Schreiben“.`:'Tippe auf ×, um einen Kanal vorzumerken. Gelöscht wird erst unter „Schreiben“.';
+    $('chlist').replaceChildren(...(l.length?l.map(c=>{const g=isGone(c.n),on=onBand(c.n),nm=c.name||'Ohne Namen';let x=el('span','');if(g||!on){x=el('button',g?'link':'x',g?'Behalten':'×');x.disabled=busy;x.id='del-'+c.n;x.setAttribute('aria-label',`Kanal ${c.n}, ${nm}, ${g?'doch behalten':'zum Löschen vormerken'}`);x.onclick=()=>{g?unmark(c.n):mark(c.n);paint();$('del-'+c.n)?.focus({preventScroll:true});};}
+      return el('div','ch del'+(g?' gone':''),el('span','mono n',String(c.n)),el('span','stack',el('b','',nm),el('span',g?'bad':'mut',`${mhz(c.rx,4)}, ${g?'wird gelöscht':on?`Auf Band ${on} eingestellt`:`${offset(c)}, ${c.power.toLowerCase()}`}`)),x);}):[el('p','sub','Kein Kanal passt zur Suche.')]));return;}
+  $('chlist').replaceChildren(...(l.length?l.map(c=>{const b=el('button','ch',el('span','mono n',String(c.n)),glyph(c),el('span','stack',el('b','',c.name||'Ohne Namen'),el('span',edits.has(c.n)&&editable()?'acc':'mut',(edits.has(c.n)&&editable()?'Geändert, ':'')+`${offset(c)}, ${c.am?'AM':c.narrow?'schmal':'breit'}`)),el('span','mono f',mhz(c.rx,4)));b.onclick=()=>edit(c.n);return b;}):[el('p','sub','Kein Kanal passt zur Suche.')]));}
+function paint(){
+  $('tabs').replaceChildren(...TABS.map(([p,l])=>{const b=el('button','',line(...ICON[p]),p==='schreiben'&&count()?`${l} (${count()})`:l);if((PARENT[page]||page)===p)b.setAttribute('aria-current','page');b.onclick=()=>go(p);return b;}));
+  $('conn').textContent=connected?'Verbunden':'Nicht verbunden';$('conn').className=connected?'ok':'mut';$('b-disc').hidden=!connected;$('b-disc').disabled=$('b-connect').disabled=$('b-open').disabled=busy;$('b-connect').textContent=connected?'Neu auslesen':'Verbinden und auslesen';
+  if(dev?.name)$('h-name').textContent=dev.name.replace(/\(BLE\)/,'');
+  if(page==='geraet')paintDials();if(image){$('h-mode').textContent='Betriebsart '+MODES[image[7]];$('h-when').textContent=imageInfo.file?', Ansicht der Datei '+imageInfo.file:`, ausgelesen am ${day(imageInfo.t)}, ${clock(imageInfo.t)} Uhr`;}
+  if(orig){$('o-title').textContent='Original vom '+day(orig.t);$('o-info').textContent='Unverändert, '+channels(orig.b).length+' Kanäle';$('b-save').disabled=false;}
+  if(page==='kanaele')paintChannels();if(page==='aprs')paintAprs();if(page==='einst')renderSets($('set-body'),SETS);if(page==='aprsset'){$('as-call').textContent=(w=>{const c=setting(w,APRS_SETS.Kennung[1]),n=w[0x308b];return callOk(c)?c+(n>0&&n<16?'-'+n:''):'Kein Rufzeichen';})(work()||new Uint8Array(SIZE));renderSets($('as-body'),APRS_SETS);}if(page==='restore')paintRestore();if(page==='schreiben')paintWrite();if(page==='import')paintImport();if(page==='paket')paintPack();}
+async function copyLog(e){const b=e.currentTarget,o=b.textContent,t=`${VERSION}\n${navigator.userAgent}\n`+lines.join('\n');try{await navigator.clipboard.writeText(t);b.textContent='Kopiert';setTimeout(()=>b.textContent=o,1500);}catch{go('geraet');document.querySelector('details').open=true;const m=$('manual');m.hidden=false;m.value=t;m.focus();m.select();}}
+$('b-connect').onclick=()=>job(async()=>{await connect();const old=live,im=await readAll('Lese aus …').finally(logout);if(old){const d=[];for(let i=8;i<SIZE;i++)if(old[i]!==im[i])d.push(`0x${i.toString(16)}: ${hex([old[i]])}→${hex([im[i]])}`);log(`Unterschiede zur vorigen Auslesung: ${d.length?d.slice(0,40).join(', ')+(d.length>40?` und ${d.length-40} weitere`:''):'keine'}`);}keep(im);log(`Ausgewählt ist Band ${im[0x300c]===1?'B':im[0x300c]===0?'A':'unbekannt'}.`);log(`Ausgelesen: ${channels(im).length} Kanäle, Betriebsart ${MODES[im[7]]}, Antwortformat ${tail?37:36} Bytes`);say('Auslesen vollständig.','ok');});
+$('b-disc').onclick=()=>{try{dev.gatt.disconnect();}catch{}setTimeout(()=>{if(connected)onLost();},400);};
+$('b-save').onclick=async()=>{const n=`TD-H9-Original-${new Date(orig.t).toISOString().slice(0,10)}.img`,f=new File([orig.b],n,{type:'application/octet-stream'});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return;}catch(e){if(e.name==='AbortError')return;}}const a=el('a','');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);};
+$('b-open').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const b=new Uint8Array(await f.arrayBuffer());if(!validImage(b)){say('Das ist keine TD-H9-Sicherung.','bad');return;}image=b;imageInfo={file:f.name};fileImg={b,n:f.name};rsrc='file';say('Sicherung geöffnet, nur zur Ansicht. Unter „Wiederherstellen“ kannst du sie ins Gerät schreiben.','ok');paint();};
+$('q').oninput=paintChannels;$('b-import').onclick=()=>go('import');$('b-setup').onclick=()=>go('aprsset');$('b-listen').onclick=toggleListen;$('b-log').onclick=$('b-log2').onclick=$('b-log3').onclick=copyLog;$('b-pack').onclick=runPack;$('b-delmode').onclick=()=>{delMode=true;say('');paintChannels();scrollTo(0,0);};$('b-deldone').onclick=()=>{delMode=false;paintChannels();scrollTo(0,0);};$('b-csv').onclick=()=>$('csvfile').click();$('b-tpl').onclick=()=>saveFile('TD-H9-Vorlage.csv','\ufeff'+TEMPLATE,'text/csv');
+$('csvfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const b=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b);}catch{t=new TextDecoder('windows-1252').decode(b);}openPack(csvPack(t,f.name));}catch(x){say(x.message||String(x),'bad');scrollTo(0,0);}};
+$('b-unpack').onclick=undoPack;$('i-start').onchange=()=>{start=+$('i-start').value;};
+$('w-ok').onchange=paintWrite;$('tx-ok').onchange=()=>{txOk=$('tx-ok').checked;log(txOk?'Senden freigegeben.':'Senden gesperrt.');};$('b-msg').onclick=sendMsg;$('b-yes').onclick=()=>{store.set('bsw',true);$('b-ask').hidden=true;log('Umschalten auf Band B am Display bestätigt.');say('Gut. Ab jetzt schaltet die App selbst um. Du kannst nun senden.','ok');};$('b-no').onclick=()=>{store.set('bsw',false);$('b-ask').hidden=true;log('Umschalten auf Band B: Anzeige folgt NICHT.');say('Senden ist jetzt gesperrt. Bitte schick mir das Protokoll.','bad');};$('m-text').oninput=msgLen;$('m-to').oninput=()=>paintAprs();$('b-pos').onclick=()=>askPos().then(paintIf);$('pos-no').onclick=()=>{posAsk=null;$('pos-ask').hidden=true;paintAprs();};$('pos-yes').onclick=sendPos;$('b-rest').onclick=()=>{$('r-ok').checked=false;go('restore');};$('r-ok').onchange=paintRestore;$('b-restore').onclick=restore;$('b-write').onclick=writeEdits;$('k-cancel').onclick=()=>go('kanaele');$('k-form').onsubmit=e=>{e.preventDefault();finish();};$('k-del').onclick=erase;
+$('b-new').onclick=()=>{const f=freeSlots(work());f.length?edit(f[0],true):say('Es ist kein Speicherplatz frei.');};
+for(const i of['k-rx','k-shift'])$(i).oninput=hint;$('k-dir').onchange=()=>{const rx=num($('k-rx').value);if('-11'.includes($('k-dir').value)&&!$('k-shift').value)$('k-shift').value=ham(rx)==='70-cm'?'7,6':'0,6';hint();};
+$('b-undo').onclick=undoTest;
+
+for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>go(b.dataset.go);
+{const l=store.get('loc');if(l){here=l.p;$('loc').value=l.s||'';}}
+$('loc').oninput=()=>{const s=$('loc').value,p=locator(s);if(p){here=p;store.set('loc',{s,p});paintAprs();}};
+$('b-gps').onclick=()=>{if(!navigator.geolocation){say('Standort nicht verfügbar. Bitte Locator eintragen.');return;}navigator.geolocation.getCurrentPosition(p=>{here={lat:p.coords.latitude,lon:p.coords.longitude};store.set('loc',{s:'',p:here});$('loc').value='';say('');paintAprs();},()=>say('Kein Standort erhalten. Bitte Locator eintragen.'),{timeout:15000});};
+setInterval(()=>{if(page==='aprs'&&!document.hidden&&document.activeElement!==$('loc'))paintAprs();},20000);
+log('TD-H9 '+VERSION);go('geraet');
+</script>
+</body>
+</html>

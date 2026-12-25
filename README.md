@@ -1,1 +1,98 @@
-# td-h9-app
+# TD-H9, DA6NEL Edition
+
+Web-App, mit der du das Handfunkgerät **TIDRADIO TD-H9** per Bluetooth vom iPhone aus verwaltest: Kanäle, Einstellungen und APRS. Eine einzige HTML-Datei, ohne Konto, ohne Server im Hintergrund, ohne Kabel.
+
+![Gerät, Kanäle, Paket und APRS-Karte](bilder/uebersicht.png)
+
+*English: A German-language, single-file web app that manages the TIDRADIO TD-H9 handheld over Bluetooth (Web Bluetooth): channels, settings, channel packs, CSV import, backup and APRS. On iPhone it needs the Bluefy browser. MIT licensed.*
+
+## Was die App kann
+
+- **Auslesen und sichern:** liest den gesamten Speicher, legt beim ersten Mal eine Originalsicherung an und kann sie zurückschreiben
+- **Kanäle:** suchen, bearbeiten, neu anlegen und löschen
+- **Kanalpakete:** Seefunk Rügen, PMR446, Freenet, Flugwetter, Raumstation und Satelliten, Anruf und Direktverkehr, Relais Rügen, Relais Mittelsachsen; nur bei ausreichend freien Plätzen und einzeln wieder entfernbar
+- **CSV-Import:** eigene Liste nach Vorlage oder ein Export aus CHIRP
+- **Einstellungen:** mit einer Erklärung zu jedem Punkt
+- **APRS:** Stationen mithören, Karte mit Entfernung und Richtung, Nachrichten, eigene Position senden
+
+| Kanalpakete | Kanal bearbeiten | Einstellungen |
+|---|---|---|
+| ![Liste der Kanalpakete](bilder/pakete.png) | ![Kanal bearbeiten](bilder/kanal.png) | ![Einstellungen mit Erklärung](bilder/einstellungen.png) |
+
+Die Bilder zeigen Beispieldaten aus einem simulierten Funkgerät.
+
+## Was du brauchst
+
+| | |
+|---|---|
+| Funkgerät | TIDRADIO TD-H9 mit eingeschaltetem Bluetooth |
+| Handy | iPhone |
+| Browser | **Bluefy**, kostenlos im App Store. Safari und Chrome auf dem iPhone können kein Web Bluetooth. |
+| Webspace | eine Adresse mit **https://**, zum Beispiel eigener Webspace oder GitHub Pages |
+| Zum Senden | Amateurfunkzulassung und eigenes Rufzeichen |
+
+Andere Browser mit Web Bluetooth, etwa Chrome auf Android oder am Computer, könnten ebenfalls gehen. Getestet ist das nicht.
+
+## Installation
+
+1. Lade [`td-h9.html`](td-h9.html) herunter. Mehr Dateien braucht die App nicht.
+2. Lege die Datei auf deinen Webspace, zum Beispiel per FTP. Die Adresse muss mit `https://` beginnen.
+3. Öffne die Adresse auf dem iPhone in **Bluefy** und erlaube Bluetooth.
+4. Schalte am TD-H9 Bluetooth ein und bleib auf dem normalen Kanalbildschirm.
+5. Tippe auf **Verbinden und auslesen** und wähle dein Gerät (`TD-H9-…`).
+6. Tippe nach dem ersten Auslesen auf **Sichern** und bewahre die Originalsicherung gut auf.
+
+Zum Aktualisieren ersetzt du die Datei an derselben Adresse. Sicherung und installierte Pakete merkt sich der Browser je Adresse.
+
+### So kommen Änderungen ins Gerät
+
+Änderungen werden zuerst nur vorgemerkt. Erst unter **Schreiben** und nach deiner Bestätigung gehen sie ins Funkgerät. Kanalpakete schreibt die App direkt nach „Kanäle übernehmen“. Geschrieben werden nur die geänderten Stellen, jede wird zurückgelesen, und danach prüft die App den gesamten Speicher.
+
+### APRS einstellen
+
+- Band B auf 144,800 MHz, FM breit
+- Rauschsperre auf Stufe 0, sonst werden Pakete abgeschnitten
+- Vor jedem Senden prüft die App Band B und schaltet darauf um. Das Gerät bleibt danach auf Band B.
+
+## CSV-Datei
+
+Trennzeichen ist das Semikolon. Die Vorlage bekommst du in der App über **CSV-Vorlage sichern**.
+
+```
+Name;Empfang;Senden;Ton Senden;Ton Empfang;Betriebsart
+BEISPIEL;145,500;simplex;;;FM schmal
+RELAIS;439,025;-7,6;88,5;;FM schmal
+NUR RX;156,800;;;;FM breit
+```
+
+Namen haben höchstens 8 Zeichen. Bleibt „Senden“ leer, wird es ein reiner Empfangskanal.
+
+## Bitte beachten
+
+- **Senden:** Neue Sendekanäle legt die App nur bei 144–146 und 430–440 MHz an, alles andere wird zum Empfangskanal. Schon vorhandene Kanäle ändert sie nicht von selbst. Für das Senden bist du selbst verantwortlich.
+- **Empfang:** Nicht alles, was sich empfangen lässt, darf man auch abhören. Es gelten die Regeln deines Landes.
+- **Kanaldaten:** Relais und Frequenzen können veraltet sein, die sächsische Relaisliste hat den Stand Juli 2022.
+- **Auf eigene Gefahr:** Die App schreibt in den Speicher des Funkgeräts. Mach vorher eine Sicherung. Eine Gewährleistung gibt es nicht.
+- **Prüfstand:** Am echten Gerät erprobt sind Auslesen, Kanäle und Einstellungen schreiben, das Paket Seefunk sowie APRS-Empfang und -Senden. Das Wiederherstellen einer Sicherung und die neueren Funktionen (weitere Pakete, CSV-Import, Löschen in der Liste) sind bisher nur am simulierten Gerät geprüft.
+
+Dies ist ein privates Projekt und steht in keiner Verbindung zu TIDRADIO.
+
+## Datenschutz
+
+Die App lädt nichts nach und schickt keine Daten an einen Server. Sicherungen und Vormerkungen liegen im Browser auf deinem Handy. Was du per APRS sendest, ist öffentlich.
+
+## Selbst bauen
+
+Der Quelltext liegt in `src/app.html`, die Schrift in `src/schrift/`. Mit Python 3 entsteht daraus die fertige Datei:
+
+```
+python3 build.py
+```
+
+## Urheber und Lizenz
+
+© 2026 **Daniel Gappel, DA6NEL**
+
+Das Programm steht unter der [MIT-Lizenz](LICENSE): Du darfst es kostenlos nutzen, ändern und weitergeben, auch gewerblich. Bedingung ist, dass der Urheberhinweis und der Lizenztext erhalten bleiben.
+
+Die eingebettete Schrift **DA6NEL Mono** ist davon ausgenommen. Sie darf als Teil der App weitergegeben werden, siehe [`src/schrift/LIZENZ.txt`](src/schrift/LIZENZ.txt).
